@@ -242,3 +242,9 @@ a, .textbtn { color: var(--green); }
   #exercise .numbers { gap: var(--s1); grid-template-columns: repeat(5,minmax(0,1fr)); }
   #exercise .counter { flex-wrap: wrap; }
 }
+
+.readingActive .passage { scroll-margin-top: var(--s5); }
+
+.volume { display: flex; flex-direction: column; align-items: stretch; }
+.confidence { flex: 1 0 100%; }
+.confidence .btn { white-space: normal; }

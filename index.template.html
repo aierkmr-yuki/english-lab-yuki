@@ -349,7 +349,7 @@ function merge(items){
  let count=0;
  for(const item of items){
   const r=typeof item==='string'?{text:item.trim(),level:-1,due:null}:item;
-  if(validRecord(r)&&!records.has(fromRecord(r))){records.set(fromRecord(r),{slot:fromRecord(r),text:r.text,level:r.level,due:r.due,auto:!!r.auto,retry:!!r.retry});count++}
+  if(validRecord(r)&&!records.has(fromRecord(r))){records.set(fromRecord(r),{slot:fromRecord(r),text:r.text,level:r.level,due:r.due,auto:!!r.auto,retry:!!r.retry,confidence:['unknown','fuzzy'].includes(r.confidence)?r.confidence:undefined});count++}
  }
  return count;
 }
@@ -363,7 +363,7 @@ function persist(){
  try{localStorage.setItem(stateKey,JSON.stringify({items:[...records.values()],settings:{...settings,engine:settings.engine==='azure'?'auto':settings.engine},progress:P}))}catch{warning()}
  nav();
 }
-const vocabularyRecord=r=>single(r.text)||dict.has(key(r.text))||!!tierInfo(r.slot);
+const vocabularyRecord=r=>single(r.text)||!!tierInfo(r.slot)||dict.has(key(r.text))&&!sentences.has(key(r.text));
 const reviewRecords=()=>[...records.values()].filter(vocabularyRecord);
 const due=()=>reviewRecords().filter(r=>r.due!==null&&r.due<=day()).sort((a,b)=>a.due-b.due);
 function nav(){
@@ -562,7 +562,7 @@ function card(){
   save.classList.toggle('selected',saved);save.setAttribute('aria-pressed',saved);
   save.setAttribute('aria-label',saved?'取消收藏':'收藏');save.title=saved?'取消收藏':'收藏到生词本';
   cardEl.querySelector('.memory').replaceWith(Object.assign(document.createElement('div'),{className:'confidence'}));
-  const status=r?.retry?(r.due<=day()?'unknown':'fuzzy'):r?.level>=0?'known':'';
+  const status=r?.retry?(r.confidence||'unknown'):r?.level>=0?'known':'';
   cardEl.querySelector('.confidence').innerHTML=[['unknown','不认识','close'],['fuzzy','模糊','repeat'],['known','认识','check']].map(([value,label,symbol])=>btn('confidence',icon(symbol)+label,'btn '+(status===value?'soft selected':'neutral'),value,'aria-pressed="'+(status===value)+'"')).join('');
  }
  if(single(t))fetchWord(t);
@@ -627,8 +627,8 @@ function grade(ok){
  if(!queue.length||!revealed)return;
  const k=queue.shift(),r=records.get(k);
  if(!practicing){
-  if(ok){r.level=r.retry?0:Math.min(4,r.level+1);delete r.retry;r.due=day()+intervals[r.level]}
-  else{r.level=0;r.retry=true;r.due=day()}
+  if(ok){r.level=r.retry?0:Math.min(4,r.level+1);delete r.retry;delete r.confidence;r.due=day()+intervals[r.level]}
+  else{r.level=0;r.retry=true;r.confidence='unknown';r.due=day()}
   persist();
  }
  if(ok)done++;else queue.push(k);
@@ -758,7 +758,7 @@ const seg=(id,options,val)=>`<div class="seg">${options.map(([v,label])=>btn(id,
 const external=(url,txt)=>`<a target="_blank" rel="noreferrer noopener" href="${esc(url)}">${esc(txt)} ↗</a>`;
 const bar=(n,total)=>`<div class="bar"><div style="width:${100*n/(total||1)}%"></div></div>`;
 const pos=id=>Math.min(courses[id].rows.length-1,Number(P.pos[id])||0);
-const learned=(w,j,id=openBook)=>records.get(tierId(id,j))?.level>=0;
+const learned=(w,j,id=openBook)=>{const r=records.get(tierId(id,j));return r?.level>=0&&!r.retry};
 const known=id=>courses[id].rows.filter(([w],j)=>learned(w,j,id)).length;
 function drawOther(){if(view==='home')home();if(view==='shelf')shelf();if(view==='read')reader();if(view==='exercise')exercise()}
 function changeTab(name){
@@ -769,7 +769,7 @@ function changeTab(name){
  redraw();window.scrollTo(0,0);
  if(name==='learn')$('q').focus();
 }
-const memoryCount=()=>reviewRecords().filter(r=>r.level>=0).length;
+const memoryCount=()=>reviewRecords().filter(r=>r.level>=0&&!r.retry).length;
 function home(){
  const book=courses[P.last],i=pos(P.last),start=Math.floor(i/10)*10;
  const size=Math.min(10,book.rows.length-start),count=due().length;
@@ -860,16 +860,20 @@ const allArticles=listReadings;
 const readingNow=()=>allArticles()[readIndex];
 const lineAt=()=>Math.min(readingNow().lines.length-1,Number(P.read[readIndex])||0);
 let saveReadingTimer,lookupReadingFocus;
+function saveReadingPosition(){
+ const article=readingNow();
+ if(view!=='read'||!article?.lines.length||article.kind==='ted'&&!article.fullReading)return false;
+ const visible=[...$('read').querySelectorAll('.passage')].find(line=>line.getBoundingClientRect().bottom>25);
+ P.tedScroll[readIndex]=visible?Number(visible.id.slice(4)):lineAt();
+ return true;
+}
 window.addEventListener('scroll',()=>{
- if(view!=='read'||!readingNow()?.lines.length||readingNow().kind==='ted'&&!readingNow().fullReading)return;
- const id=readIndex;
- const visible=[...$('read').querySelectorAll('.passage')].find(line=>line.getBoundingClientRect().bottom>140);
- P.tedScroll[id]=visible?Number(visible.id.slice(4)):lineAt();
+ if(!saveReadingPosition())return;
  clearTimeout(saveReadingTimer);
  saveReadingTimer=setTimeout(persist,250);
 },{passive:true});
 window.addEventListener('pagehide',()=>{
- if(saveReadingTimer){
+ if(saveReadingPosition()||saveReadingTimer){
   clearTimeout(saveReadingTimer);
   persist();
  }
@@ -877,7 +881,7 @@ window.addEventListener('pagehide',()=>{
 function restoreReadingScroll(){
  const previous=P.tedScroll[readIndex];
  if(Number.isInteger(previous)&&previous>0){
-  $('line'+Math.min(previous,readingNow().lines.length-1))?.scrollIntoView({block:'center'});
+  $('line'+Math.min(previous,readingNow().lines.length-1))?.scrollIntoView({block:'start'});
  }else if(lineAt()>0&&$('line'+lineAt()).getBoundingClientRect().bottom>innerHeight-20){
   $('line'+lineAt()).scrollIntoView({block:'center'});
  }
@@ -1048,7 +1052,7 @@ function extraClick(b,d){
    const k=activeKey(current),r=records.get(k);
    if(v==='known'&&r?.level>=0&&!r.retry)return;
    const next={slot:k,text:current,level:0,due:day()+(v==='unknown'?0:1),auto:!r||!!r.auto};
-   if(v!=='known')next.retry=true;
+   if(v!=='known'){next.retry=true;next.confidence=v}
    records.set(k,next);persist();card();
    $('card').querySelector('[data-x="confidence"][data-v="'+v+'"]')?.focus({preventScroll:true});
    toast(v==='known'?'已记住，明天复习':v==='fuzzy'?'已标记模糊，明天复习':'已加入今日复习');return;

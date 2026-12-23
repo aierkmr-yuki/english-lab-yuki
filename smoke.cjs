@@ -3,7 +3,7 @@ const path=require('node:path');
 (async()=>{const b=await chromium.launch({channel:'chrome',headless:true});try{
  const p=await b.newPage({viewport:{width:390,height:844}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
- await p.goto('file:///'+path.resolve('index.html').replaceAll('\\','/'));
+ await p.goto(process.env.BEYOND_PREVIEW || 'file:///'+path.resolve('index.html').replaceAll('\\','/'));
  const corpus=await p.evaluate(()=>({books:books.map(b=>({count:b.rows.length,unique:new Set(b.rows.map(r=>key(r[0]))).size})),ted:curatedTed.length}));
  if(corpus.ted<30||corpus.books.length!==16||corpus.books.some(b=>b.count<100||b.count>350||b.count!==b.unique))throw Error(JSON.stringify(corpus));
  const quality=await p.evaluate(()=>({
@@ -16,6 +16,7 @@ const path=require('node:path');
  if(quality.missing.length||quality.thin.length)throw Error(JSON.stringify(quality));
  console.log('Content coverage',quality);
  console.log('Book totals',corpus.books.map(x=>x.count).join(', '),'TED guides',corpus.ted);
+ await p.click('#shelfTab');
  await p.click('.volume[data-v="0"]');
  if(await p.locator('#wordlist button').count()!==10)throw Error('expected ten entries per group');
  await p.click('#wordlist [data-v="9"]');
@@ -56,9 +57,9 @@ const path=require('node:path');
  await p.locator('[data-x="saveTedWord"]').first().click();
  if(!await p.evaluate(w=>records.has(w),word))throw Error('TED word not saved');
  await p.locator('#line7').evaluate(line=>line.scrollIntoView({block:'start'}));
- await p.waitForFunction(()=>P.tedScroll[60001]>=6,undefined,{timeout:6000});
+ await p.waitForFunction(()=>P.tedScroll[60001]>=6&&P.tedScroll[60001]<=7,undefined,{timeout:6000});
  await p.reload();
- await p.waitForFunction(()=>P.tedScroll[60001]>=6,undefined,{timeout:6000});
+ await p.waitForFunction(()=>P.tedScroll[60001]>=6&&P.tedScroll[60001]<=7,undefined,{timeout:6000});
  await p.click('#readTab');
  await p.getByRole('button',{name:'继续精读',exact:true}).click();
  await p.waitForFunction(()=>{const rect=document.getElementById('line7')?.getBoundingClientRect();return rect&&rect.bottom>0&&rect.top<innerHeight},undefined,{timeout:6000});
