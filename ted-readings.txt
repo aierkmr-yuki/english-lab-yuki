@@ -609,3 +609,52 @@ Finally, he argues that the risk of a decision can extend well beyond the person
 A poor change could affect customers who rely on the existing product, so the team had to consider consequences for the broader company and the businesses it served.|一项不合适的改动会影响依赖现有产品的客户，所以团队必须考虑对整个公司和它所服务的企业的影响。
 Raggio ends by encouraging people with a new idea to use the knowledge already available inside the organization, even when doing so calls for patience and changes to the original plan.|拉焦最后鼓励有新想法的人善用组织里已有的知识，即使这需要耐心，也需要调整最初的计划。
 For example, a project lead can give another team a clear account of what they hope to build, then give that team time to explain its own priorities before requesting help.|例如，项目负责人可以清楚地向另一个团队说明想做的事，在请求帮助之前，也留时间让对方介绍自己团队优先要做什么。
+
+
+@simon_sinek_how_great_leaders_inspire_action|A2
+Simon Sinek begins by asking why a few leaders and organizations seem to attract support that others struggle to gain.|西蒙·斯涅克开场问，为什么有些领导者和组织似乎能获得其他人很难赢得的支持。
+He puts a computer company, the Wright brothers and Martin Luther King Jr. in the same talk to explore that question in different settings.|为了在不同背景下探讨这个问题，他在同一场演讲中提到一家电脑公司、莱特兄弟和马丁·路德·金。
+His explanation is a model with three circles, each of which stands for a question a speaker can answer.|他用三个圆组成的模型来解释，每个圆代表说话人可以回答的一个问题。
+---
+The outside question asks what someone makes or does, and the middle one asks how they go about it.|外圈问的是一个人制作什么或从事什么，中圈问的是他们如何做这件事。
+At the center is a question about purpose: what does the organization believe, and why is its work worth doing to the people involved?|圆心的问题涉及目的：这个组织相信什么，对参与者而言，这项工作为什么值得做？
+Sinek illustrates the order with two versions of a message about Apple computers.|斯涅克借两个版本的苹果电脑宣传语说明信息的排列顺序。
+In one version, the message begins with the product and tells the buyer it is easy to use.|在一个版本中，宣传语从产品说起，告诉买家它很容易使用。
+In the other, the message starts with a belief about doing things differently and then explains how the product expresses that belief.|在另一个版本中，宣传语先讲一种用不同方式做事的信念，再说明产品如何体现这种信念。
+---
+Sinek argues that the second order gives people something to identify with before they consider a purchase or decide to join a cause.|斯涅克认为，第二种顺序让人们在考虑购买或决定加入一项事业之前，先有一个可以认同的理念。
+In his own examples, that idea can be applied to a movement as well as a business.|在他自己的例子中，这个想法既能用来理解社会运动，也能用来理解商业。
+He uses the success of the Wright brothers to question the idea that the team with more money or better connections will always move an idea forward first.|他借莱特兄弟的成功来质疑一种看法：资金更多或人脉更广的团队，总能最先把想法付诸实践。
+To practice the distinction, describe your team's goal to a colleague before listing the tasks assigned to the team this week.|为了练习区分这两种顺序，可以先向同事描述团队的目标，再列出团队本周分到的任务。
+Ask which details helped your colleague understand why the work matters.|再问问同事，哪些细节帮助他们明白这项工作为什么重要。
+
+@seth_godin_how_to_get_your_ideas_to_spread|A2
+Seth Godin opens with the story of sliced bread to make a point about how an idea reaches people.|塞思·戈丁用切片面包的故事开场，说明一个想法是如何传到人们那里的。
+In his account, the work of inventing the product and making it at scale was only part of what made it catch on.|在他的讲述中，发明产品和批量生产只是它能够流行起来的一部分原因。
+People also had to learn what was useful about the product, and someone had to find a way to get their attention.|人们还得知道产品有什么用，也得有人找到吸引他们注意力的办法。
+---
+Godin describes a period when a company could advertise on television, sell more products and use the money it earned to buy more advertising.|戈丁描述了这样一个时期：公司可以投放电视广告、卖出更多产品，再用赚到的钱购买更多广告。
+He argues that the same cycle becomes less dependable when people have many channels to choose from and many messages competing for their time.|他认为，当人们有许多渠道可选、各种消息都在争夺他们的时间时，同样的循环就没那么可靠了。
+He recalls going to buy a pain reliever and choosing the one he usually bought, even after a competing brand had spent heavily on promotion.|他回忆自己去买止痛药时，尽管另一品牌花了很多钱推广，他还是选了平常买的那款。
+From his point of view as a customer, there was no problem that he needed the new brand to solve.|站在他这个顾客的角度，他没有需要新品牌来解决的问题。
+---
+That example helps explain his advice for marketing: look at what the audience already cares about and offer something they find worth talking about.|这个例子有助于理解他的营销建议：先看受众本来就在意什么，再提供他们觉得值得谈论的东西。
+The contrast with the bread story matters here: people had to learn about a new convenience, whereas Godin already had a pain reliever he was happy to buy.|这里和面包的故事正好形成对比：人们需要先了解一种新的便利，而戈丁已经有一种自己乐意买的止痛药。
+A small group of interested people may pass an idea on because it answers a need they can explain to someone else.|一小群感兴趣的人可能会转述某个想法，因为它回应了一种他们能说给别人听的需求。
+For a product presentation, you can use his question to test whether a listener can explain who the product helps and why it stands out.|做产品介绍时，可以用他提出的问题来检验听众能否说明产品帮助谁，以及它为什么显眼。
+
+@adam_galinsky_how_to_speak_up_for_yourself|A2
+Adam Galinsky studies what makes it hard for people to speak up in a meeting or a negotiation.|亚当·加林斯基研究人们为什么难以在会议或谈判中主动表达。
+He explains that people who feel they have little power often have fewer ways to raise a concern without being judged harshly.|他解释说，觉得自己权力较小的人，往往很难在提出疑虑时避免受到严厉评价。
+If they stay quiet, their needs may go unnoticed, but speaking more strongly can carry a social cost.|如果保持沉默，他们的需求可能被忽视，但说得强硬一些，也可能付出人际代价。
+---
+One strategy he discusses is asking for something on behalf of another person.|他谈到的一种做法是代表另一个人提出请求。
+He cites negotiation research in which people who were less assertive for themselves became more willing to make a strong request for someone else.|他引用一项谈判研究，在为自己争取时不那么直接的人，为别人争取时却更愿意明确提出要求。
+For times when you need to speak for yourself, he suggests first considering what the other person wants and offering options where possible.|当你需要为自己发声时，他建议先考虑对方想要什么，并尽可能提供几个选项。
+---
+He gives an example of a salesperson who offers a choice between a lower price with a shorter warranty and a higher price with a longer one.|他举了一个销售人员的例子：可以让顾客在低价短保修与高价长保修之间选择。
+The choice is meaningful because different customers may prefer different balances between cost and protection.|这种选择有意义，因为不同顾客可能更喜欢不同的费用和保障组合。
+To illustrate how hard it can be to see another person's viewpoint, he asks people to draw a letter on their own forehead.|为了说明从别人角度看问题有多难，他请大家在自己的额头上画一个字母。
+The letter can face outward so someone else can read it, or face the way the person doing the drawing would expect to read it.|可以让字母朝外，方便别人读懂，也可以按画字的人自己习惯阅读的方向来画。
+Galinsky also points out how much more comfortable it can feel to speak when you know someone in the room will listen or support you.|加林斯基也指出，当你知道房间里有人愿意听或支持你时，开口会轻松许多。
+You could try this before a meeting by asking a colleague to review your concern and by preparing two ways to address it.|开会前可以试试：请一位同事先听听你的疑虑，再准备两种处理方案。
