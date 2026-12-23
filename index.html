@@ -260,13 +260,539 @@ function installEditions(ls){
  for(const a of dailyFeed){try{const zh=JSON.parse(localStorage.getItem('reading.zh.'+a.uid)||'[]');a.lines.forEach((r,i)=>{if(zh[i])r[1]=zh[i]})}catch{}}
  for(const a of dailyFeed)for(const [t,z] of a.lines)sentences.set(key(t),[t,z,'']);
 }
+const [themeScenes, extraDefinitions] = [[[["家人与朋友",["mother","father","parent","sister","brother","family","child","daughter","son","wife","husband","friend","person","people","baby"]],["家里的房间",["house","room","kitchen","bathroom","bedroom","living","room","floor","wall","window","door","garden","apartment","furniture"]],["穿衣出门",["shirt","dress","coat","shoes","hat","bag","clothes","wear","jacket","jeans","skirt","trousers","sweater"]],["日常饮食",["food","bread","milk","egg","rice","meat","fish","apple","fruit","vegetable","tea","coffee","sugar","salt","cheese","chicken"]],["一周安排",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","today","tomorrow","week","month","year","calendar"]],["购物付款",["shop","buy","sell","price","money","cash","card","cheap","expensive","pay","change","cost","supermarket","market"]],["身体与感受",["head","hand","foot","arm","leg","eye","face","hair","mouth","tired","happy","hungry","thirsty","cold","hot"]],["约见朋友",["meet","call","come","go","wait","late","early","near","far","plan","walk","visit","invite","home"]],["休闲活动",["film","game","play","song","book","story","TV","sport","swimming","run","dance","draw","photo","cinema"]],["打理家务",["clean","wash","cook","open","close","put","take","bring","find","use","table","cup","plate","glass","box"]]],[["搬家安顿",["address","move","rent","flat","lift","upstairs","downstairs","neighbour","entrance","key","owner","bill","electricity","gas"]],["厨房配料",["ingredient","onion","garlic","pepper","oil","butter","flour","cake","soup","salad","sauce","menu","meal","pizza","pasta"]],["运动与锻炼",["exercise","activity","fitness","coach","practice","match","player","team","win","lose","race","pool","training"]],["休息与健康",["health","healthy","rest","pain","medicine","doctor","nurse","hospital","appointment","illness","sick","feel","energy"]],["天气与周末",["weather","cloud","rain","snow","wind","sunny","warm","dry","wet","temperature","forecast","picnic","outdoor","trip"]],["设备与上网",["phone","screen","message","website","video","download","email","online","internet","battery","mobile","app","button"]],["办事与出行",["bank","post","office","station","route","passenger","ticket","traffic","road","bike","bus","driver","direction"]],["节日和礼物",["festival","holiday","birthday","present","party","celebrate","guest","host","music","invitation","chocolate","card"]],["表达感受",["afraid","nervous","excited","bored","interested","surprised","worried","glad","upset","pleased","terrible","wonderful","funny"]],["做选择",["choose","decide","prefer","suggest","try","possible","different","favourite","option","reason","simple","difficult","important","agree"]]],[["习惯与自律",["routine","habit","regularly","limit","improve","aim","challenge","effort","goal","progress","focus","success","achieve","manage"]],["朋友相处",["relationship","trust","encourage","support","advice","respect","apologise","accept","refuse","admit","forgive","honest"]],["居住体验",["community","local","neighbourhood","comfortable","environment","atmosphere","area","resident","noise","clean","safe","private"]],["健康管理",["avoid","balance","diet","reduce","increase","regular","physical","mental","stress","relax","recover","recover","from","pressure"]],["网络生活",["account","password","connect","connection","contact","search","update","information","protect","share","access","media"]],["消费决定",["compare","value","quality","customer","product","offer","purchase","afford","suitable","choice","expect","expense"]],["休闲计划",["experience","recommend","explore","consider","arrange","cancel","prepare","organise","event","performance","audience"]],["解释与求助",["explain","describe","mention","discuss","understand","promise","suggest","recommend","clarify","advice","request","respond"]],["家庭安排",["responsibility","care","arrangement","collect","deliver","install","repair","replace","return","check","confirm"]],["日常判断",["likely","unlikely","possible","probably","definitely","perhaps","actually","clearly","generally","nearly","especially","instead"]]],[["时间与优先事项",["priority","commitment","deadline","manage","organise","realistic","practical","workload","schedule","arrange","productive"]],["沟通分歧",["assume","perspective","concern","argument","disagree","compromise","negotiate","convincing","reason","misunderstanding","assertive"]],["压力与恢复",["adapt","reflect","react","cope","recover","criticism","confidence","motivation","flexibility","wellbeing","resilience"]],["家庭预算",["budget","financial","income","expense","savings","afford","debt","payment","purchase","consumer","reduction"]],["信息可信度",["reliable","evidence","source","claim","fact","accurate","awareness","identify","misleading","verify","assumption"]],["好习惯的变化",["adjust","behaviour","maintain","establish","consistency","tendency","motivation","discipline","overcome","sustainable"]],["反思与选择",["evaluate","alternative","consequence","approach","benefit","drawback","outcome","risk","judgement","preference"]],["关系与边界",["boundary","expectation","agreement","empathy","feedback","respect","tolerant","sensitive","cooperation","interaction"]],["数字生活",["privacy","data","device","access","security","protect","consent","permission","content","platform"]],["生活方式",["leisure","independence","lifestyle","satisfaction","comfort","opportunity","variety","community","environment","individual"]]],[["见面打招呼",["hello","good","morning","welcome","please","thank","thanks","sorry","goodbye","yes","no","nice"]],["同事与部门",["office","company","job","manager","worker","boss","assistant","colleague","staff","group","department","business"]],["联系方式",["phone","number","address","send","call","message","contact","email","letter","reply","write"]],["开会时间",["day","morning","afternoon","Monday","today","tomorrow","calendar","start","finish","next","later"]],["材料与办公用品",["paper","pen","desk","computer","folder","file","notebook","book","page","print","copy"]],["地点与方向",["room","floor","door","building","entrance","right","left","waiting","near","inside","outside"]],["产品介绍入门",["product","name","price","colour","size","new","old","use","open","close","box"]],["客户接待入门",["guest","seat","water","tea","coffee","lunch","appointment","meet","wait","help"]],["订单基础",["order","buy","sell","cost","pay","money","bill","cash","card","bank"]],["安排工作",["work","task","plan","list","question","answer","ask","tell","check","need"]]],[["开会准备",["schedule","agenda","invite","confirm","arrange","meeting","appointment","discuss","purpose","topic","reminder"]],["电子邮件",["subject","attach","document","attachment","file","address","message","forward","reply","details","send"]],["产品演示",["feature","example","model","display","show","present","explain","simple","explain","how","support","design"]],["接待与服务",["visitor","customer","reception","welcome","host","guest","booking","service","provide","request","arrive"]],["海外展会",["exhibition","booth","display","product","brochure","sample","badge","visitor","hall","stand","contact"]],["报价入门",["quotation","price","discount","total","amount","payment","invoice","cost","charge","offer"]],["项目进展",["project","progress","update","report","develop","complete","finish","plan","activity","task"]],["远程会议",["internet","connection","online","video","screen","microphone","link","call","chat","mute"]],["反馈沟通",["feedback","problem","solution","concern","suggestion","improve","respond","review","recommend","change"]],["会后安排",["follow","up","action","decision","deadline","record","summary","confirm","collect","prepare","deliver"]]],[["主持会议",["facilitate","discussion","agenda","outcome","minutes","propose","agree","disagree","clarify","conclude"]],["跟进客户",["relationship","opportunity","concern","request","expectation","satisfaction","recommend","respond","feedback","follow","up"]],["新品介绍",["launch","feature","benefit","solution","demonstrate","comparison","design","option","improve","range"]],["展会线索",["exhibitor","attendee","demonstration","promote","conversation","prospect","contact","lead","presentation","enquire"]],["邮件沟通",["regarding","respond","confirm","reference","attach","document","update","revision","clarification","arrangement"]],["商务谈判",["proposal","offer","negotiate","accept","decline","discount","condition","deal","compromise","agreement"]],["订单及合同",["contract","invoice","payment","delivery","deposit","quantity","item","refund","receipt","guarantee"]],["团队管理",["assign","organise","coordinate","responsibility","progress","prioritise","goal","support","encourage","motivate"]],["售后工作",["complaint","fault","repair","replace","refund","guarantee","support","service","warranty","issue"]],["数据与报告",["figure","chart","summary","report","compare","performance","increase","decrease","evidence","record"]]],[["会议决策",["consensus","strategic","objective","stakeholder","input","decision","evaluate","implication","priority","resolution"]],["产品与市场",["positioning","segment","differentiate","branding","proposition","demand","competitor","strategy","release","adoption"]],["客户关系",["retention","acquisition","loyalty","rapport","escalation","satisfaction","partnership","credibility","commitment","expectations"]],["展会演讲",["keynote","pitch","showcase","delegate","prospect","networking","demonstration","endorsement","engagement","outreach"]],["商务写作",["correspondence","enquiry","revise","outline","specify","concise","accurate","formal","response","clarification"]],["谈判条款",["concession","counterpart","leverage","negotiation","compromise","bargaining","clause","contractual","obligation","settlement"]],["财务与报价",["margin","revenue","profit","budget","overhead","estimate","quotation","procurement","expenditure","forecast"]],["团队管理",["collaboration","accountability","delegation","capacity","motivation","leadership","conflict","alignment","productivity","performance"]],["供应链",["supplier","inventory","logistics","shipment","distribution","sourcing","manufacturer","warehouse","delivery","shortage"]],["商业策略",["growth","innovation","competitive","investment","sustainable","objective","market","expansion","risk","uncertainty"]]],[["认识工地",["site","road","bridge","work","build","worker","team","map","plan","new"]],["安全入场",["hat","boot","vest","glove","sign","stop","danger","safe","gate","entry"]],["工具",["hammer","saw","drill","tape","ruler","tool","ladder","rope","box","brush"]],["现场材料",["wood","metal","stone","sand","water","cement","brick","glass","plastic","pipe"]],["现场动作",["cut","dig","carry","lift","move","put","open","close","hold","push"]],["形状与位置",["line","point","edge","side","top","bottom","left","right","middle","corner"]],["施工交通",["truck","driver","wheel","traffic","car","bus","road","turn","cross","park"]],["尺寸与数量",["long","short","wide","high","low","deep","heavy","light","number","count"]],["天气与工期",["rain","wind","hot","cold","wet","dry","day","week","start","finish"]],["图纸入门",["draw","picture","page","paper","mark","colour","size","measure","plan","map"]]],[["道路设计基础",["lane","route","traffic","crossing","junction","pavement","road","sign","direction","level"]],["桥梁构件入门",["beam","deck","column","pier","span","cable","joint","support","steel","foundation"]],["CAD 绘图",["drawing","layer","line","curve","scale","angle","dimension","model","file","print"]],["BIM 与 GIS 入门",["model","data","map","coordinate","location","point","object","screen","layer","digital"]],["工地组织",["contractor","supervisor","engineer","survey","crew","worker","builder","schedule","progress","shift"]],["土方与排水",["soil","trench","drain","gravel","fill","slope","level","ground","excavation","earth"]],["施工材料",["concrete","cement","asphalt","mixture","surface","material","timber","aggregate","mesh","steel"]],["质量检查",["check","test","sample","defect","repair","mark","record","report","inspect","damage"]],["安全管理",["hazard","warning","equipment","protective","risk","barrier","training","accident","safe","emergency"]],["设备与工序",["crane","truck","machine","pump","drill","mixer","loader","excavator","transport","equipment"]]],[["道路设计",["alignment","gradient","junction","carriageway","shoulder","pavement","median","curve","profile","drainage"]],["桥梁工程",["abutment","bearing","girder","deck","pier","tendon","reinforcement","foundation","span","load"]],["CAD 出图",["section","elevation","geometry","offset","annotation","drawing","dimension","scale","layout","detail"]],["BIM 协同",["model","element","parameter","revision","discipline","coordination","clash","quantity","schedule","deliverable"]],["GIS 分析",["coordinate","projection","terrain","feature","parcel","raster","vector","buffer","layer","mapping"]],["施工管理",["contractor","procurement","estimate","sequence","milestone","inspection","handover","budget","programme","progress"]],["智慧工地",["sensor","dashboard","monitor","alert","threshold","network","device","camera","survey","drone"]],["人工智能",["algorithm","dataset","training","classify","detect","predict","label","model","output","accuracy"]],["试验与质量",["specimen","density","strength","durability","tolerance","defect","inspection","calibration","standard","test"]],["道路施工",["compaction","grading","subgrade","embankment","asphalt","kerb","excavation","fill","surface","drainage"]]],[["道路设计校核",["superelevation","curvature","clearance","corridor","alignment","gradient","embankment","sight","distance","crossfall","transition"]],["桥梁结构",["prestressing","deflection","torsion","shear","fatigue","bearing","abutment","girder","cantilever","diaphragm"]],["BIM 交付",["interoperability","federation","metadata","versioning","validation","parameter","georeferencing","authoring","deliverable","classification"]],["GIS 与测绘",["orthophoto","geodatabase","topology","georeferencing","datum","resolution","interpolation","terrain","contour","segmentation"]],["CAD 几何",["polyline","spline","chamfer","fillet","extrusion","tangent","perpendicular","constraint","coordinate","tolerancing"]],["施工策划",["commissioning","procurement","allocation","contingency","sequencing","constructability","subcontractor","programme","variation","mobilisation"]],["智慧工地",["telemetry","monitoring","calibration","latency","sensor","anomaly","dashboard","threshold","geofence","automation"]],["AI 工程应用",["inference","annotation","segmentation","validation","precision","recall","dataset","classifier","simulation","automation"]],["质量与维护",["deterioration","corrosion","remediation","durability","compliance","inspection","nonconformity","acceptance","maintenance","settlement"]],["数字孪生",["synchronisation","asset","lifecycle","simulation","integration","resilience","predictive","operational","feedback","optimisation"]],["施工进度与交付",["critical","path","baseline","float","delay","acceleration","productivity","inspection","certifying","commissioning","checklist","documentation","verification","acceptance","completion","forecast","interface","revision"]],["地下工程",["tunnel","shaft","invert","lining","excavation","grouting","dewatering","groundwater","settlement","vibration","instrumentation","retaining","wall","anchorage","slurry","borehole"]],["智慧工地数据治理",["database","query","schema","consistency","lineage","permissions","encryption","authentication","configuration","retention","audit","ingestion","migration","integration"]]],[["机场问路",["terminal","airport","gate","flight","plane","ticket","passport","arrival","departure","sign"]],["酒店基础",["hotel","room","key","bed","night","stay","book","check","in","check","out","reservation"]],["餐厅",["restaurant","menu","dish","meal","food","breakfast","lunch","dinner","drink","bill"]],["城市交通",["bus","train","metro","taxi","station","stop","road","line","map","driver"]],["问路与距离",["left","right","straight","near","far","across","corner","street","turn","walk"]],["景点游览",["visit","museum","park","beach","river","city","centre","garden","tower","photo"]],["购物",["money","price","pay","cash","card","buy","shop","size","change","receipt"]],["携带物品",["bag","luggage","phone","charger","clothes","coat","bottle","umbrella","shoes","backpack"]],["出行时间",["hour","minute","late","early","morning","evening","day","today","tomorrow","weekend"]],["请求帮助",["help","police","doctor","phone","lost","need","speak","repeat","slowly","understand"]]],[["订票",["booking","reserve","return","single","available","date","passenger","seat","departure","arrival"]],["机场值机",["check-in","baggage","boarding","pass","aisle","window","gate","luggage","security","queue"]],["接驳与换乘",["transfer","platform","connection","route","station","stop","timetable","underground","fare","travel"]],["酒店入住",["reception","receptionist","accommodation","deposit","keycard","room","service","check-out","included","booking"]],["点餐与需求",["ingredient","vegetarian","allergy","menu","portion","starter","dessert","water","bill","order"]],["问路",["direction","entrance","exit","crossroads","opposite","nearby","straight","traffic","crossing","foot"]],["景点",["guide","tour","ticket","exhibition","palace","castle","museum","crowded","view","visit"]],["费用与退款",["charge","fee","receipt","cash","exchange","refund","discount","currency","payment","total"]],["天气准备",["forecast","weather","temperature","sunny","rainy","snow","storm","coat","umbrella","wet"]],["遇到麻烦",["emergency","accident","police","hospital","medicine","lost","stolen","delay","problem","help"]]],[["转机安排",["connection","itinerary","stopover","terminal","transfer","gate","delay","cancel","departure","arrival"]],["交通购票",["reservation","fare","ticket","office","ticket","machine","route","validity","platform","conductor","carriage","timetable"]],["酒店需求",["accommodation","upgrade","availability","facilities","deposit","confirm","extend","cancel","complaint","reception"]],["旅行计划",["destination","itinerary","route","schedule","arrange","option","flexible","alternative","adventure","explore"]],["饮食",["allergic","dietary","allergy","ingredient","vegetarian","reservation","speciality","portion","service","cuisine"]],["境外沟通",["custom","culture","gesture","polite","respectful","formal","informal","appropriate","explain","clarify"]],["当地交通",["transportation","shuttle","toll","traffic","pedestrian","crossing","junction","pavement","queue","driver"]],["保险与改签",["insurance","policy","coverage","refund","claim","delay","compensation","cancellation","receipt","evidence"]],["应急沟通",["embassy","consulate","document","identity","medical","emergency","describe","assistance","treatment","contact"]],["户外旅行",["equipment","trail","hiking","backpack","campsite","landscape","coast","route","shelter","warning"]],["博物馆参观",["gallery","artwork","exhibit","collection","admission","guidebook","display","sculpture","architecture","history","entrance","locker"]]],[["航班变动",["disruption","cancellation","rebooking","compensation","carrier","itinerary","announcement","diversion","departure","reroute"]],["租车与道路",["rental","surcharge","deposit","deductible","coverage","mileage","navigation","toll","licence","liability"]],["住宿争议",["complaint","resolution","refund","reimbursement","accommodation","guarantee","availability","inconvenience","escalate","alternative"]],["跨文化沟通",["etiquette","convention","interpretation","misunderstanding","sensitivity","customs","interaction","hospitality","expectation","respectful"]],["会展商旅",["delegate","organiser","exhibitor","venue","registration","badge","invitation","schedule","itinerary","reception"]],["旅行保险",["coverage","exclusion","deductible","reimbursement","claim","documentation","policy","liability","medical","emergency"]],["边检与证件",["immigration","passport","visa","declaration","inspection","residency","document","itinerary","customs","permit"]],["旅游与可持续",["conservation","sustainable","impact","destination","community","heritage","responsible","preserve","awareness","wildlife"]],["户外准备",["terrain","altitude","route","forecast","navigation","equipment","shelter","emergency","precaution","evacuation"]],["旅行经历表达",["memorable","authentic","perspective","encounter","unfamiliar","adaptation","adventurous","worthwhile","rewarding","unexpected"]],["行程变更谈判",["exception","penalty","waiver","alternative","availability","confirmation","voucher","credit","validity","expiry","restriction","exception","accommodation","grievance","escalation","correspondence"]],["参与当地活动",["participation","reservation","workshop","ceremony","festival","tradition","host","community","orientation","interpretation","instructor","volunteer","guided","announcement","exhibit","curator"]]]],{"abutment":{"ipa":"/ә'bʌtmәnt/","defs":[["n. 邻接, 接界, 桥台","n. point of contact between two objects or parts"]],"uses":[]},"acceleration":{"ipa":"/әk.selә'reiʃәn/","defs":[["n. 加速, 促进, 加速度","n. an increase in rate of change"]],"uses":[]},"acceptance":{"ipa":"/әk'septәns/","defs":[["n. 接受, 接纳, 承认, 同意, 赞同, 容忍, 相信","n. the state of being acceptable and accepted"]],"uses":[]},"accountability":{"ipa":"/ә.kauntә'biliti/","defs":[["n. 负有责任, 可说明性","n. responsibility to someone or for some activity"]],"uses":[]},"accuracy":{"ipa":"/'ækjurәsi/","defs":[["n. 精确, 正确","n. the quality of being near to the true value"]],"uses":[]},"acquisition":{"ipa":"/.ækwi'ziʃәn/","defs":[["n. 获得, 获得物","n. the act of contracting or assuming or acquiring possession of something"]],"uses":[]},"adaptation":{"ipa":"/.ædæp'teiʃәn/","defs":[["n. 适应, 改编, 改编本","n. a written work (as a novel) that has been recast in a new form"]],"uses":[]},"adjust":{"ipa":"/ә'dʒʌst/","defs":[["vt. 调整, 使适应于, 校准","v. alter or regulate so as to achieve accuracy or conform to a standard"]],"uses":[]},"admission":{"ipa":"/әd'miʃәn/","defs":[["n. 准许进入, 入场费, 录用, 承认","n. the act of admitting someone to enter"]],"uses":[]},"adoption":{"ipa":"/ә'dɒpʃәn/","defs":[["n. 采用, 采纳, 收养","n. the act of accepting with approval; favorable reception"]],"uses":[]},"adventurous":{"ipa":"/әd'ventʃәrәs/","defs":[["a. 喜欢冒险的, 有进取心的, 危险的","a. willing to undertake or seeking out new and daring enterprises"]],"uses":[]},"aggregate":{"ipa":"/'ægrigәt/","defs":[["n. 合计, 总计, 聚集体","n. material such as sand or gravel used with cement and water to make concrete, mortar, or plaster"]],"uses":[]},"aisle":{"ipa":"/ail/","defs":[["n. 走廊, 侧廊, 过道","n. a long narrow passage (as in a cave or woods)"]],"uses":[]},"alert":{"ipa":"/ә'lә:t/","defs":[["a. 警觉的, 灵敏的, 留心的","n. condition of heightened watchfulness or preparation for action"]],"uses":[]},"algorithm":{"ipa":"/'ælgәriðm/","defs":[["n. 算法","n. a precise rule (or set of rules) specifying how to solve some problem"]],"uses":[]},"alignment":{"ipa":"/ә'lainmәnt/","defs":[["n. 队列, 结盟, 校正","n. the spatial property possessed by an arrangement or position of things in a straight line or in parallel lines"]],"uses":[]},"allergic":{"ipa":"/ә'lә:dʒik/","defs":[["a. 对...过敏的, 极反感的","a. characterized by or caused by allergy"]],"uses":[]},"allergy":{"ipa":"/'ælәdʒi/","defs":[["n. 变应性, 反感, 厌恶","n. hypersensitivity reaction to a particular allergen; symptoms can vary greatly in intensity"]],"uses":[]},"allocation":{"ipa":"/.ælәu'keiʃәn/","defs":[["n. 配置, 分配, 拨给","n. (computer science) the assignment of particular areas of a magnetic disk to particular data or instructions"]],"uses":[]},"altitude":{"ipa":"/'æltitju:d/","defs":[["n. 高度, 海拔, 高处","n. elevation especially above sea level or above the earth's surface"]],"uses":[]},"anchorage":{"ipa":"/'æŋkәridʒ/","defs":[["n. 下锚, 锚地, 停泊税","n. the condition of being secured to a base"]],"uses":[]},"annotation":{"ipa":"/ænәu'teiʃәn/","defs":[["n. 注解, 评注","n. the act of adding notes"]],"uses":[]},"anomaly":{"ipa":"/ә'nɒmәli/","defs":[["n. 不规则, 反常事物, 畸形","n. deviation from the normal or common order or form or rule"]],"uses":[]},"apologise":{"ipa":"/ә'pɔlәdʒaiz/","defs":[["vi. 道歉（等于apologize）","v defend, explain, clear away, or make excuses for by reasoning"]],"uses":[]},"artwork":{"ipa":"/'ɑ:twә:k/","defs":[["n. 插图, 艺术作品","n. photographs or other visual representations in a printed publication"]],"uses":[]},"asphalt":{"ipa":"/'æsfælt/","defs":[["n. 柏油","n. mixed asphalt and crushed gravel or sand; used especially for paving but also for roofing"]],"uses":[]},"assertive":{"ipa":"/ә'sә:tiv/","defs":[["a. 武断的, 过分自信的","a. aggressively self-assured"]],"uses":[]},"asset":{"ipa":"/'æset/","defs":[["n. 资产, 有益的东西","n. a useful or valuable quality"]],"uses":[]},"assign":{"ipa":"/ә'sain/","defs":[["vt. 分配, 指派, 赋值","v. give out"]],"uses":[]},"assistance":{"ipa":"/ә'sistәns/","defs":[["n. 协助, 援助","n the activity of contributing to the fulfillment of a need or furtherance of an effort or purpose"]],"uses":[]},"assumption":{"ipa":"/ә'sʌmpʃәn/","defs":[["n. 假定, 自负, 担任, 假装","n. a hypothesis that is taken for granted"]],"uses":[]},"attachment":{"ipa":"/ә'tʃætʃmәnt/","defs":[["n. 连接, 附属物, 连接物, 爱慕","n. a feeling of affection for a person or an institution"]],"uses":[]},"attendee":{"ipa":"/æten'di:/","defs":[["[计] 出席人, 参加者, 被照顾者, 被服务者","n a person who is present and participates in a meeting"]],"uses":[]},"audit":{"ipa":"/'ɒ:dit/","defs":[["n. 审计, 查帐","n. a methodical examination or review of a condition or situation"]],"uses":[]},"authentic":{"ipa":"/ɒ:'θentik/","defs":[["a. 可靠的, 可信的, 真正的","s. conforming to fact and therefore worthy of belief"]],"uses":[]},"authentication":{"ipa":"/ɒ:θenti'keiʃәn/","defs":[["n. 证明可信, 证实为真, 使具法律效力","n. a mark on an article of trade to indicate its origin and authenticity"]],"uses":[]},"automation":{"ipa":"/.ɒ:tә'meiʃәn/","defs":[["n. 自动化, 自动操作","n. the act of implementing the control of equipment with advanced technology; usually involving electronic hardware"]],"uses":[]},"availability":{"ipa":"/ә.veilә'biliti/","defs":[["n. 有效性, 可利用性, 可利用的人","n the quality of being at hand when needed"]],"uses":[]},"awareness":{"ipa":"/ә'weәnis/","defs":[["n. 意识, 认识","n. having knowledge of"]],"uses":[]},"backpack":{"ipa":"/'bækpæk/","defs":[["n. 远足用的背包；双肩背包, 背包","n. a bag carried by a strap on your back or shoulder"]],"uses":[]},"badge":{"ipa":"/bædʒ/","defs":[["n. 徽章, 标记","n. an emblem (a small piece of plastic or cloth or metal) that signifies your status (rank or membership or affiliation etc.)"]],"uses":[]},"baggage":{"ipa":"/'bægidʒ/","defs":[["n. 行李","n. cases used to carry belongings when traveling"]],"uses":[]},"bargaining":{"ipa":"/'bɑ:giniŋ/","defs":[["n. 讨价还价, 谈判, 交涉","n. the negotiation of the terms of a transaction or agreement"]],"uses":[]},"baseline":{"ipa":"/'beislain/","defs":[["n. 基线, 基准","n. an imaginary line or standard by which things are measured or compared"]],"uses":[]},"beam":{"ipa":"/bi:m/","defs":[["n. 横梁, 杆, 光线, 容光焕发","n. long thick piece of wood or metal or concrete, etc., used in construction"]],"uses":[]},"bearing":{"ipa":"/'bєәriŋ/","defs":[["n. 举止, 轴承, 忍受, 关系, 意义, 方向, 生育","n. relevant relation or interconnection"]],"uses":[]},"boarding":{"ipa":"/'bɒ:diŋ/","defs":[["n. 木板","n. the act of passengers and crew getting aboard a ship or aircraft"]],"uses":[]},"booking":{"ipa":"/'bukiŋ/","defs":[["n. 预约演出合同","n. the act of reserving (a place or passage) or engaging the services of (a person or group)"]],"uses":[]},"booth":{"ipa":"/bu:θ/","defs":[["n. 亭, 摊棚","n. a table (in a restaurant or bar) surrounded by two high-backed benches"]],"uses":[]},"boundary":{"ipa":"/'baundri/","defs":[["n. 边界, 分界线","n. the line or plane indicating the limit or extent of something"]],"uses":[]},"brick":{"ipa":"/brik/","defs":[["n. 砖块, 积木","n. rectangular block of clay baked by the sun or in a kiln; used as a building or paving material"]],"uses":[]},"brochure":{"ipa":"/'brәuʃә/","defs":[["n. 小册子, 小册","n a small book usually having a paper cover"]],"uses":[]},"buffer":{"ipa":"/'bʌfә/","defs":[["n. 缓冲器, 缓冲区","n. (chemistry) an ionic compound that resists changes in its pH"]],"uses":[]},"builder":{"ipa":"/'bildә/","defs":[["n. 建立者","n. a substance added to soaps or detergents to increase their cleansing action"]],"uses":[]},"calendar":{"ipa":"/'kælindә/","defs":[["n. 日历, 日程表","n. a system of timekeeping that defines the beginning and length and divisions of the year"]],"uses":[]},"calibration":{"ipa":"/.kæli'breiʃәn/","defs":[["n. 口径测定, 刻度, 校准","n. the act of checking or adjusting (by comparison with a standard) the accuracy of a measuring instrument"]],"uses":[]},"campsite":{"ipa":"/kæmp'sait/","defs":[["n. 营地","n. a site where people on holiday can pitch a tent"]],"uses":[]},"cancellation":{"ipa":"/kænsә'leiʃәn/","defs":[["n. 取消, 作废, 注销戳","n. the act of cancelling; calling off some arrangement"]],"uses":[]},"cantilever":{"ipa":"/'kæntili:vә/","defs":[["n. 悬臂","n. projecting horizontal beam fixed at one end only"]],"uses":[]},"carriage":{"ipa":"/'kæridʒ/","defs":[["n. 马车, 客车, 举止, 运输","n. a vehicle with wheels drawn by one or more horses"]],"uses":[]},"carriageway":{"ipa":"/'kæridʒwei/","defs":[["n. 车行道","n. one of the two sides of a motorway where traffic travels in one direction only usually in two or three lanes"]],"uses":[]},"carrier":{"ipa":"/'kæriә/","defs":[["n. 运送者, 邮递员, 带菌者","n. someone whose employment involves carrying something"]],"uses":[]},"cement":{"ipa":"/si'ment/","defs":[["n. 水泥, 胶结剂","n. concrete pavement is sometimes referred to as cement"]],"uses":[]},"certifying":{"ipa":"/ˈsə:tifaiŋ/","defs":[["v. （尤指书面）证明( certify的现在分词 ); 发证书给…; 证明（某人）患有精神病; 颁发（或授予）专业合格证书","v provide evidence for; stand as proof of; show by one's behavior, attitude, or external attributes"]],"uses":[]},"chamfer":{"ipa":"/'tʃæmfә/","defs":[["n. 斜面, 槽","n two surfaces meeting at an angle different from 90 degrees"]],"uses":[]},"charger":{"ipa":"/'tʃɑ:dʒә/","defs":[["n. 充电器, 冲锋者, 战马","n. formerly a strong swift horse ridden into battle"]],"uses":[]},"clarification":{"ipa":"/.klærifi'keiʃәn/","defs":[["n. 澄清, 净化","n. an interpretation that removes obstacles to understanding"]],"uses":[]},"clarify":{"ipa":"/'klærifai/","defs":[["vi. 澄清, 阐明","v. make clear and (more) comprehensible"]],"uses":[]},"clash":{"ipa":"/klæʃ/","defs":[["n. 冲突, 撞击声, 抵触","n. a state of conflict between persons"]],"uses":[]},"classification":{"ipa":"/.klæsifi'keiʃәn/","defs":[["n. 分类, 分级","n. a group of people or things arranged by class or category"]],"uses":[]},"classifier":{"ipa":"/'klæsifaiә/","defs":[["n. 分类者, 分粒器, 分级机, 汉语中的量词","n. a person who creates classifications"]],"uses":[]},"classify":{"ipa":"/'klæsifai/","defs":[["vt. 分类, 归类, 分等","v. arrange or order by classes or categories"]],"uses":[]},"clearance":{"ipa":"/'kliәrәns/","defs":[["n. 清除, 间隙","n. the distance by which one thing clears another; the space between them"]],"uses":[]},"collaboration":{"ipa":"/kә.læbә'ræʃәn/","defs":[["n. 合作, 勾结","n. act of working jointly"]],"uses":[]},"commissioning":{"ipa":"/kә'miʃәniŋ/","defs":[["[计] 试的","n the act of granting authority to undertake certain functions"]],"uses":[]},"compaction":{"ipa":"/kәm'pækʃәn/","defs":[["[计] 压缩, 浓缩, 精简, 简缩","n. an increase in the density of something"]],"uses":[]},"compensation":{"ipa":"/.kɒmpen'seiʃәn/","defs":[["n. 补偿, 赔偿金, 工资","n. something (such as money) given or received as payment or reparation (as for a service or loss or injury)"]],"uses":[]},"completion":{"ipa":"/kәm'pli:ʃәn/","defs":[["n. 完成","n. (American football) a successful forward pass in football"]],"uses":[]},"compliance":{"ipa":"/kәm'plaiәns/","defs":[["n. 遵从, 顺从, 屈从","n acting according to certain accepted standards"]],"uses":[]},"compromise":{"ipa":"/'kɒmprәmaiz/","defs":[["n. 妥协, 折中, 折中方案, 和解","n. a middle way between two extremes"]],"uses":[]},"concession":{"ipa":"/kәn'seʃәn/","defs":[["n. 特许, 让步, 认可","n. a contract granting the right to operate a subsidiary business"]],"uses":[]},"concise":{"ipa":"/kәn'sais/","defs":[["a. 简洁的, 简明的","a. expressing much in few words"]],"uses":[]},"concrete":{"ipa":"/'kɒnkri:t/","defs":[["n. 凝结物, 混凝土","n. a strong hard building material composed of sand and gravel and cement and water"]],"uses":[]},"conductor":{"ipa":"/kәn'dʌktә/","defs":[["n. 领导者, 指挥者, 售票员, 向导","n. the person who leads a musical group"]],"uses":[]},"configuration":{"ipa":"/kәn.figju'reiʃәn/","defs":[["n. 结构, 表面配置, 外形, 配置","n. an arrangement of parts or elements"]],"uses":[]},"confirmation":{"ipa":"/.kɒnfә'meiʃәn/","defs":[["n. 证实, 证明, 批准, 确认","n. additional proof that something that was believed (some fact or hypothesis or theory) is correct"]],"uses":[]},"consensus":{"ipa":"/kәn'sensәs/","defs":[["n. 合意, 一致, 同感","n. agreement in the judgment or opinion reached by a group as a whole"]],"uses":[]},"consent":{"ipa":"/kәn'sent/","defs":[["n. 同意, 许可","n. permission to do something"]],"uses":[]},"conservation":{"ipa":"/.kɒnsә'veiʃәn/","defs":[["n. 保护, 保存","n. an occurrence of improvement by virtue of preventing loss or injury or other change"]],"uses":[]},"consistency":{"ipa":"/kәn'sistәnsi/","defs":[["n. 坚硬性, 黏稠度, 一致性","n. the property of holding together and retaining its shape"]],"uses":[]},"constraint":{"ipa":"/kәn'streint/","defs":[["n. 强制, 约束","n. the state of being physically constrained"]],"uses":[]},"consulate":{"ipa":"/'kɒnsjulit/","defs":[["n. 领事, 领事任期, 领事馆","n. diplomatic building that serves as the residence or workplace of a consul"]],"uses":[]},"contingency":{"ipa":"/kәn'tindʒәnsi/","defs":[["n. 偶然性, 可能性, 意外事故","n. the state of being contingent on something"]],"uses":[]},"contour":{"ipa":"/'kɒntuә/","defs":[["n. 轮廓","n. a line drawn on a map connecting points of equal height"]],"uses":[]},"contractor":{"ipa":"/'kɒntræktә/","defs":[["n. 立契约的人, 承包商","n. someone (a person or firm) who contracts to build things"]],"uses":[]},"contractual":{"ipa":"/kәn'træktʃuәl/","defs":[["a. 契约的","a. relating to or part of a binding legal agreement"]],"uses":[]},"convention":{"ipa":"/kәn'venʃәn/","defs":[["n. 大会, 协定, 惯例, 约定","n. a large formal assembly"]],"uses":[]},"convincing":{"ipa":"/kәn'vinsiŋ/","defs":[["a. 使人信服的, 有力的, 令人心悦诚服的","a. causing one to believe the truth of something"]],"uses":[]},"cooperation":{"ipa":"/kәu.ɒpә'reiʃәn/","defs":[["n. 合作, 协力, 配合","n. joint operation or action"]],"uses":[]},"coordinate":{"ipa":"/kәu'ɒ:dineit/","defs":[["n. 同等的人(或物), 坐标","n. a number that identifies a position relative to an axis"]],"uses":[]},"coordination":{"ipa":"/kәu.ɒ:di'neiʃәn/","defs":[["n. 同等, 协调","n. the skillful and effective interaction of movements"]],"uses":[]},"cope":{"ipa":"/kәup/","defs":[["vi. 竞争, 应付","n. a long cloak; worn by a priest or bishop on ceremonial occasions"]],"uses":[]},"correspondence":{"ipa":"/.kɒri'spɒndәns/","defs":[["n. 相符, 通信, 信件","n. communication by the exchange of letters"]],"uses":[]},"corridor":{"ipa":"/'kɒridɒ:/","defs":[["n. 走廊, 回廊, 人口密集地带","n. an enclosed passageway; rooms usually open onto it"]],"uses":[]},"corrosion":{"ipa":"/kә'rәuʒәn/","defs":[["n. 腐蚀, 侵蚀, 腐蚀产生的物质, 铁锈, 锈","n. a state of deterioration in metals caused by oxidation or chemical action"]],"uses":[]},"counterpart":{"ipa":"/'kauntәpɑ:t/","defs":[["n. 副本, 复本, 配对物, 相应物","n. a person or thing having the same function or characteristics as another"]],"uses":[]},"coverage":{"ipa":"/'kʌvәridʒ/","defs":[["n. 覆盖的范围, 保险总额, 新闻报导","n. the total amount and type of insurance carried"]],"uses":[]},"crane":{"ipa":"/krein/","defs":[["n. 鹤, 起重机","n. United States writer (1871-1900)"]],"uses":[]},"credibility":{"ipa":"/.kredi'biliti/","defs":[["n. 可信用, 确实性, 可靠","n. the quality of being believable or trustworthy"]],"uses":[]},"crossing":{"ipa":"/'krɒsiŋ/","defs":[["n. 横越, 横渡, 交叉点, 渡口","n. traveling across"]],"uses":[]},"cuisine":{"ipa":"/kwi:'zi:n/","defs":[["n. 烹调风格, 烹调法, 烹饪, 厨房","n. the practice or manner of preparing food or the food so prepared"]],"uses":[]},"curator":{"ipa":"/kjuә'reitә/","defs":[["n. 管理者, 经理, 主管人, 掌管者, 馆长, 大学学监, 监护人, 保护人","n. the custodian of a collection (as a museum or library)"]],"uses":[]},"curvature":{"ipa":"/'kә:vәtʃә/","defs":[["n. 弯曲, 曲率","n. (medicine) a curving or bending; often abnormal"]],"uses":[]},"dashboard":{"ipa":"/'dæʃbɒ:d/","defs":[["n. 仪表板, 挡泥板","n. instrument panel on an automobile or airplane containing dials and controls"]],"uses":[]},"database":{"ipa":"/'deitәbeis/","defs":[["n. 数据库","n. an organized body of related information"]],"uses":[]},"datum":{"ipa":"/'deitәm/","defs":[["n. 论据, 材料, 资料, 已知数","n. an item of factual information derived from measurement or research"]],"uses":[]},"deadline":{"ipa":"/'dedlain/","defs":[["n. 最后期限, 截止期限","n. the point in time at which something must be completed"]],"uses":[]},"deck":{"ipa":"/dek/","defs":[["n. 甲板, (汽车后部的)行李仓","n. any of various platforms built into a vessel"]],"uses":[]},"declaration":{"ipa":"/.deklә'reiʃәn/","defs":[["n. 宣告, 说明, 宣布","n. a statement that is emphatic and explicit (spoken or written)"]],"uses":[]},"deductible":{"ipa":"/di'dʌktәbl/","defs":[["a. 可扣除的","n. (taxes) an amount that can be deducted (especially for the purposes of calculating income tax)"]],"uses":[]},"defect":{"ipa":"/di'fekt/","defs":[["n. 缺点","n. an imperfection in a bodily system"]],"uses":[]},"deflection":{"ipa":"/di'flekʃәn/","defs":[["n. 歪斜, 偏, 偏向","n. a twist or aberration; especially a perverse or abnormal way of judging or acting"]],"uses":[]},"delegate":{"ipa":"/'deligeit/","defs":[["n. 代表","n. a person appointed or elected to represent others"]],"uses":[]},"delegation":{"ipa":"/.deli'geiʃәn/","defs":[["n. 代表团, 派遣代表团, 代表的地位(或权力)","n a group of representatives or delegates"]],"uses":[]},"deliverable":{"ipa":"/di'livәrәbl/","defs":[["[计] 可交付的, 可投递的","n. something that can be provided as the product of development"]],"uses":[]},"demonstration":{"ipa":"/.demәn'streiʃәn/","defs":[["n. 示范, 实证","n. a show of military force or preparedness"]],"uses":[]},"density":{"ipa":"/'densiti/","defs":[["n. 密度","n. the amount per unit size"]],"uses":[]},"deposit":{"ipa":"/di'pɒzit/","defs":[["n. 存款, 定金, 堆积物","n. the phenomenon of sediment or gravel accumulating"]],"uses":[]},"deterioration":{"ipa":"/di.tiәriә'reiʃәn/","defs":[["n. 恶化, 衰退, 退化","n. a symptom of reduced quality or strength"]],"uses":[]},"diaphragm":{"ipa":"/'daiәfræm/","defs":[["n. 横隔膜, (摄影机的)光圈","n. a mechanical device in a camera that controls size of aperture of the lens"]],"uses":[]},"dietary":{"ipa":"/'daiәtәri/","defs":[["a. 饮食的","n. a regulated daily food allowance"]],"uses":[]},"differentiate":{"ipa":"/.difә'renʃieit/","defs":[["v. 区别, 区分","v. calculate a derivative; take the derivative"]],"uses":[]},"dimension":{"ipa":"/dai'menʃәn/","defs":[["n. 尺寸, 次元, 面积, 维数","n. the magnitude of something in a particular direction (especially length or width or height)"]],"uses":[]},"disruption":{"ipa":"/dis'rʌpʃәn/","defs":[["n. 分裂, 崩溃, 瓦解","n. the act of causing disorder"]],"uses":[]},"diversion":{"ipa":"/dai'vә:ʒәn/","defs":[["n. 转移","n. an activity that diverts or amuses or stimulates"]],"uses":[]},"documentation":{"ipa":"/.dɒkjumen'teiʃәn/","defs":[["n. (总称)文件","n. confirmation that some fact or statement is true through the use of documentary evidence"]],"uses":[]},"drain":{"ipa":"/drein/","defs":[["n. 排水沟, 消耗, 排水","n. emptying something accomplished by allowing liquid to run out of it"]],"uses":[]},"drainage":{"ipa":"/'dreinidʒ/","defs":[["n. 排水","n emptying something accomplished by allowing liquid to run out of it"]],"uses":[]},"drawback":{"ipa":"/'drɒ:bæk/","defs":[["n. 缺点, 退税","n. the quality of being a hindrance"]],"uses":[]},"drill":{"ipa":"/dril/","defs":[["n. 钻孔机, 钻子, 播种机, 粗斜纹布","n. a tool with a sharp point and cutting edges for making holes in hard materials (usually rotating rapidly or by repeated blows)"]],"uses":[]},"drone":{"ipa":"/drәun/","defs":[["n. 雄蜂, 懒惰者, 嗡嗡的声音, 无人驾驶飞机(或船)","n. stingless male bee in a colony of social bees (especially honeybees) whose sole function is to mate with the queen"]],"uses":[]},"durability":{"ipa":"/,djuәrә'biliti/","defs":[["[计] 耐久性, 耐用性, 持久性","n permanence by virtue of the power to resist stress or force"]],"uses":[]},"elevation":{"ipa":"/.eli'veiʃәn/","defs":[["n. 海拔, 提高, 仰角","n. the event of something being raised upward"]],"uses":[]},"embankment":{"ipa":"/im'bæŋkmәnt/","defs":[["n. 堤防, 筑堤","n. a long artificial mound of stone or earth; built to hold back water or to support a road or as protection"]],"uses":[]},"embassy":{"ipa":"/'embәsi/","defs":[["n. 大使馆, 大使馆全体人员","n. a diplomatic building where ambassadors live or work"]],"uses":[]},"empathy":{"ipa":"/'empæθik/","defs":[["n. 移情作用, 共鸣","n. understanding and entering into another's feelings"]],"uses":[]},"encryption":{"ipa":"/-'kripʃən/","defs":[["[计] 加密","n the activity of converting data or information into code"]],"uses":[]},"endorsement":{"ipa":"/in'dɒ:smәnt/","defs":[["n. 支持, 认可, 背书","n. a promotional statement (as found on the dust jackets of books)"]],"uses":[]},"engagement":{"ipa":"/in'geidʒdmәnt/","defs":[["n. 诺言, 约会, 婚约, 交战","n. employment for performers or performing groups that lasts for a limited period of time"]],"uses":[]},"enquire":{"ipa":"/in'kwaiә/","defs":[["v. 询问","v inquire about"]],"uses":[]},"escalate":{"ipa":"/'eskәleit/","defs":[["vi. 逐步扩大, 逐步升高, 逐步增强","v. increase in extent or intensity"]],"uses":[]},"escalation":{"ipa":"/.eskә'leiʃәn/","defs":[["n. 扩大, 增加","n. an increase to counteract a perceived discrepancy"]],"uses":[]},"etiquette":{"ipa":"/eti'ket/","defs":[["n. 礼仪, 礼节, 成规","n. rules governing socially acceptable behavior"]],"uses":[]},"evacuation":{"ipa":"/i.vækju'eiʃәn/","defs":[["n. 撤退, 疏散","n. the act of evacuating; leaving a place in an orderly fashion; especially for protection"]],"uses":[]},"excavation":{"ipa":"/.ekskә'veiʃәn/","defs":[["n. 挖掘, 发掘, 挖掘的洞","n. the act of digging"]],"uses":[]},"excavator":{"ipa":"/'ekskәveitә/","defs":[["n. 开凿者, 开凿机, 挖土机","n. a workman who excavates for foundations of buildings or for quarrying"]],"uses":[]},"exception":{"ipa":"/ik'sepʃәn/","defs":[["n. 例外, 除外, 异议","n. a deliberate act of omission"]],"uses":[]},"exclusion":{"ipa":"/ik'sklu:ʒәn/","defs":[["n. 排除, 除外, 逐出","n. the state of being excluded"]],"uses":[]},"exhibit":{"ipa":"/ig'zibit/","defs":[["n. 显示, 显现, 展览品, 陈列品, 展览","n. an object or statement produced before a court of law and referred to while giving evidence"]],"uses":[]},"exhibitor":{"ipa":"/i^'zibitә(r)/","defs":[["n. (展览会的)参加者, 电影院经理, 电影院老板, 电影放映者, 展出者","n. someone who organizes an exhibit for others to see"]],"uses":[]},"exit":{"ipa":"/'eksit/","defs":[["n. 出口, 退场, 离去, 去世","n. an opening that permits escape or release"]],"uses":[]},"expansion":{"ipa":"/ik'spænʃәn/","defs":[["n. 扩充, 开展, 膨胀","n. the act of increasing (something) in size or volume or quantity or scope"]],"uses":[]},"expectations":{"ipa":"/ekspek'teɪʃnz/","defs":[["n. 希望( expectation的复数形式 ); 预料; （被）预期; [常作复数] 期望的事情","n. belief about (or mental picture of) the future"]],"uses":[]},"expenditure":{"ipa":"/ik'spenditʃә/","defs":[["n. 开支, 费用, 用光, 消费额","n money paid out; an amount spent"]],"uses":[]},"expiry":{"ipa":"/ik'spairi/","defs":[["n. 终结, 满期, 呼气, 断气","n a coming to an end of a contract period"]],"uses":[]},"extrusion":{"ipa":"/ek'stru:ʒәn/","defs":[["n. 挤出, 推出, 赶出","n. squeezing out by applying pressure"]],"uses":[]},"facilitate":{"ipa":"/fә'siliteit/","defs":[["vt. 使容易, 促进, 帮助","v. make easier"]],"uses":[]},"fare":{"ipa":"/fєә/","defs":[["n. 费用, 旅客, 食物","n. the sum charged for riding in a public conveyance"]],"uses":[]},"fatigue":{"ipa":"/fә'ti:g/","defs":[["n. 疲乏, 疲劳","n. temporary loss of strength and energy resulting from hard physical or mental work"]],"uses":[]},"federation":{"ipa":"/fedә'reiʃәn/","defs":[["n. 联邦, 联合, 联盟","n. an organization formed by merging several groups or parties"]],"uses":[]},"fillet":{"ipa":"/'filit/","defs":[["n. 头带, 带子","n. a boneless steak cut from the tenderloin of beef"]],"uses":[]},"flexibility":{"ipa":"/.fleksi'biliti/","defs":[["n. 弹性, 适应性","n. the property of being flexible; easily bent or shaped"]],"uses":[]},"folder":{"ipa":"/'fәuldә/","defs":[["n. 文件夹, 折纸机, 折叠式书本, 卷宗","n. covering that is folded over to protect the contents"]],"uses":[]},"forecast":{"ipa":"/'fɒ:kɑ:st/","defs":[["n. 预想, 预测, 预报","v. predict in advance"]],"uses":[]},"foundation":{"ipa":"/faun'deiʃәn/","defs":[["n. 基础, 根据, 建立","n. the basis on which something is grounded"]],"uses":[]},"garlic":{"ipa":"/'gɑ:lik/","defs":[["n. 大蒜","n. bulbous herb of southern Europe widely naturalized; bulb breaks up into separate strong-flavored cloves"]],"uses":[]},"geometry":{"ipa":"/dʒi'ɒmәtri/","defs":[["n. 几何学","n. the pure mathematics of points and lines and curves and surfaces"]],"uses":[]},"gesture":{"ipa":"/'dʒestʃә/","defs":[["n. 手势, 姿态","n. motion of hands or body to emphasize or help to express a thought or feeling"]],"uses":[]},"girder":{"ipa":"/'gә:dә/","defs":[["n. 大梁, 主梁","n. a beam made usually of steel; a main support in a structure"]],"uses":[]},"gradient":{"ipa":"/'greidiәnt/","defs":[["n. 倾斜度, 梯度, 坡度, 斜率","n. a graded change in the magnitude of some physical quantity or dimension"]],"uses":[]},"grading":{"ipa":"/'^reidiŋ/","defs":[["[经] 分级, 归类","n. changing the ground level to a smooth horizontal or gently sloping surface"]],"uses":[]},"gravel":{"ipa":"/'grævәl/","defs":[["n. 砂砾, 碎石","n. rock fragments and pebbles"]],"uses":[]},"grievance":{"ipa":"/'gri:vәns/","defs":[["n. 委屈, 冤情, 苦况","n. an allegation that something imposes an illegal obligation or denies some legal right or causes injustice"]],"uses":[]},"guidebook":{"ipa":"/'gaidbuk/","defs":[["n. 指南, 手册, 要览","n. something that offers basic information or instruction"]],"uses":[]},"guided":{"ipa":"/'ɡaidid/","defs":[["a. 有指导的；有向导的","a. subject to guidance or control especially after launching"]],"uses":[]},"hammer":{"ipa":"/'hæmә/","defs":[["n. 锤, 铁锤, 钉锤","n. the part of a gunlock that strikes the percussion cap when the trigger is pulled"]],"uses":[]},"handover":{"ipa":"/'hændәuvә/","defs":[["[计] 转移, 转换","n. act of relinquishing property or authority etc"]],"uses":[]},"hazard":{"ipa":"/'hæzәd/","defs":[["n. 冒险, 危险, 机会","n. a source of danger; a possibility of incurring loss or misfortune"]],"uses":[]},"heritage":{"ipa":"/'heritidʒ/","defs":[["n. 遗产, 祖先遗留物, 继承物","n. practices that are handed down from the past by tradition"]],"uses":[]},"hiking":{"ipa":"/'haikiŋ/","defs":[["n. 徒步旅行","n a long walk usually for exercise or pleasure"]],"uses":[]},"hospitality":{"ipa":"/.hɒspi'tæliti/","defs":[["n. 款待, 亲切, 殷勤","n kindness in welcoming guests or strangers"]],"uses":[]},"immigration":{"ipa":"/.imi'greiʃәn/","defs":[["n. 移民, 移居","n. migration into a place (especially migration to a country of which you are not a native in order to settle there)"]],"uses":[]},"implication":{"ipa":"/.impli'keiʃәn/","defs":[["n. 牵连, 含义, 暗示","n. an accusation that brings into intimate and usually incriminating connection"]],"uses":[]},"inconvenience":{"ipa":"/.inkәn'vi:njәns/","defs":[["n. 不便, 困难","n. an inconvenient discomfort"]],"uses":[]},"independence":{"ipa":"/.indi'pendәns/","defs":[["n. 独立, 自立, 自主","n. freedom from control or influence of another or others"]],"uses":[]},"inference":{"ipa":"/'infәrәns/","defs":[["n. 推论","n. the reasoning involved in drawing a conclusion or making a logical judgment on the basis of circumstantial evidence and prior conclusions rather than on the basis of direct observation"]],"uses":[]},"ingestion":{"ipa":"/in'dʒestʃәn/","defs":[["n. 摄取","n the process of taking food into the body through the mouth (as by eating)"]],"uses":[]},"innovation":{"ipa":"/.inәu'veiʃәn/","defs":[["n. 改革, 创新","n a creation (a new device or process) resulting from study and experimentation"]],"uses":[]},"input":{"ipa":"/'input/","defs":[["n. 输入, 输入电路","n. a component of production; something that goes into the production of output"]],"uses":[]},"inspect":{"ipa":"/in'spekt/","defs":[["vt. 检查, 检阅, 检验","v. look over carefully"]],"uses":[]},"inspection":{"ipa":"/in'spekʃәn/","defs":[["n. 检验, 检查, 视察","n. a formal or official examination"]],"uses":[]},"instrumentation":{"ipa":"/.instrumen'teiʃәn/","defs":[["n. 乐器法, 仪器制造学, 仪表化","n. the act of providing or using the instruments needed for some implementation"]],"uses":[]},"integration":{"ipa":"/.inti'greiʃәn/","defs":[["n. 综合, 与环境协调的行为, 集成","n. the action of incorporating a racial or religious group into a community"]],"uses":[]},"interaction":{"ipa":"/.intәr'ækʃәn/","defs":[["n. 交互作用, 交感","n. a mutual or reciprocal action; interacting"]],"uses":[]},"interface":{"ipa":"/'intәfeis/","defs":[["n. 分界面, 接触面, 界面","n. (chemistry) a surface forming a common boundary between two things (two objects or liquids or chemical phases)"]],"uses":[]},"interoperability":{"ipa":"/'intәr,ɔpərә'bilәti/","defs":[["[计] 互用性, 互操作性","n. (computer science) the ability to exchange and use information (usually in a large heterogeneous network made up of several local area networks)"]],"uses":[]},"interpolation":{"ipa":"/in.tә:pәu'leiʃәn/","defs":[["n. 篡改, 添写, 插补","n. a message (spoken or written) that is introduced or inserted"]],"uses":[]},"interpretation":{"ipa":"/in.tә:pri'teiʃәn/","defs":[["n. 解释, 演出, 翻译","n. a mental representation of the meaning or significance of something"]],"uses":[]},"inventory":{"ipa":"/'invәntәri/","defs":[["n. 详细目录, 存货清单","n. a detailed list of all the items in stock"]],"uses":[]},"invert":{"ipa":"/in'vә:t/","defs":[["a. 转化的","v. make an inversion (in a musical composition)"]],"uses":[]},"invoice":{"ipa":"/'invɒis/","defs":[["n. 发票, 发货单","v. send an bill to"]],"uses":[]},"itinerary":{"ipa":"/ai'tinәrәri/","defs":[["n. 旅程, 旅行指南, 游记","n an established line of travel or access"]],"uses":[]},"joint":{"ipa":"/dʒɒint/","defs":[["n. 连接处, 接合, 关节","n. (anatomy) the point of connection between two bones or elements of a skeleton (especially if it allows motion)"]],"uses":[]},"junction":{"ipa":"/'dʒʌŋkʃәn/","defs":[["n. 连接, 会合处, 交叉点","n. the place where two or more things come together"]],"uses":[]},"kerb":{"ipa":"/kә:b/","defs":[["n. 街头的边石","n an edge between a sidewalk and a roadway consisting of a line of curbstones (usually forming part of a gutter)"]],"uses":[]},"keynote":{"ipa":"/'ki:nәut/","defs":[["n. 主调音, 基音, 基调","n. the principal theme in a speech or literary work"]],"uses":[]},"ladder":{"ipa":"/'lædә/","defs":[["n. 梯, 梯状物, 发迹的途径","n. steps consisting of two parallel members connected by rungs; for climbing up or down"]],"uses":[]},"lane":{"ipa":"/lein/","defs":[["n. 小路, 巷, 弄, 单行道","n. a narrow way or road"]],"uses":[]},"latency":{"ipa":"/'leitnsi/","defs":[["n. 潜伏, 潜在","n. the state of being not yet evident or active"]],"uses":[]},"layout":{"ipa":"/'leiaut/","defs":[["n. 布局, 陈列, 规划图, 页面布局, 版面编排","n. a plan or design of something that is laid out"]],"uses":[]},"leverage":{"ipa":"/'levәridʒ/","defs":[["n. 杠杆作用, 杠杆装置, 杠杆效率","n. the mechanical advantage gained by being in a position to use a lever"]],"uses":[]},"liability":{"ipa":"/laiә'biliti/","defs":[["n. 责任, 债务, 倾向","n. the state of being legally obliged and responsible"]],"uses":[]},"lineage":{"ipa":"/'liniidʒ/","defs":[["n. 血统, 直系","n. the descendants of one individual"]],"uses":[]},"lining":{"ipa":"/'lainiŋ/","defs":[["n. 衬里, 内层, 衬垫","n. a protective covering that protects an inside surface"]],"uses":[]},"loader":{"ipa":"/'lәudә/","defs":[["n. 载入程序, 载入者, 装货的人","n. an attendant who loads guns for someone shooting game"]],"uses":[]},"locker":{"ipa":"/'lɒkә/","defs":[["n. 抽屉, 小柜, 上锁人","n. a fastener that locks or closes"]],"uses":[]},"logistics":{"ipa":"/lәu'dʒistiks/","defs":[["n. 后勤学, 后勤","n. handling an operation that involves providing labor and materials be supplied as needed"]],"uses":[]},"loyalty":{"ipa":"/'lɒiәlti/","defs":[["n. 忠贞, 忠诚, 忠实","n. the quality of being loyal"]],"uses":[]},"luggage":{"ipa":"/'lʌgidʒ/","defs":[["n. 行李, 皮箱","n cases used to carry belongings when traveling"]],"uses":[]},"maintenance":{"ipa":"/'meintәnәns/","defs":[["n. 维护, 保持, 维修, 生活费用, 坚持, 扶养","n. means of maintenance of a family or group"]],"uses":[]},"manufacturer":{"ipa":"/.mænju'fæktʃәrә/","defs":[["n. 制造业者, 厂商","n. a business engaged in manufacturing some product"]],"uses":[]},"mapping":{"ipa":"/'mæpiŋ/","defs":[["[计] 映射; 变换; 映象","n. (genetics) the process of locating genes on a chromosome"]],"uses":[]},"margin":{"ipa":"/'mɑ:dʒin/","defs":[["n. 页边的空白, 边缘, 界限, 余裕, 差数, 差额, 保证金","n. the boundary line or the area immediately inside the boundary"]],"uses":[]},"median":{"ipa":"/'mi:diәn/","defs":[["a. 中央的, 中间的, 正中的","n. the value below which 50% of the cases fall"]],"uses":[]},"memorable":{"ipa":"/'memәrәbl/","defs":[["a. 值得纪念的, 难忘的","s. worth remembering"]],"uses":[]},"mesh":{"ipa":"/meʃ/","defs":[["n. 网孔, 网丝, 网眼, 网状物, 圈套, 陷阱, 啮合","n. the number of openings per linear inch of a screen; measures size of particles"]],"uses":[]},"metro":{"ipa":"/'metrәu/","defs":[["n. 地铁","n. an electric railway operating below the surface of the ground (usually in a city)"]],"uses":[]},"microphone":{"ipa":"/'maikrәfәun/","defs":[["n. 扩音器, 麦克风","n. device for converting sound waves into electrical energy"]],"uses":[]},"migration":{"ipa":"/mai'greiʃәn/","defs":[["n. 移民, 移往, 移动","n. the movement of persons from one country or locality to another"]],"uses":[]},"mileage":{"ipa":"/'mailidʒ/","defs":[["n. 英里数","n. distance measured in miles"]],"uses":[]},"milestone":{"ipa":"/'mailstәun/","defs":[["n. 里程碑, 里程石, 里程标","n. stone post at side of a road to show distances"]],"uses":[]},"misleading":{"ipa":"/mis'li:diŋ/","defs":[["a. 引入歧途的, 使人误解的, 骗人的","v lead someone in the wrong direction or give someone wrong directions"]],"uses":[]},"misunderstanding":{"ipa":"/.misʌndә'stændiŋ/","defs":[["n. 误会, 误解","n putting the wrong interpretation on"]],"uses":[]},"mixer":{"ipa":"/'miksә/","defs":[["n. 混合者, 混合器, 搅拌机, 搅拌器, 混频器, (非正式)交际家, 与人相处的人","n. club soda or fruit juice used to mix with alcohol"]],"uses":[]},"mobilisation":{"ipa":"/ˌməʊbɪlaɪ'zeɪʃən/","defs":[["n. 动员, 运用","n act of marshaling and organizing and making ready for use or action"]],"uses":[]},"monitoring":{"ipa":"/'mɔnitәriŋ/","defs":[["[计] 监控, 监督, 监视","n. the act of observing something (and sometimes keeping a record of it)"]],"uses":[]},"motivate":{"ipa":"/'mәutiveit/","defs":[["vt. 给与动机, 刺激, 提高...的学习欲望, 促动","v. give an incentive for action"]],"uses":[]},"motivation":{"ipa":"/.mәuti'veiʃәn/","defs":[["n. 动机, 刺激, 推动","n. the psychological feature that arouses an organism to action toward a desired goal; the reason for the action; that which gives purpose and direction to behavior"]],"uses":[]},"mute":{"ipa":"/mju:t/","defs":[["n. 哑子, 哑音字母, 弱音器","n. a deaf person who is unable to speak"]],"uses":[]},"navigation":{"ipa":"/.nævi'geiʃәn/","defs":[["n. 航行, 航海, 导航","n. the guidance of ships or airplanes from place to place"]],"uses":[]},"nearby":{"ipa":"/'niәbai/","defs":[["a. 附近的, 近旁的","s. close at hand"]],"uses":[]},"negotiate":{"ipa":"/ni'gәuʃieit/","defs":[["vi. 商议, 谈判, 交涉","v. succeed in passing through, around, or over"]],"uses":[]},"negotiation":{"ipa":"/ni.gәuʃi'eiʃәn/","defs":[["n. 谈判, 磋商, 交涉","n. a discussion intended to produce an agreement"]],"uses":[]},"nonconformity":{"ipa":"/.nɒnkәn'fɒ:miti/","defs":[["n. 不适合, 不一致, 不信奉国教","n. lack of harmony or correspondence"]],"uses":[]},"notebook":{"ipa":"/'nәutbuk/","defs":[["n. 笔记本, 手册, 期票簿","n. a book with blank pages for recording notes or memoranda"]],"uses":[]},"offset":{"ipa":"/'ɒ:fset/","defs":[["n. 抵消, 把...并列, 旁系, 支管, 用胶印法印","n. a plate makes an inked impression on a rubber-blanketed cylinder, which in turn transfers it to the paper"]],"uses":[]},"operational":{"ipa":"/.ɒpә'reiʃәnl/","defs":[["a. 操作的, 运作的","a. pertaining to a process or series of actions for achieving a result"]],"uses":[]},"optimisation":{"ipa":"/ɒptɪmaɪ'seɪʃən/","defs":[["[医]最佳化, 最优法; 最优化","n the act of rendering optimal"]],"uses":[]},"organise":{"ipa":"/'ɒ:gәnaiz/","defs":[["vt. 组织, 有机化, 给予生机","v bring order and organization to"]],"uses":[]},"orientation":{"ipa":"/.ɒ:rien'teiʃәn/","defs":[["n. 定方位, 适应, 向东方","n. the act of orienting"]],"uses":[]},"output":{"ipa":"/'autput/","defs":[["n. 输出, 产品, 产量","n. production of a certain amount"]],"uses":[]},"outreach":{"ipa":"/aut'ri:tʃ/","defs":[["vt. 超出...的范围, 作超出能力所及的事而害及自己, 占...的上风, 胜过","n. the act of reaching out"]],"uses":[]},"overcome":{"ipa":"/.әuvә'kʌm/","defs":[["vt. 战胜, 克服, 胜过","v. get on top of; deal with successfully"]],"uses":[]},"overhead":{"ipa":"/'әuvәhed/","defs":[["n. 经常开支, 普通用费, 天花板","n. (nautical) the top surface of an enclosed space on a ship"]],"uses":[]},"parameter":{"ipa":"/pә'ræmitә/","defs":[["n. 参变数, 参变量, 参数, 参量","n. a constant in the equation of a curve that can be varied to yield a family of similar curves"]],"uses":[]},"parcel":{"ipa":"/'pɑ:sl/","defs":[["n. 包裹, 部分, 片","n. the allotment of some amount by dividing something"]],"uses":[]},"participation":{"ipa":"/.pɑ:tisi'peiʃәn/","defs":[["n. 参与, 分享","n. the condition of sharing in common with others (as fellows or partners etc.)"]],"uses":[]},"partnership":{"ipa":"/'pɑ:tnәʃip/","defs":[["n. 合伙, 合股, 合作关系","n. the members of a business venture created by contract"]],"uses":[]},"password":{"ipa":"/'pæswә:d/","defs":[["n. 密码, 口令, 通行手段","n. a secret word or phrase known only to a restricted group"]],"uses":[]},"pasta":{"ipa":"/'pæstә/","defs":[["n. 意大利面食","n. a dish that contains pasta as its main ingredient"]],"uses":[]},"pavement":{"ipa":"/'peivmәnt/","defs":[["n. 路面, 人行道, 铺面路, 铺路材料","n. the paved surface of a thoroughfare"]],"uses":[]},"pedestrian":{"ipa":"/pә'destriәn/","defs":[["n. 行人, 步行者","n. a person who travels by foot"]],"uses":[]},"penalty":{"ipa":"/'penәlti/","defs":[["n. 处罚, 刑罚, 罚款, 罚球, 报应, 不利结果, 妨碍","n. a payment required for not fulfilling a contract"]],"uses":[]},"permissions":{"ipa":"/pɜ:'mɪʃənz/","defs":[["n. 允许, 许可, 准许( permission的复数形式 )","n. approval to do something"]],"uses":[]},"perpendicular":{"ipa":"/.pә:pәn'dikjulә/","defs":[["n. 垂直线, 垂直的位置, 直立(姿势), 刚正, 垂规","n. a straight line at right angles to another line"]],"uses":[]},"picnic":{"ipa":"/'piknik/","defs":[["n. 野餐, 远足, 愉快的经历","n. any informal meal eaten outside or on an excursion"]],"uses":[]},"pier":{"ipa":"/piә/","defs":[["n. 码头, 桥墩, 支框, 防波堤","n. a platform built out from the shore into the water and supported by piles; provides access to ships and boats"]],"uses":[]},"portion":{"ipa":"/'pɒ:ʃәn/","defs":[["n. 部分, 一份, 命运, 嫁妆","n something determined in relation to something that includes it"]],"uses":[]},"positioning":{"ipa":"/pә'ziʃәniŋ/","defs":[["n. 定位；配置, 布置","n the act of putting something in a certain place"]],"uses":[]},"precaution":{"ipa":"/pri'kɒ:ʃәn/","defs":[["n. 预防, 留心, 警戒","n. a precautionary measure warding off impending danger or damage or injury etc."]],"uses":[]},"precision":{"ipa":"/pri'siʒәn/","defs":[["n. 精密, 精确, 精确度, 精度","n the quality of being reproducible in amount or performance"]],"uses":[]},"predictive":{"ipa":"/pri'diktiv/","defs":[["a. 预言性的, 成为前兆的","s. of or relating to prediction; having value for making predictions"]],"uses":[]},"preference":{"ipa":"/'prefәrәns/","defs":[["n. 偏爱, 优先, 喜爱物","n. a strong liking"]],"uses":[]},"prioritise":{"ipa":"/praɪ'ɒrəˌtaɪz/","defs":[["vt. 给予…优先权; 按优先顺序处理; 出轻重缓急","v assign a priority to"]],"uses":[]},"procurement":{"ipa":"/prә'kjuәmәnt/","defs":[["n. 获得","n. the act of getting possession of something"]],"uses":[]},"productive":{"ipa":"/prә'dʌktiv/","defs":[["a. 能生产的, 有生产价值的, 多产的","a. producing or capable of producing (especially abundantly)"]],"uses":[]},"productivity":{"ipa":"/.prәudʌk'tiviti/","defs":[["n. 生产力","n. (economics) the ratio of the quantity and quality of units produced to the labor per unit of time"]],"uses":[]},"projection":{"ipa":"/prә'dʒekʃәn/","defs":[["n. 发射, 计划, 突出部分, 设计, 推测","n. a prediction made by extrapolating from past observations"]],"uses":[]},"proposition":{"ipa":"/.prɒpә'ziʃәn/","defs":[["n. 建议, 命题, 主张","n. (logic) a statement that affirms or denies something and is either true or false"]],"uses":[]},"protective":{"ipa":"/prә'tektiv/","defs":[["a. 给予保护的, 保护的","a. intended or adapted to afford protection of some kind"]],"uses":[]},"pump":{"ipa":"/pʌmp/","defs":[["n. 抽水机, 打气筒, 泵, 抽吸","n. a mechanical device that moves fluid or gas by pressure or suction"]],"uses":[]},"query":{"ipa":"/'kwiәri/","defs":[["n. 疑问, 疑问号, 质问, 查询","n an instance of questioning"]],"uses":[]},"rainy":{"ipa":"/'reini/","defs":[["a. 下雨的, 多雨的","s (of weather) wet by periods of rain"]],"uses":[]},"rapport":{"ipa":"/ræ'pɒ:/","defs":[["n. 关系, 融洽, 一致","n. a relationship of mutual understanding or trust and agreement between people"]],"uses":[]},"raster":{"ipa":"/'ræstә/","defs":[["n. 光栅","n. the rectangular formation of parallel scanning lines that guide the electron beam on a television screen or a computer monitor"]],"uses":[]},"receptionist":{"ipa":"/ri'sepʃәnist/","defs":[["n. 接待员","n. a secretary whose main duty is to answer the telephone and receive visitors"]],"uses":[]},"refund":{"ipa":"/'ri:fʌnd/","defs":[["n. 偿还","n. money returned to a payer"]],"uses":[]},"regarding":{"ipa":"/ri'gɑ:diŋ/","defs":[["prep. 关于","v deem to be"]],"uses":[]},"registration":{"ipa":"/.redʒi'streiʃәn/","defs":[["n. 登记, 挂号, 注册","n. the act of enrolling"]],"uses":[]},"reimbursement":{"ipa":"/.ri:im'bә:smәnt/","defs":[["n. 付还, 退还","n. compensation paid (to someone) for damages or losses or money already spent etc."]],"uses":[]},"reinforcement":{"ipa":"/.ri:in'fɒ:smәnt/","defs":[["n. 加强, 增援, 补充, 援军, 加固物","n. information that makes more forcible or convincing"]],"uses":[]},"remediation":{"ipa":"/,ri,midi'eiʃәn/","defs":[["n. 补习, 辅导, 补救, 纠正","n act of correcting an error or a fault or an evil"]],"uses":[]},"reminder":{"ipa":"/ri'maindә/","defs":[["n. 提醒的人, 暗示","n. a message that helps you remember something"]],"uses":[]},"rental":{"ipa":"/'rentl/","defs":[["n. 租费, 租金收入","n. the act of paying for the use of something (as an apartment or house or car)"]],"uses":[]},"residency":{"ipa":"/'rezidәnsi/","defs":[["n. 住处","n. the act of dwelling in a place"]],"uses":[]},"resilience":{"ipa":"/ri'ziliәns/","defs":[["n. 弹回, 有弹力, 恢复力","n. the physical property of a material that can return to its original shape or position after deformation that does not exceed its elastic limit"]],"uses":[]},"resolution":{"ipa":"/.rezә'lu:ʃәn/","defs":[["n. 解析, 决心, 坚定, 决定, 决议, 消除, 解答, 分解","n. a formal expression by a meeting; agreed to by a vote"]],"uses":[]},"respectful":{"ipa":"/ri'spektful/","defs":[["a. 表示尊敬的, 有礼貌的, 谦恭的","a. full of or exhibiting respect"]],"uses":[]},"restriction":{"ipa":"/ri'strikʃәn/","defs":[["n. 限制, 限定, 约束","n. a principle that limits the extent of something"]],"uses":[]},"retaining":{"ipa":"/rɪˈteɪnɪŋ/","defs":[["n. 保留, 保持, 维持防护","v hold back within"]],"uses":[]},"retention":{"ipa":"/ri'tenʃәn/","defs":[["n. 保持, 留置, 保留, 保持力, 保留物, 记忆, 停滞, 固位","n. the act of retaining something"]],"uses":[]},"revenue":{"ipa":"/'revinju:/","defs":[["n. 收入, 岁入, 税收, 税务局","n the entire amount of income before any deductions are made"]],"uses":[]},"revision":{"ipa":"/ri'viʒәn/","defs":[["n. 校订, 修正, 修订本, 修订版","n. the act of revising or altering (involving reconsideration and modification)"]],"uses":[]},"rewarding":{"ipa":"/ri'wɒ:diŋ/","defs":[["a. 有益的, 有报酬的, 报答的","a. providing personal satisfaction"]],"uses":[]},"ruler":{"ipa":"/'ru:lә/","defs":[["n. 统治者, 管理者, 尺, 直尺","n. a person who rules or commands"]],"uses":[]},"satisfaction":{"ipa":"/.sætis'fækʃәn/","defs":[["n. 满足, 满意, 快事, 赔偿, 赎罪, 报仇的机会","n. the contentment one feels when one has fulfilled a desire, need, or expectation"]],"uses":[]},"savings":{"ipa":"/'seiviŋz/","defs":[["n. 储蓄, 存款","n. a fund of money put by as a reserve"]],"uses":[]},"saw":{"ipa":"/sɒ:/","defs":[["n. 锯子, 谚语","n. hand tool having a toothed blade for cutting"]],"uses":[]},"schema":{"ipa":"/'ski:mә/","defs":[["n. 概要, 图解, 略图","n. an internal representation of the world; an organization of concepts and actions that can be revised by new information about the world"]],"uses":[]},"sculpture":{"ipa":"/'skʌlptʃә/","defs":[["n. 雕刻, 雕塑","n. a three-dimensional work of plastic art"]],"uses":[]},"segment":{"ipa":"/'segmәnt/","defs":[["n. 片段, 部分, 分节, 段","n. one of the parts into which something naturally divides"]],"uses":[]},"segmentation":{"ipa":"/.segmәn'teiʃәn/","defs":[["n. 分割, 割断, 细胞分裂","n (embryology) the repeated division of a fertilised ovum"]],"uses":[]},"sensitivity":{"ipa":"/.sensә'tiviti/","defs":[["n. 敏感, 灵敏度","n. (physiology) responsiveness to external stimuli; the faculty of sensation"]],"uses":[]},"sensor":{"ipa":"/'sensә/","defs":[["n. 传感器","n any device that receives a signal or stimulus (as heat or pressure or light or motion etc.) and responds to it in a distinctive manner"]],"uses":[]},"sequencing":{"ipa":"/'si:kwәnsiŋ/","defs":[["[计] 排序; 定序","v arrange in a sequence"]],"uses":[]},"settlement":{"ipa":"/'setlmәnt/","defs":[["n. 安顿, 解决, 处理, 结算, 殖民, 殖民地, 沉降","n. a conclusive resolution of a matter and disposition of it"]],"uses":[]},"shaft":{"ipa":"/ʃæft/","defs":[["n. 轴, 箭杆, 矛, 矿井","n. a line that forms the length of an arrow pointer"]],"uses":[]},"shear":{"ipa":"/ʃiә/","defs":[["n. 修剪, 剪下的东西, 大剪刀, 切变, 剪切机, 切","n. (physics) a deformation of an object in which parallel planes remain parallel but are shifted in a direction parallel to themselves"]],"uses":[]},"shipment":{"ipa":"/'ʃipmәnt/","defs":[["n. 装船, 出货","n goods carried by a large vehicle"]],"uses":[]},"shortage":{"ipa":"/'ʃɒ:tidʒ/","defs":[["n. 不足, 缺乏","n the property of being an amount by which something is less than expected or required"]],"uses":[]},"showcase":{"ipa":"/'ʃәukeis/","defs":[["n. 陈列橱","n. a setting in which something can be displayed to best effect"]],"uses":[]},"shuttle":{"ipa":"/'ʃʌtl/","defs":[["n. 穿梭, 梭子, 往返移动之物","n. public transport that consists of a bus or train or airplane that plies back and forth between two points"]],"uses":[]},"simulation":{"ipa":"/.simju'leiʃәn/","defs":[["n. 模拟, 假冒物, 模仿","n. the act of imitating the behavior of some situation or some process by means of something suitably analogous (especially for the purpose of study or personnel training)"]],"uses":[]},"slurry":{"ipa":"/'slә:ri. 'slʌ-/","defs":[["n. 泥浆；悬浮液","n. a suspension of insoluble particles (as plaster of Paris or lime or clay etc.) usually in water"]],"uses":[]},"span":{"ipa":"/spæn/","defs":[["n. 指距, 全长, 跨距, 一段时间, 小范围","n. the complete duration of something"]],"uses":[]},"speciality":{"ipa":"/.speʃi'æliti/","defs":[["n. 专长, 擅长, 特种技能, 详细说明, 特性, 特产, 专业","n an asset of special worth or utility"]],"uses":[]},"specify":{"ipa":"/'spesifai/","defs":[["vt. 详列, 指定, 说明","v. decide upon or fix definitely"]],"uses":[]},"specimen":{"ipa":"/'spesimәn/","defs":[["n. 样品, 标本, 试料","n. an example regarded as typical of its class"]],"uses":[]},"spline":{"ipa":"/splain/","defs":[["n. 曲线尺, 齿条, 塞缝片, 花键","n. a flexible strip (wood or rubber) used in drawing curved lines"]],"uses":[]},"stakeholder":{"ipa":"/'steikhәuldә/","defs":[["n. 赌金保管者","n. someone entrusted to hold the stakes for two or more persons betting against one another; must deliver the stakes to the winner"]],"uses":[]},"starter":{"ipa":"/'stɑ:tә/","defs":[["n. 开端者, 在起跑线上的人, 参加赛跑的人, 调度员, 起动机, 酵母","n. an electric motor for starting an engine"]],"uses":[]},"stolen":{"ipa":"/'stәulәn/","defs":[["steal的过去分词","v take without the owner's consent"]],"uses":[]},"stopover":{"ipa":"/'stɒp.әuvә/","defs":[["n. 中途停留","n. a stopping place on a journey"]],"uses":[]},"strategic":{"ipa":"/strә'ti:dʒik/","defs":[["a. 战略的, 战略上的","a. relating to or concerned with strategy"]],"uses":[]},"subcontractor":{"ipa":"/,sʌbkәn'træktә(r)/","defs":[["n. 转包工作的承包者, 分包者, 转包人","n. someone who enters into a subcontract with the primary contractor"]],"uses":[]},"supervisor":{"ipa":"/.sju:pә'vaizә/","defs":[["n. 管理者, 监督者, 指导者, 视导员","n. one who supervises or has charge and direction of"]],"uses":[]},"supplier":{"ipa":"/sә'plaiә/","defs":[["n. 供应者, 供给国, 供应商","n. someone whose business is to supply a particular service or commodity"]],"uses":[]},"surcharge":{"ipa":"/'sә:tʃɑ:dʒ/","defs":[["n. 装载过多, 超载, 追加罚款, 附加税","n. an additional charge (as for items previously omitted or as a penalty for failure to exercise common caution or common skill)"]],"uses":[]},"sustainable":{"ipa":"/sә'steinәbl/","defs":[["a. 足可支撑的, 养得起的, 可以忍受的","a. capable of being sustained"]],"uses":[]},"synchronisation":{"ipa":"/ˌsɪŋkrənaɪ'zeɪʃən/","defs":[["n. 同步","n the relation that exists when things occur at the same time"]],"uses":[]},"tangent":{"ipa":"/'tændʒәnt/","defs":[["a. 接触的, 正切的, 离题的","n. a straight line or plane that touches a curve or curved surface at a point but does not intersect it at that point"]],"uses":[]},"tape":{"ipa":"/teip/","defs":[["n. 带子, 录音带, 磁带, 窄带, 卷尺","n. a long thin piece of cloth or paper as used for binding or fastening"]],"uses":[]},"telemetry":{"ipa":"/ti'lemitri/","defs":[["n. 遥测技术, 遥测数据","n. automatic transmission and measurement of data from remote sources by wire or radio or other means"]],"uses":[]},"tendency":{"ipa":"/'tendәnsi/","defs":[["n. 趋向, 倾向","n. a characteristic likelihood of or natural disposition toward a certain condition or character or effect"]],"uses":[]},"tendon":{"ipa":"/'tendәn/","defs":[["n. 腱","n. a cord or band of inelastic tissue connecting a muscle with its bony attachment"]],"uses":[]},"terminal":{"ipa":"/'tә:minәl/","defs":[["n. 终端机, 终点, 末端, 极限, 终点站","n. station where transport vehicles load or unload passengers or goods"]],"uses":[]},"terrain":{"ipa":"/'terein/","defs":[["n. 地带, 地区, 地形, 领域, 范围","n. a piece of ground having specific characteristics or military potential"]],"uses":[]},"threshold":{"ipa":"/'θreʃәuld/","defs":[["n. 门槛, 入口, 开端, 阈","n. the starting point for a new state or experience"]],"uses":[]},"timber":{"ipa":"/'timbә/","defs":[["n. 木材, 木料","n. a beam made of wood"]],"uses":[]},"timetable":{"ipa":"/'taimteibl/","defs":[["n. 时间表","n. a schedule listing events and the times at which they will take place"]],"uses":[]},"tolerance":{"ipa":"/'tɒlәrәns/","defs":[["n. 宽容, 忍受, 容忍, 容许量, 公差","n. the power or capacity of an organism to tolerate unfavorable environmental conditions"]],"uses":[]},"tolerant":{"ipa":"/'tɒlәrәnt/","defs":[["a. 宽容的, 容忍的, (对冷、热)能耐的","a. showing respect for the rights or opinions or practices of others"]],"uses":[]},"toll":{"ipa":"/tәul/","defs":[["n. 通行费, 代价, 钟声","n. a fee levied for the use of roads or bridges (used for maintenance)"]],"uses":[]},"topology":{"ipa":"/tәu'pɒlәdʒi/","defs":[["n. 地志学, 拓扑学, 局部解剖学","n. topographic study of a given place (especially the history of the place as indicated by its topography)"]],"uses":[]},"torsion":{"ipa":"/'tɒ:ʃәn/","defs":[["n. 扭转, 转矩","n. a twisting force"]],"uses":[]},"trail":{"ipa":"/treil/","defs":[["n. 踪迹, 痕迹, 一串, 尾部, 小径, 持枪姿势","n. a track or mark left by something that has passed"]],"uses":[]},"transportation":{"ipa":"/.trænspә'teiʃәn/","defs":[["n. 运输, 输送, 交通车辆","n. the act of moving something from one location to another"]],"uses":[]},"trench":{"ipa":"/trentʃ/","defs":[["n. 渠, 沟渠, 战壕","n. a ditch dug as a fortification having a parapet of the excavated earth"]],"uses":[]},"uncertainty":{"ipa":"/.ʌn'sә:tnti/","defs":[["n. 不确定, 不可靠, 不确定的事物","n. being unsettled or in doubt or dependent on chance"]],"uses":[]},"unfamiliar":{"ipa":"/.ʌnfә'miljә/","defs":[["a. 不熟悉的","a. not known or well known"]],"uses":[]},"upgrade":{"ipa":"/'ʌpgreid/","defs":[["n. 上坡, 升级, 上升","n. software that provides better performance than an earlier version did"]],"uses":[]},"validation":{"ipa":"/.væli'deiʃәn/","defs":[["n. 批准, 确认","n. the act of validating; finding or testing the truth of something"]],"uses":[]},"validity":{"ipa":"/vә'liditi/","defs":[["n. 有效性, 正确性","n. the quality of having legal force or effectiveness"]],"uses":[]},"variation":{"ipa":"/.vєәri'eiʃәn/","defs":[["n. 变更, 变化, 变种, 变奏","n. an instance of change; the rate or magnitude of change"]],"uses":[]},"vector":{"ipa":"/'vektә/","defs":[["n. 矢量, 传病媒介","n. a variable quantity that can be resolved into components"]],"uses":[]},"vegetarian":{"ipa":"/.vedʒi'tєәriәn/","defs":[["n. 素食者, 食草动物","n. eater of fruits and grains and nuts; someone who eats no meat or fish or (often) any animal products"]],"uses":[]},"verification":{"ipa":"/.verifi'keiʃәn/","defs":[["n. 证实, 查证, 证明属实","n. (law) an affidavit attached to a statement confirming the truth of that statement"]],"uses":[]},"verify":{"ipa":"/'verifai/","defs":[["vt. 证明, 查证, 证实, 检验, 校验","v. confirm the truth of"]],"uses":[]},"vest":{"ipa":"/vest/","defs":[["n. 背心, 汗背心","n. a man's sleeveless garment worn underneath a coat"]],"uses":[]},"vibration":{"ipa":"/vai'breiʃәn/","defs":[["n. 振动, 颤动","n. the act of vibrating"]],"uses":[]},"visa":{"ipa":"/'vi:zә/","defs":[["n. 签证","n. an endorsement made in a passport that allows the bearer to enter the country issuing it"]],"uses":[]},"voucher":{"ipa":"/'vautʃә/","defs":[["n. 证人, 保证人, 证明者, 凭证, 凭单","n. someone who vouches for another or for the correctness of a statement"]],"uses":[]},"waiting":{"ipa":"/'weitiŋ/","defs":[["n. 等候","s. being and remaining ready and available for use"]],"uses":[]},"waiver":{"ipa":"/'weivә/","defs":[["n. 放弃, 弃权, 弃权声明书","n a formal written statement of relinquishment"]],"uses":[]},"warehouse":{"ipa":"/'wєәhaus/","defs":[["n. 仓库, 货栈, 大商店","n. a storehouse for goods and merchandise"]],"uses":[]},"warranty":{"ipa":"/'wɒ:rәnti/","defs":[["n. 正当理由, 授权, 担保, 保证, 根据","n a written assurance that some product or service will be provided or will meet certain specifications"]],"uses":[]},"workload":{"ipa":"/'wә:klәud/","defs":[["n. 工作量","n. work that a person is expected to do in a specified time"]],"uses":[]},"workshop":{"ipa":"/'wә:kʃɒp/","defs":[["n. 工场, 车间, 研讨会","n. small workplace where handcrafts or manufacturing are done"]],"uses":[]},"worthwhile":{"ipa":"/'wә:θ'hwail/","defs":[["a. 值得花时间的, 值得做的, 有真实价值的","s. sufficiently valuable to justify the investment of time or interest"]],"uses":[]}}];
+const tedGuides = [
+  {
+    "id": "matt_cutts_try_something_new_for_30_days",
+    "speaker": "Matt Cutts",
+    "cn": "从三十天的小实验开始",
+    "topic": "个人成长",
+    "level": "B1",
+    "en": "A limited trial makes a new habit easier to attempt. You can decide what to keep after the trial ends.",
+    "zh": "给新习惯设一个试行期限，开始起来会容易些。试行结束后，你可以决定哪些习惯要保留。",
+    "speaking": "What habit could you test for a month, and how would you tell whether it helped?",
+    "url": "https://www.ted.com/talks/matt_cutts_try_something_new_for_30_days",
+    "title": "Try something new for 30 days",
+    "published": "2011-07-01",
+    "seconds": 190
+  },
+  {
+    "id": "derek_sivers_how_to_start_a_movement",
+    "speaker": "Derek Sivers",
+    "cn": "从一个追随者到一群人",
+    "topic": "团队管理",
+    "level": "B1",
+    "en": "A public dancer attracts an early follower. That first person makes it easier for others to join, so an isolated act becomes a group activity.",
+    "zh": "一位当众跳舞的人迎来了第一位追随者。这位追随者让后来的人更容易加入，原本孤立的行动变成了集体活动。",
+    "speaking": "What could you do to welcome the first person who joins your project?",
+    "url": "https://www.ted.com/talks/derek_sivers_how_to_start_a_movement",
+    "title": "How to start a movement",
+    "published": "2010-04-01",
+    "seconds": 172
+  },
+  {
+    "id": "nilofer_merchant_got_a_meeting_take_a_walk",
+    "speaker": "Nilofer Merchant",
+    "cn": "把会议搬到路上",
+    "topic": "商务沟通",
+    "level": "B1",
+    "en": "A walk can serve two purposes at once: it gives you time to move and time to discuss an idea. The format is especially simple when only two people need to talk.",
+    "zh": "散步可以同时满足两个目的，既让你活动身体，也给你时间讨论想法。只有两个人需要交谈时，这个形式尤其简单。",
+    "speaking": "Invite a colleague to discuss a small project during a walk.",
+    "url": "https://www.ted.com/talks/nilofer_merchant_got_a_meeting_take_a_walk",
+    "title": "Got a meeting? Take a walk",
+    "published": "2013-04-29",
+    "seconds": 194
+  },
+  {
+    "id": "ashley_whillans_3_rules_for_better_work_life_balance",
+    "speaker": "Ashley Whillans",
+    "cn": "保护休息时间",
+    "topic": "生活方式",
+    "level": "B2",
+    "en": "A habit of answering work messages during personal time can make genuine rest difficult. Discussing boundaries with colleagues makes it easier to follow a shared plan.",
+    "zh": "习惯在私人时间回复工作消息，会让人很难真正休息。与同事讨论边界，有助于共同遵守约定。",
+    "speaking": "Explain when you can respond to work messages during a holiday.",
+    "url": "https://www.ted.com/talks/ashley_whillans_3_rules_for_better_work_life_balance",
+    "title": "3 rules for better work-life balance",
+    "published": "2021-09-27",
+    "seconds": 306
+  },
+  {
+    "id": "angela_lee_duckworth_grit_the_power_of_passion_and_perseverance",
+    "speaker": "Angela Lee Duckworth",
+    "cn": "坚持长期目标",
+    "topic": "个人成长",
+    "level": "B2",
+    "en": "When Duckworth taught mathematics, she noticed that academic results could not be explained by intelligence alone. She became interested in how people sustain effort toward a long-term goal.",
+    "zh": "达克沃思教数学时发现，单靠智力无法解释学业成绩。她开始研究人们如何为长期目标持续努力。",
+    "speaking": "Describe a skill you kept practising even when progress was slow.",
+    "url": "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance",
+    "title": "Grit: The power of passion and perseverance",
+    "published": "2013-05-09",
+    "seconds": 359
+  },
+  {
+    "id": "paolo_cardini_forget_multitasking_try_monotasking",
+    "speaker": "Paolo Cardini",
+    "cn": "一次做一件事",
+    "topic": "生活方式",
+    "level": "B1",
+    "en": "Switching between messages and a physical task can split your attention. Cardini invites us to try limiting the tools we use so we can focus on one activity.",
+    "zh": "在消息和手头任务之间切换会分散注意力。卡尔迪尼邀请我们试着减少同时使用的工具，把注意力集中在一项活动上。",
+    "speaking": "Describe a task you would like to do without checking your phone.",
+    "url": "https://www.ted.com/talks/paolo_cardini_forget_multitasking_try_monotasking",
+    "title": "Forget multitasking, try monotasking",
+    "published": "2012-11-30",
+    "seconds": 155
+  },
+  {
+    "id": "richard_st_john_8_secrets_of_success",
+    "speaker": "Richard St. John",
+    "cn": "成功背后的日常做法",
+    "topic": "个人成长",
+    "level": "B1",
+    "en": "Interviews with successful people led St. John to look for repeated behaviours. His talk turns attention to actions people can practise, including hard work and learning from problems.",
+    "zh": "与成功人士的访谈让圣约翰寻找反复出现的行为。他的演讲关注可以练习的行动，包括努力工作和从问题中学习。",
+    "speaking": "Choose one behaviour that matters in your work and give a concrete example.",
+    "url": "https://www.ted.com/talks/richard_st_john_8_secrets_of_success",
+    "title": "8 secrets of success",
+    "published": "2006-12-14",
+    "seconds": 196
+  },
+  {
+    "id": "jane_mcgonigal_how_to_see_the_future_coming_and_prepare_for_it",
+    "speaker": "Jane McGonigal",
+    "cn": "提前想象不同的未来",
+    "topic": "思维方式",
+    "level": "B2",
+    "en": "An unexpected event feels less abstract when you picture how it might change an ordinary day. Thinking through possible situations can help a team consider risks in advance.",
+    "zh": "设想突发事件将如何改变平常的一天，可以让它变得更具体。推演不同情形有助于团队提前考虑风险。",
+    "speaking": "Describe what your team would do if its usual meeting tool stopped working.",
+    "url": "https://www.ted.com/talks/jane_mcgonigal_how_to_see_the_future_coming_and_prepare_for_it",
+    "title": "How to see the future coming — and prepare for it",
+    "published": "2025-03-17",
+    "seconds": 341
+  },
+  {
+    "id": "rahaf_harfoush_how_burnout_makes_us_less_creative",
+    "speaker": "Rahaf Harfoush",
+    "cn": "疲惫如何挤压创意",
+    "topic": "职场表达",
+    "level": "B2",
+    "en": "A packed schedule can leave little room to think. Harfoush questions whether more efficiency helps when the task requires imagination.",
+    "zh": "排得太满的日程会压缩思考空间。哈福什追问，当任务需要想象力时，更高的效率是否有帮助。",
+    "speaking": "Suggest one change to create more thinking time on your team.",
+    "url": "https://www.ted.com/talks/rahaf_harfoush_how_burnout_makes_us_less_creative",
+    "title": "Rahaf Harfoush: How burnout makes us less creative",
+    "published": "2020-02-10",
+    "seconds": 290
+  },
+  {
+    "id": "david_grady_how_to_save_the_world_or_at_least_yourself_from_bad_meetings",
+    "speaker": "David Grady",
+    "cn": "先确认会议有何必要",
+    "topic": "商务沟通",
+    "level": "B1",
+    "en": "A calendar invitation tells you when to attend. When it leaves out the purpose, ask what the group needs to decide and how you can contribute.",
+    "zh": "日程邀请告诉你什么时候参加会议。如果邀请没写明目的，可以问问小组需要决定什么，以及你能怎么参与。",
+    "speaking": "Politely ask for an agenda before accepting a meeting invitation.",
+    "url": "https://www.ted.com/talks/david_grady_how_to_save_the_world_or_at_least_yourself_from_bad_meetings",
+    "title": "How to save the world (or at least yourself) from bad meetings",
+    "published": "2014-11-17",
+    "seconds": 391
+  },
+  {
+    "id": "tom_wujec_build_a_tower_build_a_team",
+    "speaker": "Tom Wujec",
+    "cn": "让团队早点试做",
+    "topic": "团队管理",
+    "level": "B1",
+    "en": "In a tower-building exercise, a team can discover structural problems by trying a small design early. Waiting until the final moment leaves little time to make changes.",
+    "zh": "在搭塔练习中，团队可以通过尽早试做一个小方案发现结构问题。等到最后才检验，就很少有时间调整。",
+    "speaking": "Give an example of an early test that could help a project team.",
+    "url": "https://www.ted.com/talks/tom_wujec_build_a_tower_build_a_team",
+    "title": "Build a tower, build a team",
+    "published": "2010-04-22",
+    "seconds": 394
+  },
+  {
+    "id": "terry_moore_how_to_tie_your_shoes",
+    "speaker": "Terry Moore",
+    "cn": "重新检查熟悉的动作",
+    "topic": "生活方式",
+    "level": "B1",
+    "en": "A method that feels familiar may still have a weakness. Moore uses a shoelace knot to show the value of testing a small change to an everyday routine.",
+    "zh": "已经做熟的方法仍可能有弱点。摩尔用鞋带结说明，在日常习惯中验证一个小调整是有价值的。",
+    "speaking": "Explain a simple everyday method to a visitor in three steps.",
+    "url": "https://www.ted.com/talks/terry_moore_how_to_tie_your_shoes",
+    "title": "How to tie your shoes",
+    "published": "2011-05-20",
+    "seconds": 162
+  },
+  {
+    "id": "terry_moore_why_is_x_the_unknown",
+    "speaker": "Terry Moore",
+    "cn": "为什么用 X 表示未知数",
+    "topic": "跨文化交流",
+    "level": "B2",
+    "en": "The talk connects a familiar mathematical convention to the movement of words between languages. What appears to be a neutral symbol may have a history shaped by translation.",
+    "zh": "演讲把一个熟悉的数学惯例与语言之间的词汇流动联系起来。一个看起来中性的符号，背后可能有一段由翻译塑造的历史。",
+    "speaking": "Describe a word or symbol that has travelled between cultures.",
+    "url": "https://www.ted.com/talks/terry_moore_why_is_x_the_unknown",
+    "title": "Why is 'x' the unknown?",
+    "published": "2012-06-06",
+    "seconds": 220
+  },
+  {
+    "id": "julian_treasure_5_ways_to_listen_better",
+    "speaker": "Julian Treasure",
+    "cn": "练习更专注地倾听",
+    "topic": "商务沟通",
+    "level": "B1",
+    "en": "Sound is easy to overlook when you spend the day in noisy places. Short listening exercises help you give deliberate attention to what you hear.",
+    "zh": "每天身处嘈杂环境时，人容易忽略声音。简短的听力练习可以帮助你主动关注所听到的信息。",
+    "speaking": "Explain how you would check that you understood a client correctly.",
+    "url": "https://www.ted.com/talks/julian_treasure_5_ways_to_listen_better",
+    "title": "5 ways to listen better",
+    "published": "2011-07-29",
+    "seconds": 453
+  },
+  {
+    "id": "julian_treasure_how_to_speak_so_that_people_want_to_listen",
+    "speaker": "Julian Treasure",
+    "cn": "让别人愿意听你说话",
+    "topic": "商务沟通",
+    "level": "B2",
+    "en": "A message depends on both the speaker's words and the delivery. Changing the pace or allowing a pause can help an audience follow an important point.",
+    "zh": "一条信息既依赖说话者的措辞，也依赖表达方式。调整语速或留出停顿，可以帮助听众跟上重要观点。",
+    "speaking": "Introduce a product in two sentences and practise pausing before its main benefit.",
+    "url": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen",
+    "title": "How to speak so that people want to listen",
+    "published": "2014-06-27",
+    "seconds": 584
+  },
+  {
+    "id": "celeste_headlee_10_ways_to_have_a_better_conversation",
+    "speaker": "Celeste Headlee",
+    "cn": "把谈话变成真正的交流",
+    "topic": "跨文化交流",
+    "level": "B2",
+    "en": "A conversation works better when both people can contribute. Asking an open question and listening to the answer creates space for information you did not expect.",
+    "zh": "当两个人都能参与时，交流会更顺畅。提出开放式问题并听完答案，可以让你听到预料之外的信息。",
+    "speaking": "Ask a traveller two open questions about their home city.",
+    "url": "https://www.ted.com/talks/celeste_headlee_10_ways_to_have_a_better_conversation",
+    "title": "10 ways to have a better conversation",
+    "published": "2016-02-16",
+    "seconds": 680
+  },
+  {
+    "id": "simon_sinek_how_great_leaders_inspire_action",
+    "speaker": "Simon Sinek",
+    "cn": "先讲清楚为什么",
+    "topic": "品牌营销",
+    "level": "B2",
+    "en": "A product description can begin with its features or with the reason the organisation exists. Sinek argues that communicating a purpose can change how an audience responds.",
+    "zh": "介绍产品可以先说功能，也可以先讲组织为何存在。西内克认为，表达目的会改变听众的反应。",
+    "speaking": "Describe the purpose of a product before naming its main feature.",
+    "url": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action",
+    "title": "How great leaders inspire action",
+    "published": "2010-05-04",
+    "seconds": 1067
+  },
+  {
+    "id": "seth_godin_how_to_get_your_ideas_to_spread",
+    "speaker": "Seth Godin",
+    "cn": "让产品值得被谈起",
+    "topic": "品牌营销",
+    "level": "B2",
+    "en": "People face more messages than they can pay attention to. An idea with a distinctive quality gives a particular audience a reason to notice and discuss it.",
+    "zh": "人们接收到的信息多得无法逐一关注。具有鲜明特点的想法能给特定受众一个留意并讨论它的理由。",
+    "speaking": "Explain what makes a familiar product worth telling a friend about.",
+    "url": "https://www.ted.com/talks/seth_godin_how_to_get_your_ideas_to_spread",
+    "title": "How to get your ideas to spread",
+    "published": "2007-04-05",
+    "seconds": 1007
+  },
+  {
+    "id": "rory_sutherland_life_lessons_from_an_ad_man",
+    "speaker": "Rory Sutherland",
+    "cn": "体验中的感知价值",
+    "topic": "商业策略",
+    "level": "C1",
+    "en": "An improvement in how a service feels can change the value people give it. This suggests that designers should look at perception alongside physical performance.",
+    "zh": "改善使用服务时的感受，可以改变人们对其价值的判断。这表明设计师应同时考虑感知和实际性能。",
+    "speaking": "Suggest a change that could make waiting for a service feel easier.",
+    "url": "https://www.ted.com/talks/rory_sutherland_life_lessons_from_an_ad_man",
+    "title": "Life lessons from an ad man",
+    "published": "2009-10-14",
+    "seconds": 982
+  },
+  {
+    "id": "dan_ariely_are_we_in_control_of_our_own_decisions",
+    "speaker": "Dan Ariely",
+    "cn": "选择怎样受到环境影响",
+    "topic": "思维方式",
+    "level": "B2",
+    "en": "Choices are influenced by the way options are presented. A default can change decisions even when people are free to choose something else.",
+    "zh": "选项的呈现方式会影响选择。即使人们可以自由改选其他方案，默认选项也会影响决定。",
+    "speaking": "Compare two ways a booking form could present travel insurance.",
+    "url": "https://www.ted.com/talks/dan_ariely_are_we_in_control_of_our_own_decisions",
+    "title": "Are we in control of our own decisions?",
+    "published": "2009-05-19",
+    "seconds": 1024
+  },
+  {
+    "id": "joe_sabia_the_technology_of_storytelling",
+    "speaker": "Joe Sabia",
+    "cn": "故事和讲故事的工具",
+    "topic": "科技创新",
+    "level": "B1",
+    "en": "Tools for sharing stories change over time, from printed media to digital screens. A speaker can use a new format to help an audience follow a story in a different way.",
+    "zh": "传播故事的工具不断变化，从纸质媒介到数字屏幕。演讲者可以利用新形式，让观众用另一种方式理解故事。",
+    "speaking": "Explain how you would turn a product story into a short video.",
+    "url": "https://www.ted.com/talks/joe_sabia_the_technology_of_storytelling",
+    "title": "The technology of storytelling",
+    "published": "2011-11-23",
+    "seconds": 214
+  },
+  {
+    "id": "pranav_mistry_the_thrilling_potential_of_sixthsense_technology",
+    "speaker": "Pranav Mistry",
+    "cn": "把数字信息带到日常物品上",
+    "topic": "科技创新",
+    "level": "B2",
+    "en": "Digital information can be tied to an action in the physical world. Mistry's demonstration explores ways to interact with it beyond a conventional computer screen.",
+    "zh": "数字信息可以和现实世界里的动作关联起来。米斯特里的演示探索了在传统计算机屏幕之外与信息互动的方式。",
+    "speaking": "Describe a tool that could make information easier to use at a work site.",
+    "url": "https://www.ted.com/talks/pranav_mistry_the_thrilling_potential_of_sixthsense_technology",
+    "title": "The thrilling potential of SixthSense technology",
+    "published": "2009-11-16",
+    "seconds": 813
+  },
+  {
+    "id": "luis_von_ahn_massive_scale_online_collaboration",
+    "speaker": "Luis von Ahn",
+    "cn": "在线学习与大规模协作",
+    "topic": "数字化发展",
+    "level": "B2",
+    "en": "Small contributions can add up when a large group works on the same problem. A well-designed online task can give each participant a reason to contribute.",
+    "zh": "当许多人一起解决同一个问题时，小贡献可以积累成大成果。设计良好的在线任务可以让每位参与者都有参与的理由。",
+    "speaking": "Propose one useful contribution people could make while learning a language.",
+    "url": "https://www.ted.com/talks/luis_von_ahn_massive_scale_online_collaboration",
+    "title": "Massive-scale online collaboration",
+    "published": "2011-12-06",
+    "seconds": 982
+  },
+  {
+    "id": "adam_galinsky_how_to_speak_up_for_yourself",
+    "speaker": "Adam Galinsky",
+    "cn": "在谈判里更有把握地开口",
+    "topic": "商务沟通",
+    "level": "B2",
+    "en": "People may hesitate to make a request when they feel they have little room to negotiate. Taking the other person's perspective can reveal options that suit both sides.",
+    "zh": "觉得谈判空间有限时，人们可能不愿提出要求。站在对方角度考虑，可以发现适合双方的选项。",
+    "speaking": "Ask a supplier for a different delivery date while acknowledging their constraints.",
+    "url": "https://www.ted.com/talks/adam_galinsky_how_to_speak_up_for_yourself",
+    "title": "How to speak up for yourself",
+    "published": "2016-11-23",
+    "seconds": 899
+  },
+  {
+    "id": "drew_dudley_everyday_leadership",
+    "speaker": "Drew Dudley",
+    "cn": "小行动也是领导力",
+    "topic": "团队管理",
+    "level": "B1",
+    "en": "Someone may change another person's experience without realising it. Dudley uses a personal story to invite people to acknowledge those small acts of leadership.",
+    "zh": "一个人可能在不知情的情况下改变别人的经历。达德利用个人故事邀请大家承认这些细小的领导行为。",
+    "speaking": "Thank a colleague for a small action that helped you.",
+    "url": "https://www.ted.com/talks/drew_dudley_everyday_leadership",
+    "title": "Everyday leadership",
+    "published": "2012-02-11",
+    "seconds": 360
+  },
+  {
+    "id": "jessica_jackley_poverty_money_and_love",
+    "speaker": "Jessica Jackley",
+    "cn": "换一种方式理解创业支持",
+    "topic": "商业策略",
+    "level": "B2",
+    "en": "A loan can be understood through the goals and choices of the entrepreneur who receives it. Jackley's account invites listeners to pay attention to the people behind a transaction.",
+    "zh": "理解一笔贷款时，可以关注获得贷款的创业者有什么目标、如何选择。杰克利讲述的经历邀请听众留意交易背后的人。",
+    "speaking": "Explain what you would ask a founder before offering business support.",
+    "url": "https://www.ted.com/talks/jessica_jackley_poverty_money_and_love",
+    "title": "Poverty, money -- and love",
+    "published": "2010-10-18",
+    "seconds": 1096
+  },
+  {
+    "id": "mark_bezos_a_life_lesson_from_a_volunteer_firefighter",
+    "speaker": "Mark Bezos",
+    "cn": "及时做力所能及的小事",
+    "topic": "个人成长",
+    "level": "B1",
+    "en": "Helping does not always depend on having the most dramatic role. Bezos uses an incident from his volunteer work to show why an ordinary task can matter to someone.",
+    "zh": "帮助他人时，不一定要承担最引人注目的角色。贝索斯用志愿工作中的一次经历说明，平凡的任务也可能对别人很重要。",
+    "speaking": "Offer a small but specific form of help to someone new in your neighbourhood.",
+    "url": "https://www.ted.com/talks/mark_bezos_a_life_lesson_from_a_volunteer_firefighter",
+    "title": "A life lesson from a volunteer firefighter",
+    "published": "2011-03-16",
+    "seconds": 230
+  },
+  {
+    "id": "benjamin_zander_the_transformative_power_of_classical_music",
+    "speaker": "Benjamin Zander",
+    "cn": "让陌生的体验更容易理解",
+    "topic": "跨文化交流",
+    "level": "B2",
+    "en": "People may assume an unfamiliar kind of music is out of reach. Zander uses performance and explanation together to show listeners how to follow what they hear.",
+    "zh": "人们可能以为自己无法理解一种陌生的音乐。赞德把演奏与讲解结合起来，让听众学会跟随所听到的内容。",
+    "speaking": "Explain an unfamiliar local custom to a visitor using one simple example.",
+    "url": "https://www.ted.com/talks/benjamin_zander_the_transformative_power_of_classical_music",
+    "title": "The transformative power of classical music",
+    "published": "2008-06-25",
+    "seconds": 1213
+  },
+  {
+    "id": "shawn_achor_the_happy_secret_to_better_work",
+    "speaker": "Shawn Achor",
+    "cn": "把幸福看成工作过程的一部分",
+    "topic": "个人成长",
+    "level": "B2",
+    "en": "Waiting for success before allowing yourself to feel satisfied can keep moving satisfaction further away. Achor argues for paying attention to positive experiences during the work itself.",
+    "zh": "如果总要等到成功才允许自己满足，满足感便可能越来越远。阿乔尔主张关注工作过程中的积极体验。",
+    "speaking": "Describe a small positive event from your workday and explain its effect.",
+    "url": "https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work",
+    "title": "The happy secret to better work",
+    "published": "2012-02-01",
+    "seconds": 723
+  },
+  {
+    "id": "tim_urban_inside_the_mind_of_a_master_procrastinator",
+    "speaker": "Tim Urban",
+    "cn": "拖延时注意力去了哪里",
+    "topic": "个人成长",
+    "level": "B2",
+    "en": "An approaching deadline can suddenly change which task seems urgent. Urban uses a comic explanation of distraction to ask what happens when an important goal has no deadline.",
+    "zh": "截止日期临近时，人们眼里最紧急的任务可能突然改变。厄本用幽默的方式解释分心，并追问重要目标没有截止日期时会发生什么。",
+    "speaking": "Describe one task without a deadline and decide when you will begin it.",
+    "url": "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator",
+    "title": "Inside the mind of a master procrastinator",
+    "published": "2016-03-15",
+    "seconds": 834
+  },
+  {
+    "id": "kelly_mcgonigal_how_to_make_stress_your_friend",
+    "speaker": "Kelly McGonigal",
+    "cn": "用另一种眼光理解压力",
+    "topic": "思维方式",
+    "level": "B2",
+    "en": "The same physical signals can be interpreted as a threat or as preparation for a challenge. The talk also discusses how reaching out to others can change a stressful situation.",
+    "zh": "同样的身体反应可以理解为危险信号，也可以理解为迎接挑战的准备。演讲还讨论了主动联系他人如何改变有压力的处境。",
+    "speaking": "Describe how you prepare to speak when you feel nervous.",
+    "url": "https://www.ted.com/talks/kelly_mcgonigal_how_to_make_stress_your_friend",
+    "title": "How to make stress your friend",
+    "published": "2013-09-04",
+    "seconds": 855
+  },
+  {
+    "id": "derek_sivers_weird_or_just_different",
+    "speaker": "Derek Sivers",
+    "cn": "习惯不同，解释也不同",
+    "topic": "跨文化交流",
+    "level": "B1",
+    "en": "An address may be organised in a way that feels strange to a visitor. Looking at the local convention makes it easier to see how a different system can still make sense.",
+    "zh": "一个地方的地址排列方式可能让访客觉得奇怪。了解当地惯例，会更容易理解另一套系统也有自己的逻辑。",
+    "speaking": "Explain how to read an unfamiliar address to a visitor.",
+    "url": "https://www.ted.com/talks/derek_sivers_weird_or_just_different",
+    "title": "Weird, or just different?",
+    "published": "2010-01-29",
+    "seconds": 145
+  }
+]
+;
+const tedExpressions = [["test a habit","试行一个习惯","set a time limit","设定时限","measure your progress","衡量你的进展"],["take the lead","带头","join in","参与进来","welcome new members","欢迎新成员"],["go for a walk","去散步","talk something through","把事情谈清楚","schedule a meeting","安排会议"],["set boundaries","设立边界","switch off","下班后停止处理工作","agree on a response time","约定回复时间"],["work toward a goal","朝一个目标努力","stick with it","坚持下去","make steady progress","稳步进步"],["focus on one thing","专注于一件事","turn off notifications","关闭通知","give something your full attention","专心做某事"],["learn from mistakes","从错误中学习","put in the effort","付出努力","keep practising","坚持练习"],["think ahead","提前考虑","prepare for a change","为变化做准备","consider the risks","考虑风险"],["make time to think","腾出时间思考","ease the pressure","减轻压力","take a proper break","好好休息一下"],["ask for an agenda","请求会议议程","clarify the purpose","明确目的","decline politely","礼貌婉拒"],["build a prototype","做一个原型","test an idea early","尽早验证想法","make changes as you go","边做边调整"],["tie a knot","打结","try a different method","尝试其他方法","check whether it holds","确认它是否牢固"],["stand for something","代表某事物","come from another language","来自另一种语言","trace the history","追溯历史"],["listen carefully","认真听","check your understanding","确认理解是否正确","summarise the main point","概括要点"],["slow down","放慢语速","pause for effect","通过停顿加强效果","emphasise a key point","强调关键点"],["ask an open question","提出开放式问题","let someone finish","让别人说完","follow up on a detail","追问一个细节"],["explain the purpose","说明目的","meet a real need","满足实际需求","describe the main feature","描述主要功能"],["stand out","脱颖而出","reach the right audience","触达合适的受众","be worth sharing","值得分享"],["change the experience","改变体验","reduce frustration","减少挫败感","improve perceived value","提高感知价值"],["present the options","呈现选项","set a default","设置默认选项","make an informed choice","做出知情选择"],["tell a story","讲一个故事","choose a format","选择呈现形式","keep the audience interested","保持听众兴趣"],["bring information into view","把信息呈现在眼前","work with physical objects","操作实体物件","show how it works","演示其运作方式"],["make a contribution","做出贡献","work toward a shared goal","为共同目标努力","take part online","在线参与"],["make a request","提出请求","see their point of view","理解对方的视角","find a workable option","找到可行选项"],["lend a hand","搭把手","make a difference","产生影响","show appreciation","表达感谢"],["support a business","支持一家企业","apply for a loan","申请贷款","build trust","建立信任"],["help out","帮一把","take responsibility","承担责任","do what you can","做力所能及的事"],["follow along","跟着理解","make it accessible","使之易于理解","explain it in simple terms","用简单的话解释"],["notice what went well","留意顺利的事","build a positive routine","建立积极习惯","feel satisfied with the effort","对付出的努力感到满意"],["put something off","拖延某事","meet a deadline","赶上截止日期","get started","开始做"],["face a challenge","面对挑战","reach out for support","主动寻求支持","prepare to speak","准备开口"],["follow local customs","遵循当地习惯","read the address","看懂地址","ask how it works","询问具体方式"]];
+const tedGrammar = ["after 引导时间状语。after the trial ends 说明做决定的时间。","so 引出结果。前两句先给出第一个追随者的作用，再说明为什么群体会扩大。","when 引导会议发生的条件。only two people 限定了合适的场景。","-ing 形式可以充当主语。Discussing boundaries 表示讨论边界这件事。","could not be explained 是情态动词加被动语态。academic results 是被解释的对象。","so we can focus 表示目的。we 指采用这一做法的人。","people can practise 是省略关系代词的定语从句，修饰 actions。","when 引出什么时候不再显得抽象。how it might change an ordinary day 是 picture 的宾语。","whether 引导宾语从句，表示“是否”。when 从句补出任务需要想象力的条件。","when to attend 是疑问词加不定式作宾语。when 指会议时间。","by trying 表示实现方式。主句说明怎么发现问题。","that feels familiar 是定语从句，修饰 method。still 表示熟悉的方法也可能有弱点。","what appears to be a neutral symbol 整体作主语。shaped by translation 修饰 history。","when 引导情境。you spend the day in noisy places 指身处嘈杂环境时。","Changing 和 allowing 是并列的动作，共同充当主语。","you did not expect 是省略关系代词的定语从句，修饰 information。","the reason 后接说明原因的从句。how an audience responds 是 change 的宾语。","than 引出比较部分。they can pay attention to 表示人能关注的信息量。","that 引导 suggests 的宾语从句。alongside 表示需要同时纳入考量的因素。","even when 引出让步条件。主句说明默认选项仍可能影响决定。","to help 表示目的。follow a story 是 help 后的动作。","to interact with it 是后置修饰，修饰 ways。it 回指 digital information。","when 引出小贡献累积成结果的条件。the same problem 表示共同的问题。","when 引导犹豫出现的情境。they have little room to negotiate 是 feel 的宾语。","without realising it 是伴随情况。it 回指自己改变了别人的经历。","who receives it 是定语从句，修饰 entrepreneur。it 回指 a loan。","having the most dramatic role 是 depend on 的宾语。主句讨论帮助是否依赖这样的角色。","when 省略后也可以用 to follow what they hear。此处 what they hear 是 follow 的宾语。","Waiting for success 是主语。before allowing 指把允许自己满足的时间往后推。","which task seems urgent 是宾语从句。which 在此指哪一项任务。","can be interpreted 是情态动词后的被动结构。as 后是两种可能的理解。","to see 引出理解的内容。how a different system can still make sense 说明要理解的问题。"];
+function extendBooks() {
+ for (const [word, definition] of Object.entries(extraDefinitions)) {
+  if (!dict.has(word)) dict.set(word, definition);
+ }
+ for (const [id, book] of books.entries()) {
+  const used = new Set(book.rows.map(row => key(row[0])));
+  book.scenes = [{title:book.title,start:0,end:10}];
+  if (book.rows.length > 10) book.scenes.push({title:book.extraScene,start:10,end:book.rows.length});
+  for (const [title, candidates] of themeScenes[id]) {
+   const start = book.rows.length;
+   for (const word of candidates) {
+    const k=key(word), d=dict.get(k);
+    if (used.has(k)||!d?.defs?.[0]?.[1]) continue;
+    if (!(d.ipa||phones[k])) continue;
+    used.add(k);
+    const [en='',cn='']=d.ex||[];
+    book.rows.push([word,en,cn]);
+   }
+   if (book.rows.length>start) book.scenes.push({title,start,end:book.rows.length});
+  }
+ }
+}
+let tedTopicFilter='all';
+const curatedTed = tedGuides.map((a,i)=>{
+ const originalSentences=a.en.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[a.en];
+ const translations=a.zh.match(/[^。！？]+[。！？]+|[^。！？]+$/g)||[a.zh];
+ const lines=originalSentences.map((s,j)=>[s.trim(),translations[j]||'']);
+ const m=Math.floor(a.seconds/60), s=String(a.seconds%60).padStart(2,'0');
+ return {...a, kind:'ted', lines, by:a.speaker+' · '+a.published+' · '+m+':'+s, index:60000+i, guide:true, expressions:tedExpressions[i], grammar:tedGrammar[i]};
+});
+function tedGuideInfo(a) {
+ const phrases=a.expressions.filter((_,i)=>i%2===0);
+ const match=Array.from(new Set(list(a.en+' '+phrases.join(' ')+' '+a.speaking).map(key))).filter(w=>w.length>=4&&dict.get(w)?.defs?.[0]?.[1]).slice(0,12);
+ const vocabulary=match.map(w=>{
+  const definition=dict.get(w);
+  const cn=definition.defs[0][0];
+  const exampleLine=a.lines.find(([line])=>list(line).map(key).includes(w))||definition.ex;
+  return '<div class="entry between"><div class="break"><strong>'+words(w)+'</strong> <small>'+esc(phones[w]?'/'+phones[w].split('|')[0]+'/':definition.ipa||'')+'</small><p>'+esc(cn)+'</p><small>'+esc(exampleLine?.[0]||'')+'</small></div>'+sound(w)+'</div>';
+ }).join('');
+ const expressions=phrases.map((phrase,i)=>useRow(phrase,a.expressions[i*2+1])).join('');
+ return '<div class="rule"><h3>核心词汇</h3>'+vocabulary+'</div>'+
+ '<div class="rule"><h3>实用表达</h3>'+expressions+'</div>'+
+ '<div class="rule"><h3>语法拆解</h3><p>'+esc(a.grammar)+'</p></div>'+
+ '<div class="rule"><h3>阅读与口语</h3><p>用英文概括材料中的问题和应对办法。先回想，再看下面的参考要点。</p><details><summary>查看参考要点</summary><p>'+esc(a.zh)+'</p></details><p style="margin-top:12px" lang="en">'+esc(a.speaking)+'</p>'+sound(a.speaking)+'</div>';
+}
+function tedTopics() {
+ return '<label>主题 <select id="tedTopicFilter"><option value="all">全部</option>'+[...new Set(curatedTed.map(a=>a.topic))].map(t=>'<option'+(tedTopicFilter===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+}
+function recommendedTed() {
+ const completed=curatedTed.filter(a=>P.finish[a.index]).length;
+ const level=completed>=24?'C1':completed>=8?'B2':'B1';
+ return curatedTed.find(a=>a.level===level&&!P.finish[a.index]&&tedMatches(a,a.index))||
+ curatedTed.find(a=>!P.finish[a.index]&&tedMatches(a,a.index));
+}
+function bookGroupTitle(book, position){
+ const start=Math.floor(position/10)*10;
+ const end=Math.min(start+10,book.rows.length);
+ const scenes=book.scenes.filter(s=>s.end>start&&s.start<end).map(s=>s.title);
+ return '第 '+(start/10+1)+' 组 · '+scenes.join(' / ');
+}
+function wordProgress(book, index){
+ const record=records.get(tierId(openBook,index));
+ if(record?.level>=0){
+  if(record.due<=day())return '待复习';
+  if(record.level>=3)return '已掌握';
+  return '学习中';
+ }
+ return record||index<=(Number(P.pos[openBook])||0)?'学习中':'未学习';
+}
+
 function listReadings(){
  const a=[...articles,...P.custom];
- for(const x of dailyFeed){a[articleId(x)]=x}return a
+ for(const x of dailyFeed){a[articleId(x)]=x}
+ for(const guide of curatedTed)a[guide.index]=guide;
+ return a
 }
 function articleId(a){return 1000+Math.round(Date.parse(a.date+'T00:00:00Z')/86400000)*2+(a.kind==='ted'?1:0)}
 function displayArticles(){
- return [...dailyFeed].reverse().map(a=>[a,articleId(a)]).concat([...articles,...P.custom].map((a,i)=>[a,i]))
+ return curatedTed.map(a=>[a,a.index]).concat([...dailyFeed].reverse().map(a=>[a,articleId(a)]),[...articles,...P.custom].map((a,i)=>[a,i]))
 }
 
 let translating=new Set();
@@ -468,7 +994,7 @@ function controls(t){
  const txt=esc(t);return '<div class="tools"><button class="btn primary" data-rate="1" data-say="'+txt+'">'+icon('volume')+'朗读</button><button class="btn neutral" data-rate=".75" data-say="'+txt+'">'+icon('slow')+'慢速</button><button class="btn neutral" data-rate=".92" data-times="3" data-say="'+txt+'">'+icon('repeat')+'跟读三遍</button><button class="icon" hidden data-stop aria-label="停止朗读" title="停止">'+icon('stop')+'</button></div><div class="playnote" aria-live="polite" hidden></div>';
 }
 function example(t,z){
- return '<div class="example between"><div class="break"><div class="en">'+words(t,t)+'</div><div class="sub">'+(z?esc(z):translateBtn(t))+'</div></div>'+sound(t)+'</div>';
+ return '<div class="example between"><div class="break"><div class="en">'+words(t,t)+'</div><div class="sub">'+(z?esc(z):translateBtn(t))+'</div></div><div>'+sound(t)+'<button class="textbtn" data-rate=".75" data-say="'+esc(t)+'" aria-label="慢速朗读例句">0.75×</button></div></div>';
 }
 function tip(s){return s?'<p class="tip">'+icon('tip')+esc(s)+'</p>':''}
 function translateBtn(t){
@@ -704,6 +1230,7 @@ for(const [id,scene] of Object.entries(addedScenes)){
  for(const row of scene.rows)if(!seen.has(key(row[0]))){b.rows.push(row);seen.add(key(row[0]))}
 }
 
+extendBooks();
 const courses=[...books,...levels.map(level=>({title:'Oxford 3000 · '+level,level,topic:4,rows:oxLevels[level].map(([w])=>[w])}))];
 topics.push('牛津 3000');
 const art=[
@@ -760,13 +1287,13 @@ function syncBook(){
  if(reading){
   const i=pos(openBook),b=courses[openBook],r=b.rows[i],k=known(openBook),last=i===b.rows.length-1;
   $('booknav').innerHTML=`<div class="between return wraprow"><div class="row">${btn('shelf',icon('back')+' 书架','textbtn')}<strong>${b.level} · ${topics[b.topic]}</strong></div>${openBook<16?btn('train',icon('wave')+' 练本册例句','btn soft',openBook):''}</div>`;
-  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(i>=10&&b.extraScene?b.extraScene:b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(openBook>=16&&Math.floor(i/20)!==Math.floor(j/20)||openBook<16&&Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
+  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(openBook<16?bookGroupTitle(b,i):b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(openBook>=16&&Math.floor(i/20)!==Math.floor(j/20)||openBook<16&&Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${openBook<16?'<small>'+wordProgress(b,j)+'</small>':learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
   const line=$('wordlist').querySelector('.now');if(line){$('wordlist').scrollTop=line.offsetTop-65;$('wordlist').scrollLeft=line.offsetLeft<100?0:line.offsetLeft-12}
   if(inBook&&r[1]){
    const el=$('card').querySelector('.example');
    if(el)el.outerHTML=example(r[1],r[2]);else $('card').insertAdjacentHTML('beforeend',example(r[1],r[2]));
   }
-  $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at','下一词'+icon('right'),'btn primary',i+1)}</div>`;
+  $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at',(openBook<16&&i%10===9?'完成本组，进入下一组':'下一词')+icon('right'),'btn primary',i+1)}</div>`;
   if(!inBook)$('card').insertAdjacentHTML('afterbegin',`<div class="return">${btn('at',icon('back')+' 回到本词 '+esc(r[0]),'textbtn',i)}</div>`)
  }
  if(single(current)){
@@ -782,7 +1309,7 @@ let tedLevelFilter='all',tedStatusFilter='all';
 function tedMatches(a,i){
  const level=tedLevelFilter==='all'||a.level===tedLevelFilter;
  const status=P.finish[i]?'finished':P.read[i]!=null?'reading':'new';
- return level&&(tedStatusFilter==='all'||status===tedStatusFilter);
+ return level&&(tedStatusFilter==='all'||status===tedStatusFilter)&&(tedTopicFilter==='all'||a.topic===tedTopicFilter);
 }
 function reader(){queueMicrotask(handleDaily);
  const el=$('read'),a=readingNow();
@@ -796,16 +1323,21 @@ function reader(){queueMicrotask(handleDaily);
   ${readKind==='custom'?`<details class="panel addText" ${!P.custom.length?'open':''}><summary>＋ 添加跟读文章</summary><input id="customTitle" aria-label="阅读标题" maxlength="80" placeholder="文章标题"><textarea id="customText" rows="5" placeholder="I like this idea. | 我喜欢这个想法。"></textarea>${btn('customSave','保存并跟读','btn primary')}<small>每篇最多 150 句，仅保存在本地。</small></details>`:''}
   ${readKind!=="custom"?`<div class="between feedLabel"><small>${esc(loadingFeed?"正在检查更新…":(feedStatus||"正在检查今日更新…"))} · 共 ${displayArticles().filter(([x])=>x.kind===readKind).length} 篇</small>${btn("refreshDaily",loadingFeed?"刷新中…":"刷新","textbtn","",loadingFeed?"disabled":"")}</div>`:""}<div class="readingList">${displayArticles().map(([a,i])=>{if(a.kind!==readKind)return'';const hasCn=a.cn&&a.cn!=='今日新闻'&&a.cn!=='今日演讲'&&a.cn!=='我的文章';const head=a.kind==='custom'?a.title:hasCn?a.cn:(a.lines[0]?.[1]||a.title);const sub=a.kind==='custom'?'':head===a.title?(a.lines[0]?.[1]||''):a.title;return`<button class="panel story between" data-x="article" data-v="${i}"><div class="row"><span class="cap ${a.level}">${esc(a.level)}</span><div class="break"><h2>${esc(head)}</h2>${sub?`<p>${esc(sub)}</p>`:''}<small>${a.date?(a.date===dayCN()?"今日 · ":esc(a.date)+" · "):""}${esc(a.by)} · ${a.lines.length} 句${P.finish[i]?' · 已读完':P.read[i]!=null?' · 读到第 '+(Number(P.read[i])+1)+' 句':''}</small></div></div>${icon('right')}</button>`}).join('')}</div>`;
   displayArticles=originalDisplay;
+  if(readKind==='ted'){
+   const recommendation=recommendedTed();
+   el.querySelector('.readingList').insertAdjacentHTML('beforebegin','<div class="between wraprow" style="margin:12px 0">'+tedTopics()+(recommendation?btn('article','推荐精读 · '+esc(recommendation.cn),'btn soft',recommendation.index):'')+'</div>');
+  }
   if(readKind==='ted')el.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:14px"><label>难度 <select id="tedLevelFilter" aria-label="TED 难度筛选">${[['all','全部'],['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['C1','C1']].map(([v,t])=>`<option value="${v}" ${v===tedLevelFilter?'selected':''}>${t}</option>`).join('')}</select></label>　<label>学习状态 <select id="tedStatusFilter" aria-label="TED 学习状态筛选">${[['all','全部'],['new','未开始'],['reading','学习中'],['finished','已读完']].map(([v,t])=>`<option value="${v}" ${v===tedStatusFilter?'selected':''}>${t}</option>`).join('')}</select></label></div>`);
   return;
  }
  const i=lineAt(),[t,z,p,m]=a.lines[i];
- $('read').innerHTML=`<div class="between return wraprow">${btn('articles',icon('back')+' 返回列表','textbtn')}${a.url?external(a.url,a.kind==='ted'?'TED 官方逐字稿':'阅读新闻原文'):btn('deleteArticle','移除文章','textbtn')}</div>
+ $('read').innerHTML=`<div class="between return wraprow">${btn('articles',icon('back')+' 返回列表','textbtn')}${a.url?external(a.guide?a.url+'?view=transcript':a.url,a.kind==='ted'?'TED 官方逐字稿':'阅读新闻原文'):btn('deleteArticle','移除文章','textbtn')}</div>
  <section class="panel reading"><small>${esc(a.by)} · ${esc(a.level)}${a.kind==='custom'?'':a.feed?' · 原文摘要':' · 原创导读'}</small>
  <h2>${esc(a.title)}</h2><p class="sub">${esc(a.cn)}</p>
  <div class="between wraprow tools">${accent()}${seg('slow',[[.75,'0.75×'],[.85,'0.85×'],[1,'1×'],[1.25,'1.25×']],P.slow)}${btn('chinese',P.cn?'隐藏中文':'显示中文','textbtn')}</div>
  <div class="dock"><div class="between wraprow"><div class="row">${btn('step',icon('left'),'icon',-1,`aria-label="上一句" ${i===0?'disabled':''}`)}<small>${i+1} / ${a.lines.length}</small>${btn('step',icon('right'),'icon',1,`aria-label="下一句" ${i===a.lines.length-1?'disabled':''}`)}</div><div class="row">${btn('echo',icon('repeat')+' 跟读','btn soft')}${btn('continuous',icon('volume')+' 连读','btn primary')}<button class="icon" aria-label="停止" data-stop hidden>${icon('stop')}</button></div></div><small>跟读时每句播放两遍，中间留时间开口。连读从当前句播放到文末。</small></div>
  <div class="lines">${a.lines.map(([x,y],j)=>`<div class="passage ${i===j?'highlight':''}" id="line${j}">${btn('line',icon('volume'),'lineaudio',j,'aria-label="听第 '+(j+1)+' 句"')}<div class="break"><div class="readingText">${words(x,x)}</div>${P.cn?`<div class="sub">${y?esc(y):translateBtn(x)}</div>`:''}${i===j&&p&&P.cn?`<div class="hintLine"><strong>${words(p,t)}</strong>　${esc(m)}</div>`:""}</div></div>`).join('')}</div>
+ ${a.guide?'<div class="row wraprow">'+external(a.url,'官方演讲视频')+'<small>'+esc(a.topic)+'</small></div>'+tedGuideInfo(a):''}
  <div class="between rule"><small>${P.finish[readIndex]?'已读完':'进度已自动保存'}</small>${btn('finishRead','读完本篇 '+icon('check'),'btn neutral')}</div></section>`;
 }
 function takeLine(n,play=''){
@@ -828,7 +1360,7 @@ function customSave(){
  P.custom.push({title,kind:'custom',cn:'我的文章',by:'本地保存',lines:rows,level:'自选'});
  readIndex=(articles.length+P.custom.length)-1;takeLine(0);window.scrollTo(0,0)
 }
-const lesson=()=>books[P.lesson];
+const lesson=()=>{const book=books[P.lesson];return {...book,rows:book.rows.slice(0,10)}};
 const modeKey=()=>`${P.lesson}:${P.mode}${P.mode==='fill'?P.diff:''}`;
 const qi=()=>Math.min(Number(P.place[modeKey()])||0,lesson().rows.length-1);
 const quizKey=()=>modeKey()+':'+qi();
@@ -963,6 +1495,7 @@ function extraClick(b,d){
 }
 $('exercise').addEventListener('input',e=>{if(e.target.matches('.answer')){draft=inputs().map(f=>f.value);e.target.classList.remove('wrong','right');if(!taskStatus)showStatus('')}});
 $('read').addEventListener('change',e=>{
+ if(e.target.id==='tedTopicFilter'){tedTopicFilter=e.target.value;reader()}
  if(e.target.id==='tedLevelFilter'){tedLevelFilter=e.target.value;reader()}
  if(e.target.id==='tedStatusFilter'){tedStatusFilter=e.target.value;reader()}
 });
