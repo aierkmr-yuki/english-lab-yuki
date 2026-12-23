@@ -798,6 +798,12 @@ window.addEventListener('scroll',()=>{
  clearTimeout(saveReadingTimer);
  saveReadingTimer=setTimeout(persist,250);
 },{passive:true});
+window.addEventListener('pagehide',()=>{
+ if(saveReadingTimer){
+  clearTimeout(saveReadingTimer);
+  persist();
+ }
+});
 function restoreReadingScroll(){
  const previous=P.tedScroll[readIndex];
  if(readingNow()?.fullReading&&Number.isInteger(previous)&&previous>0){
@@ -826,7 +832,9 @@ function reader(){queueMicrotask(handleDaily);
   displayArticles=originalDisplay;
   if(readKind==='ted'){
    const recommendation=recommendedTed();
-   el.querySelector('.readingList').insertAdjacentHTML('beforebegin','<div class="between wraprow" style="margin:12px 0">'+tedTopics()+(recommendation?btn('article','推荐精读 · '+esc(recommendation.cn),'btn soft',recommendation.index):'')+'</div>');
+   const lastRead=allArticles()[P.reader];
+   const resume=lastRead?.fullReading&&tedReadingStatus(lastRead,P.reader)==='reading';
+   el.querySelector('.readingList').insertAdjacentHTML('beforebegin','<div class="between wraprow" style="margin:12px 0">'+tedTopics()+(resume?btn('article','继续精读','btn primary',P.reader):'')+(recommendation?btn('article','推荐精读 · '+esc(recommendation.cn),'btn soft',recommendation.index):'')+'</div>');
   }
   if(readKind==='ted')el.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:14px"><label>难度 <select id="tedLevelFilter" aria-label="TED 难度筛选">${[['all','全部'],['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['C1','C1']].map(([v,t])=>`<option value="${v}" ${v===tedLevelFilter?'selected':''}>${t}</option>`).join('')}</select></label>　<label>学习状态 <select id="tedStatusFilter" aria-label="TED 学习状态筛选">${[['all','全部'],['new','未开始'],['reading','学习中'],['finished','已读完'],['pending','待扩写']].map(([v,t])=>`<option value="${v}" ${v===tedStatusFilter?'selected':''}>${t}</option>`).join('')}</select></label></div>`);
   return;

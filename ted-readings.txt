@@ -432,3 +432,92 @@ Moore presents this proposed route as a simple answer to his opening question.|�
 The example lets us think about what happens when a term moves between writing systems as well as between languages.|这个例子让我们思考，一个术语在语言之间传播、又跨越不同书写系统时，会发生什么。
 When reading the article, separate the familiar classroom use of X from the historical explanation that the speaker puts forward.|阅读本文时，可以把课堂上熟悉的 X 的用法与演讲者提出的历史解释区分开来。
 Both are part of his talk, but the first is something you can see in a modern textbook for yourself.|两者都是演讲的一部分，但前者是你自己就能在现代教科书里看到的现象。
+
+
+@angela_lee_duckworth_grit_the_power_of_passion_and_perseverance|A2
+Angela Lee Duckworth left management consulting at twenty-seven to teach mathematics in New York City.|安杰拉·李·达克沃思二十七岁离开管理咨询行业，来到纽约市教数学。
+Looking at her seventh graders' results, she noticed that some students with high IQ scores struggled, while some of the strongest students did not have especially high scores on IQ tests.|她看七年级学生的成绩时发现，一些智商测验分数高的学生学得吃力，而有些成绩出色的学生智商测验分数并不特别高。
+The difference made her want to study what keeps people working at a difficult goal.|这种差别让她想研究，是什么让人继续为有难度的目标付出努力。
+---
+She went on to study psychology and looked at people in several demanding settings, from military training to a national spelling competition.|后来她学习心理学，研究几种要求很高的环境里的人，从接受军事训练的人到参加全国拼字比赛的人。
+Her team asked which people were more likely to stay in training or go further in competition.|她的团队研究哪些人更可能坚持完成训练，或在比赛中走得更远。
+She describes grit as deep interest in a long-term goal and the effort to stay with it over time.|她所说的坚毅，是对长远目标抱有浓厚兴趣，并且长时间坚持为它付出努力。
+For example, her team considered whether people would still be working as teachers at the end of a difficult first year.|例如，她的团队研究新教师在度过艰难的第一年后是否还会继续从教。
+This gave the team another way to look at commitment, alongside outcomes such as how far a child went in a spelling contest.|除了观察孩子在拼字比赛中能走多远这样的结果，这也让团队多了一种观察投入程度的方式。
+In Chicago, she asked thousands of high school students to fill out a questionnaire and later checked who graduated.|在芝加哥，她请数千名高中生填写问卷，之后查看哪些人毕业了。
+Students with higher grit scores were more likely to finish school, even when she compared students with similar measured characteristics.|即使比较的是在已测指标上相近的学生，坚毅得分较高的学生也更有可能完成学业。
+---
+Duckworth says that knowing which students tend to persist leaves another question open: how can adults help them develop that quality?|达克沃思指出，知道哪些学生更容易坚持之后，还有一个问题：成年人怎样帮助他们培养这种品质？
+One idea she discusses is Carol Dweck's growth mindset, the belief that our ability to learn can improve with effort.|她讨论的一种想法来自卡罗尔·德韦克，叫作成长型思维，即相信学习能力能随着努力而提高。
+Duckworth ends by asking people to test ideas like this, measure the results and learn from attempts that fail.|最后，达克沃思请大家检验这样的想法，衡量结果，并从失败的尝试中学习。
+
+@jane_mcgonigal_how_to_see_the_future_coming_and_prepare_for_it|A2
+Jane McGonigal starts with a game about possible futures.|简·麦戈尼格尔从一个有关可能的未来的游戏开始。
+She asks listeners to imagine waking up in an unfamiliar world and decide what they would do there.|她请听众想象一觉醒来到了一个陌生的世界，再想想自己会在那里做什么。
+The three situations in the talk are thought experiments, which give people a chance to consider decisions before they have to make them.|演讲中的三个情境都是思想实验，让人们有机会在真正需要做决定之前先考虑各种选择。
+---
+In the first situation, severe heat, fires and drought lead to a global vote on a plan to reduce the sunlight reaching Earth.|在第一个情境中，酷热、火灾和干旱引发了一场全球投票，决定是否实施一个减少到达地球的阳光的计划。
+She asks what information people would need to vote and what they would do if the plan went ahead.|她问，大家在投票之前需要了解什么，以及如果计划真的实施，他们会做什么。
+In the second situation, the government makes it illegal to throw things away, and people have to decide how to respond to the rule.|在第二个情境中，政府规定丢弃物品违法，人们得决定如何应对这条规定。
+In the third, people may move to new cities to deal with climate risks, and listeners are asked which cities they would consider.|在第三个情境中，人们可能需要搬到别的城市去应对气候风险，听众需要想一想自己会考虑哪些城市。
+---
+McGonigal describes three things her team measures when people imagine these futures.|麦戈尼格尔介绍了她的团队在人们想象这些未来时衡量的三个方面。
+They ask how possible the situation feels, what worries or opportunities people see, and how ready people feel to help themselves or others.|他们会问大家觉得这个情境有多可能发生、看到了哪些令人担忧的事或机会，以及觉得自己有多大准备去帮助自己或别人。
+For instance, if you had to name places where you could live in the third situation, you might first ask what support would be available there.|例如，在第三个情境中，如果必须说出你愿意居住的地方，你可能会先问那里能提供哪些支持。
+Asking that question is already a small step toward imagining what you could do.|提出这个问题，就已经开始设想自己能采取什么行动了。
+She says that the last measure often rises most after people picture themselves taking action.|她说，在人们设想自己采取行动之后，最后一项指标往往提高得最明显。
+She says her team also wants people to notice opportunities that could come with a difficult change.|她说，她的团队还希望人们留意艰难变化可能带来的机会。
+Her closing point is that communities can practice facing unfamiliar possibilities together while they still have time to think.|她最后指出，在还有时间思考时，社区就可以一起练习如何面对陌生的可能性。
+
+@rahaf_harfoush_how_burnout_makes_us_less_creative|A2
+Rahaf Harfoush opens with a period when she kept working until she could scarcely come up with another idea.|拉哈夫·哈尔富什开场讲到一段经历：她不停工作，最后几乎想不出任何新点子。
+She had trouble sleeping and saw how closely she had tied her sense of who she was to how much work she got done.|她当时难以入睡，也看到了自己把个人价值和完成工作的数量联系得有多紧。
+She had tried calendars and other tools, but her experience made her question the expectation behind them.|她试过日历和其他工具，但这段经历让她开始质疑这些工具背后的工作期待。
+---
+Harfoush compares creative work with work on a factory production line.|哈尔富什把创意工作与工厂生产线上的工作作比较。
+At a factory, the number of objects made in a shift is relatively easy to count.|在工厂里，一班生产了多少件产品比较容易统计。
+Writing a plan or finding an answer to a hard question can depend on periods of thinking that leave little to count at the end of an hour.|写计划或找到难题的答案可能需要长时间思考，而一小时结束时，几乎没有什么成果可以拿来计数。
+She argues that time off gives ideas room to develop and that a full calendar can hide a lack of time to think.|她认为休息给想法留出了发展空间，排得很满的日程表可能掩盖了没有时间思考的问题。
+---
+For example, if a worker is asked to explain how every minute was spent, it is easier to write down the meetings than to describe the time spent thinking through a problem.|例如，如果有人要求员工解释每一分钟的去向，记下开了什么会，要比描述花了多少时间琢磨一个问题容易。
+She also asks people to examine the stories they have learned about work and success.|她还请人们审视自己一向听到的有关工作和成功的说法。
+For her, changing habits involved noticing when she had energy and leaving time then for creative work.|对她而言，改变习惯包括留意自己什么时候精力好，并在那个时段为创意工作留出时间。
+She says she often has more energy early in the week and keeps time later in the day for work that needs new ideas.|她说自己通常在一周前半段精力更旺盛，也会在一天较晚的时段留出时间，做需要新想法的工作。
+Her advice is to look at the kind of work you do and ask whether the way you measure it gives you space to do it well.|她的建议是先看看你做的是什么工作，再问自己目前衡量工作的方式有没有留出把事情做好的空间。
+
+
+@julian_treasure_how_to_speak_so_that_people_want_to_listen|A2
+Julian Treasure begins with a familiar problem: you are speaking, but the people around you are paying little attention.|朱利安·特雷热从一个常见的问题讲起：你在说话，但周围的人没怎么听。
+He first looks at habits that can make people stop listening.|他先看哪些习惯可能让人不愿继续听。
+For example, if a speaker makes their own opinion sound like a proven fact, a listener may feel that there is little room left for discussion.|例如，如果说话人把自己的意见讲得像已证实的事实一样，听众可能觉得没有多少讨论的余地。
+He also mentions gossip, repeated complaints and the habit of blaming others.|他也提到说闲话、反复抱怨和习惯性地怪罪别人。
+---
+Treasure offers four ways to make speech easier to trust, which he groups under the word HAIL.|特雷热提出四种让人更容易信任你所说的话的做法，并借 HAIL 这个词来归纳它们。
+They involve telling the truth clearly, speaking as yourself, keeping your word and wanting things to go well for the other person.|它们包括清楚地讲真话、做真实的自己、遵守承诺，以及真心希望对方过得好。
+He explains that the last point can guide the first: even a sincere comment may be unnecessary if it will only hurt someone.|他解释，最后一点可以指导第一点：即使是真心话，如果只会伤人，也未必有必要说出来。
+---
+The second half of the talk turns to the sound of speech.|演讲的后半部分转向讲话的声音。
+He shows how a change in pitch, pace or volume can change the effect of the same message.|他示范如何改变音高、语速或音量，让同样的话产生不同的效果。
+A pause can give the listener a moment to think before the speaker continues.|说话人继续之前，停顿可以给听众一点思考时间。
+He demonstrates the way a voice moves up and down, because the pattern can help show whether a speaker is asking a question or making a statement with the same words.|他示范声音怎样起伏，因为这样的变化能帮助听众判断说话人是在提问还是在陈述。
+A change of pace can also draw attention to something important.|改变语速也能把听众的注意力吸引到重要内容上。
+Near the end, Treasure leads the audience through exercises to prepare the voice before speaking.|快结束时，特雷热带着听众做了几个练习，为开口说话做准备。
+To try the idea in a meeting, choose one important sentence and practice delivering it clearly, with a brief pause afterward.|想在会议中试试这个方法，可以选一句重要的话，练习清楚地说出来，再稍作停顿。
+
+@celeste_headlee_10_ways_to_have_a_better_conversation|A2
+Celeste Headlee interviews people as part of her work, including people whose opinions are very different from her own.|塞莱斯特·赫德利的工作包括采访不同的人，其中也有观点与她很不一样的人。
+She says she can still have a good conversation with them, and she brings the same interviewing skills to daily life.|她说自己仍然可以和他们聊得很好，也会把采访用到的技巧带进日常生活。
+Her advice begins with giving someone your attention and being open to learning something from them.|她的建议从专心听对方说话，以及愿意从对方身上学到一些东西开始。
+Putting your phone away helps, but you also need to put aside other thoughts while the person is speaking.|收起手机有帮助，但对方说话时，还需要把别的念头先放在一边。
+---
+Headlee encourages people to ask questions that invite a fuller answer.|赫德利鼓励大家提出能让对方充分回答的问题。
+If you ask whether someone was scared, they may just say yes or no.|如果你问某个人当时怕不怕，对方可能只回答是或不是。
+If you ask what the experience was like, they can choose which part of it to describe and how to describe it.|如果你问那是一次怎样的经历，对方就能自己选择讲哪一部分，以及怎样来讲。
+When an idea for another question comes to mind, keep listening so you can follow what the person is saying now.|想到下一个问题时，继续听下去，这样才能跟上对方此刻正在说的内容。
+---
+Headlee also advises people to say when they do not know something and to keep unnecessary details out of the way.|赫德利也建议坦诚承认自己不知道的事，以及省去不必要的细枝末节。
+She also suggests resisting the urge to tell your own similar story whenever someone describes a problem.|她还建议，在别人讲到遇到的问题时，克制住马上讲自己相似经历的冲动。
+That person may be trying to explain a feeling that has meaning in their own situation.|对方可能正在解释一种只有结合自身处境才好理解的感受。
+Headlee gives listening particular weight and encourages speakers to keep their own contributions brief.|赫德利特别强调倾听，并鼓励说话的人把自己要讲的话说得简短些。
+In her view, a good exchange makes room for the other person's experience and leaves you ready to be surprised.|在她看来，好的交流会给对方留出讲自己经历的空间，也会让你准备好听到意想不到的内容。
+You can try these ideas the next time a colleague tells you about a trip or a difficult day at work.|同事下次向你讲旅行见闻或工作上遇到的麻烦时，就可以试试这些做法。

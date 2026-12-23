@@ -10,7 +10,7 @@ for(let i=0;i<ids.length;i+=4){
  const rows=await Promise.all(ids.slice(i,i+4).map(async id=>{
   const url='https://www.ted.com/talks/'+id;
   const transcript=url+'?language=en&view=transcript';
-  const {stdout}=await exec(process.platform==='win32'?'curl.exe':'curl',['-LfSs','--retry','1','--max-time','18','-w','\n%{url_effective}',transcript],{maxBuffer:10000000});
+  const {stdout}=await exec(process.platform==='win32'?'curl.exe':'curl',['-LfSs','--retry','2','--retry-all-errors','--max-time','18','-w','\n%{url_effective}',transcript],{maxBuffer:10000000});
   const last=stdout.lastIndexOf('\n');
   const effective=new URL(stdout.slice(last+1));
   if(effective.hostname!=='www.ted.com'||effective.pathname!=='/talks/'+id)throw Error('Wrong TED destination: '+effective.href);

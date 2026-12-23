@@ -89,8 +89,9 @@ function tedReadingStatus(a,i){
 }
 function articleProgressLabel(a,i){
  if(a.kind==='ted'&&!a.fullReading)return ' · 待扩写';
+ const position=a.fullReading?Math.max(P.read[i]||0,P.tedScroll[i]||0):P.read[i];
  const length=a.fullReading?' · '+a.fullReading.words+' 词':' · '+a.lines.length+' 句';
- return length+(P.finish[i]?' · 已读完':P.read[i]!=null?' · 已读到第 '+Math.min(a.lines.length,Number(P.read[i])+1)+' 句':'');
+ return length+(P.finish[i]?' · 已读完':P.read[i]!=null?' · 已读到第 '+Math.min(a.lines.length,Number(position)+1)+' 句':'');
 }
 function closeReadingSentence(text,focus){
  let cursor=0,result='';
