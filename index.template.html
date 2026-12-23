@@ -53,11 +53,20 @@ body{font-size:16px}.lexPager{display:flex;flex-wrap:wrap;align-items:center;jus
 </style>
 <style>/* BEYOND_DESIGN */</style>
 </head><body><header><div class="wrap"><div class="between top">
-<button class="brand" data-tab="shelf"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></svg></span>English Lab</button>
-<nav aria-label="主导航"><button data-tab="shelf" id="shelfTab">我的书架</button><button data-tab="read" id="readTab">新闻与 TED</button><button data-tab="exercise" id="exerciseTab">听写与翻译</button><button data-act="review" id="reviewTab">今日复习<span class="badge" id="due" hidden></span></button><button data-act="library" id="libraryTab">生词本</button></nav>
-<div class="row"><button class="icon" data-tab="learn" id="learnTab" title="词典查询" aria-label="词典查询"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg></button><button class="icon" data-x="settings" title="设置" aria-label="朗读与数据设置"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 6h5m4 0h9M3 17h10m4 0h4M12 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm5 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg></button><span class="avatar">Y</span></div></div></div></header>
+<button class="brand" data-tab="home" aria-label="Beyond. 首页">Beyond<span>.</span></button>
+<nav aria-label="主导航">
+<button data-tab="home" id="homeTab"><i data-icon="home"></i>首页</button>
+<button data-tab="shelf" id="shelfTab"><i data-icon="book"></i>书架</button>
+<button data-tab="read" id="readTab"><i data-icon="file"></i>精读</button>
+<button data-act="review" id="reviewTab"><i data-icon="repeat"></i>复习<span class="badge" id="due" hidden></span></button>
+<button data-act="library" id="libraryTab"><i data-icon="bookmark"></i>生词本</button>
+</nav><div class="row headerActions">
+<button class="icon" data-tab="exercise" id="exerciseTab" aria-label="听写与翻译"><i data-icon="headphones"></i></button>
+<button class="icon" data-tab="learn" id="learnTab" aria-label="词典查询"><i data-icon="search"></i></button>
+<button class="avatar" data-x="settings" aria-label="朗读与数据设置"><i data-icon="settings"></i></button>
+</div></div></div></header>
 <main class="wrap" id="app"><div id="warning" class="note" role="alert" hidden></div>
-<div id="shelf"><section class="panel" style="max-width:520px;margin:16px auto;text-align:center;line-height:1.75"><h2 style="margin-bottom:10px">请在浏览器中打开</h2><p class="sub" style="margin-bottom:14px">当前预览窗口禁用了网页脚本（常见于微信 / QQ / 苹果「快速查看」），所以内容无法加载。</p><p style="font-size:14px;text-align:left;background:var(--soft);padding:13px 16px;border-radius:12px">1. 点右上角 <strong>···</strong> →「用其他应用打开」→ 选择 <strong>Safari 浏览器</strong>（或 Chrome）。<br>2. 如果提示文件太大，改用轻量版 <strong>English_Lab_v5_lite.html</strong>。<br>3. 同一 Wi-Fi 下也可直接在 Safari 打开电脑本地地址，支持全部离线音频与每日更新。</p></section></div><div class="narrow" id="read" hidden></div><div class="narrow" id="exercise" hidden></div>
+<noscript><p class="note">请使用支持 JavaScript 的浏览器打开 Beyond.</p></noscript><div id="home"></div><div id="shelf" hidden></div><div class="narrow" id="read" hidden></div><div class="narrow" id="exercise" hidden></div>
 <div id="learn" hidden>
 <div id="booknav"></div>
 <div id="desk"><div id="outline"></div>
@@ -115,7 +124,13 @@ stop:'M5 5h14v14H5Z',check:'m5 12 4 4L19 6',left:'m15 18-6-6 6-6',right:'m9 18 6
 settings:'M3 6h5m4 0h9M3 17h10m4 0h4M12 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm5 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
 trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
 tip:'M9 17v-1C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 7v1ZM10 21h4',
-back:'M20 12H4m6-6-6 6 6 6'};
+back:'M20 12H4m6-6-6 6 6 6',
+ home:'m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21V12h6v9',
+ file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8',
+ headphones:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
+ play:'M5 5a1 1 0 0 1 1.5-.86l13 7a1 1 0 0 1 0 1.72l-13 7A1 1 0 0 1 5 19z',
+ chart:'M3 3v18h18M8 15v2m4-6v6m4-10v10',
+ arrow:'M5 12h14m-7-7 7 7-7 7'};
 const icon=n=>'<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="'+paths[n]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const token=/[a-z0-9]+(?:['’\u2011-][a-z0-9]+)*/gi;
@@ -368,7 +383,7 @@ function persist(){
 }
 const due=()=>[...records.values()].filter(r=>r.due!==null&&r.due<=day()).sort((a,b)=>a.due-b.due);
 function nav(){
- for(const n of ['shelf','read','exercise','learn','library','review']){
+ for(const n of ['home','shelf','read','exercise','learn','library','review']){
   $(n).hidden=view!==n;$(n+'Tab').classList.toggle('active',view===n);$(n+'Tab').setAttribute('aria-pressed',view===n);
  }
  if(view==='learn'&&openBook!==null){$('shelfTab').classList.add('active');$('shelfTab').setAttribute('aria-pressed','true');$('learnTab').classList.remove('active');$('learnTab').setAttribute('aria-pressed','false')}
@@ -731,7 +746,7 @@ const bar=(n,total)=>`<div class="bar"><div style="width:${100*n/(total||1)}%"><
 const pos=id=>Math.min(courses[id].rows.length-1,Number(P.pos[id])||0);
 const learned=(w,j,id=openBook)=>records.get(tierId(id,j))?.level>=0;
 const known=id=>courses[id].rows.filter(([w],j)=>learned(w,j,id)).length;
-function drawOther(){if(view==='shelf')shelf();if(view==='read')reader();if(view==='exercise')exercise()}
+function drawOther(){if(view==='home')home();if(view==='shelf')shelf();if(view==='read')reader();if(view==='exercise')exercise()}
 function changeTab(name){
  stop();openBook=null;returnOrigin='';trail=[];view=name;
  if(name==='learn'){current=trackLine;$('q').value=current}
@@ -739,6 +754,42 @@ function changeTab(name){
  if(name==='exercise')resetDraft();
  redraw();window.scrollTo(0,0);
  if(name==='learn')$('q').focus();
+}
+const memoryCount=()=>[...records.values()].filter(r=>single(r.text)&&r.level>=0).length;
+function home(){
+ const book=courses[P.last],i=pos(P.last),start=Math.floor(i/10)*10;
+ const size=Math.min(10,book.rows.length-start),count=due().length;
+ const ted=recommendedTed();
+ const completed=Object.values(P.finish).filter(Boolean).length;
+ const hour=new Date().getHours(),greeting=hour<11?'早上好':hour<18?'下午好':'晚上好';
+ const shortcut=(action,symbol,title,desc)=>btn(action,`<span class="entryIcon">${icon(symbol)}</span><span><strong>${title}</strong><small>${desc}</small></span>${icon('right')}`,'homeShortcut');
+ $('home').innerHTML=`<div class="homeIntro"><p>${greeting}，${P.bookmark?'继续你的英语学习吧。':'开始今天的英语学习吧。'}</p><h1>Beyond words. Beyond <span>borders.</span></h1></div>
+  <div class="homeHero">
+   <section class="homeContinue"><h2>${icon('book')} 继续学习</h2>
+    <p class="homeWord" lang="en">${esc(book.rows[i][0])}</p>
+    <p class="sub">${book.level} · ${topics[book.topic]} · 第 ${Math.floor(i/10)+1} 组</p>
+    <div class="homeContinueFoot"><div class="homeMeter">${bar(i-start+1,size)}<small>${i-start+1} / ${size}</small></div>
+    ${btn('book','继续学习 '+icon('arrow'),'btn primary',P.last)}</div>
+   </section>
+   <section class="homeReview"><div><h2>${icon('repeat')} 今日复习</h2>
+    <p><strong>${count}</strong> <span class="sub">个待复习</span></p>
+    <button class="btn outline" data-act="review">${count?'开始复习':'查看复习'} ${icon('arrow')}</button></div>
+    <span class="deckMotif" aria-hidden="true"><span>${icon('check')}</span></span>
+   </section>
+  </div>
+  <div class="homeShortcuts">
+   ${shortcut('openShelf','book','词库','按主题与难度学习')}
+   ${shortcut('openRead','file','精读','新闻与 TED 演讲')}
+   ${shortcut('openExercise','headphones','听写与翻译','听力与反向翻译')}
+  </div>
+  <div class="homeLower">
+   <section class="panel"><h2>${icon('chart')} 学习进度</h2>
+    <dl class="homeNumbers"><div><dt>已记住词汇</dt><dd>${memoryCount()}</dd></div><div><dt>已读文章</dt><dd>${completed}</dd></div><div><dt>生词本</dt><dd>${records.size}</dd></div></dl>
+   </section>
+   <section class="panel homeTed"><h2>${icon('play')} 推荐 TED 演讲</h2>
+    ${ted?btn('homeTed',`<span class="tedMotif">TED ${icon('play')}</span><span class="break"><strong lang="en">${esc(ted.title)}</strong><small>${esc(ted.by)} · ${esc(ted.level)} · ${ted.fullReading.minutes} 分钟阅读</small></span>${icon('right')}`,'tedFeature',ted.index):'<p class="sub">当前暂无新的推荐课程。</p>'}
+   </section>
+  </div>`;
 }
 function shelf(){
  const id=P.last,b=courses[id],i=pos(id),n=due().length;
@@ -969,6 +1020,10 @@ function extraClick(b,d){
  if(d.x==='check'||d.x==='hint'||d.x==='answer'||d.x==='self'){assess(d.x);return}
  stop();
  switch(d.x){
+  case 'openShelf':changeTab('shelf');return;
+  case 'openRead':changeTab('read');return;
+  case 'openExercise':changeTab('exercise');return;
+  case 'homeTed':changeTab('read');readKind='ted';extraClick(b,{x:'article',v});return;
   case 'settings':$('prefs').showModal();return;
   case 'close':$('prefs').close();return;
   case 'daily':changeTab('learn');$('dailyBox').scrollIntoView({block:'start'});return;
@@ -1051,7 +1106,7 @@ $('prefs').addEventListener('click',e=>{if(e.target.closest('[data-act=import],[
 $('engine').addEventListener('change',e=>{if(e.target.value!=='azure')$('secret').value=''});
 window.addEventListener('error',e=>{const w=$('warning');if(w&&w.hidden){w.hidden=false;w.textContent='页面脚本出现异常：'+(e.message||'未知错误')+'。请刷新或改用 Safari / Chrome 打开。'}});
 try{installEditions(JSON.parse(localStorage.getItem('lab.daily.5')||'[]'))}catch{}
-loadVoices();scenes();view='shelf';nav();shelf();updateFeed();
+loadVoices();scenes();view='home';nav();home();updateFeed();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateFeed(true)});
 setInterval(()=>{if(!document.hidden)updateFeed(true)},1800000);
 
