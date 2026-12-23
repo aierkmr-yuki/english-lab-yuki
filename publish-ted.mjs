@@ -15,7 +15,7 @@ export function releaseTed(archive, candidates, today, readings=loadReadings(), 
  if(!lesson.url.startsWith('https://www.ted.com/talks/')||lesson.expressions?.length!==6)throw Error('Invalid source or expressions '+lesson.id);
  return {archive:[...archive,{id:lesson.id,date:today}], status:'published '+lesson.id};
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
  const archive=read(archivePath);
  const candidates=read('ted-short.json');

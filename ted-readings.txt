@@ -521,3 +521,91 @@ That person may be trying to explain a feeling that has meaning in their own sit
 Headlee gives listening particular weight and encourages speakers to keep their own contributions brief.|赫德利特别强调倾听，并鼓励说话的人把自己要讲的话说得简短些。
 In her view, a good exchange makes room for the other person's experience and leaves you ready to be surprised.|在她看来，好的交流会给对方留出讲自己经历的空间，也会让你准备好听到意想不到的内容。
 You can try these ideas the next time a colleague tells you about a trip or a difficult day at work.|同事下次向你讲旅行见闻或工作上遇到的麻烦时，就可以试试这些做法。
+
+
+@sougwen_chung_why_i_draw_with_robots|A2
+Artist Sougwen Chung began working with robots because she wanted to learn how machines might change the way she draws.|艺术家宋格文开始和机器人合作，是因为她想了解机器可能怎样改变她的绘画方式。
+She had thought of technology as a way to get more work done, but drawing alongside a machine gave her a different question to explore.|她曾把技术看作提高工作效率的工具，但和机器并肩画画，让她开始探索另一个问题。
+Could the robot take part in the creative decisions that happen during a drawing?|机器人能参与绘画过程中不断出现的创作决定吗？
+---
+In her first experiment, Chung built a robotic arm from open designs and set it up to follow her hand as she drew.|在第一次实验中，宋格文利用公开设计制作机械臂，让它在她画画时跟随她手部的动作。
+The system looked precise on the computer, but the real arm moved unevenly in front of a small audience in New York.|这个系统在电脑上看起来很精确，但在纽约的一小群观众面前，真正的机械臂动作并不稳定。
+The marks it made on the page forced her to respond in the moment, and she found that some of those changes made the drawing more interesting.|机械臂在纸上留下的笔迹让她不得不马上应对，她发现有些变化反而让画更有意思。
+---
+For a later version, Chung collected and labeled many of the drawings she had made over the years, including sketches and unfinished work.|为了制作后来的版本，宋格文收集并标记了多年来画过的许多图，包括草稿和未完成的作品。
+She used them to train a system that could find patterns in her work and send new drawing movements to the robot.|她用这些画训练系统，让它在作品中找出规律，再把新的绘画动作发送给机器人。
+It took months to prepare the material, which made her think about how much human work there is behind a system that seems to create on its own.|准备这些材料花了几个月，也让她思考，看似能独立创作的系统背后其实有多少人工投入。
+The work of deciding which drawings to include was part of designing the result, because the system drew on the material she gave it.|决定纳入哪些画作也是设计结果的一部分，因为系统会利用她提供的材料。
+She describes this version as a reflection of years of her own work.|她说，这个版本映照了自己多年来的创作。
+These experiments led her to see the machine as a partner whose movements can change what she does next.|这些实验让她把机器看作合作伙伴，它的动作会改变她接下来怎么画。
+
+@markus_fischer_a_robot_that_flies_like_a_bird|A2
+Markus Fischer and his team wanted to build a model that could move through the air by flapping its wings.|马库斯·菲舍尔和他的团队想造一个靠拍动翅膀在空中飞行的模型。
+They studied the herring gull, a bird that can turn and swoop over the sea.|他们研究了银鸥，这种鸟可以在海面上转向和俯冲。
+The team brought together people with different skills, including specialists who understood how air flows and how to build gliders.|团队汇集了掌握不同技能的人，其中包括了解气流和滑翔机制造的专家。
+Their model also had to be light enough for an indoor demonstration above an audience.|这个模型还必须足够轻，才能在室内观众头顶进行演示。
+---
+Fischer shows the audience a model without its outer cover so they can see how it works.|菲舍尔向观众展示了一个去掉外壳的模型，让大家看清它的工作原理。
+SmartBird has a wingspan of about two meters and weighs only about four hundred and fifty grams.|SmartBird 的翼展约为两米，重量却只有约四百五十克。
+It uses a motor and a gear system to move the wings up and down, and sensors help the team track the position of the wings.|它用电机和齿轮系统带动翅膀上下运动，传感器帮助团队追踪翅膀的位置。
+The wings also twist during the movement, so the timing of the twist needs to work together with the beat of each wing.|翅膀在运动中还会扭转，因此扭转的时机需要与每一次拍动相配合。
+---
+The talk includes a flight in the room, so the audience can see that the machine is able to stay in the air using this movement.|演讲中有一段室内飞行，观众能看到机器靠这一动作持续飞在空中。
+For Fischer, the demonstration is also a way to study how a light structure uses energy as it moves through air.|对菲舍尔而言，这场演示也让团队研究轻型结构在空气中移动时如何消耗能量。
+Fischer reports that the model needs more power to take off than to keep flying once it is in the air.|菲舍尔说，模型起飞时需要的功率比升空后持续飞行时更大。
+This gives the team two different stages of flight to compare.|这让团队有了两个不同的飞行阶段可以比较。
+The bird's appearance makes the idea easy to recognize, while the moving parts and sensors show how the engineers turned the idea into a working design.|鸟的外形使设计灵感一眼可见，而运动部件和传感器则展示了工程师怎样把想法变成能运转的设计。
+
+@marco_tempest_a_swarm_of_mini_drones_makes_magic|A1
+Marco Tempest brings together magic and technology in a show with small flying machines.|马尔科·坦佩斯特用小型飞行机器表演，把魔术与技术结合起来。
+The machines rise in the air in front of the audience.|这些机器在观众面前升到空中。
+He asks what can still surprise us when we know that technology makes the flight possible.|他问，当我们已经知道是技术让它们飞起来时，还有什么能让我们感到惊奇。
+---
+The small machines fly near each other and react as he moves.|这些小机器彼此靠近飞行，还会对他的动作作出反应。
+Tempest explains that software helps them track what is around them and move together.|坦佩斯特解释，软件帮助它们感知周围的情况并一起移动。
+From the audience, the result can look a little like a group of animals following a person.|从观众的角度看，场面有点像一群动物跟着一个人。
+---
+Tempest talks to the machines as if they can understand him.|坦佩斯特对这些机器说话，就好像它们能听懂一样。
+At the end, he asks them to land and go back into their case.|最后，他请它们降落并回到箱子里。
+Watching the machines come home one by one can make the audience feel that the small group has a life of its own.|观众看着机器一台台回到箱子里，可能会觉得这个小群体像有自己的生命一样。
+The show invites us to think about what the machines do and what our own minds add to what we see.|这场表演让我们想一想，哪些动作是机器做的，又有哪些感觉是我们看表演时自己产生的。
+
+@harini_bhat_the_thrill_of_not_knowing_all_the_answers|A2
+Harini Bhat used to believe that she should post science videos only about subjects she already knew well.|哈里妮·巴特曾经认为，她应该只发布自己已经熟悉的科学主题视频。
+She had trained in pharmacy and felt comfortable sharing information from that area.|她受过药学训练，分享这个领域的知识会让她觉得自在。
+A trip to Mexico gave her a reason to try something different.|一次墨西哥之旅让她有理由尝试不同的做法。
+---
+Standing in front of the pyramids at Teotihuacan, Bhat found herself wanting to know who built them and why they were built there.|站在特奥蒂瓦坎的金字塔前，巴特想知道是谁建造了它们，以及为什么要在那里建造。
+She spent that evening reading about the site and then shared some of the work that archaeologists had done to understand it.|她花了一个晚上阅读有关遗址的资料，之后分享了一些考古学家为了解它而做的研究。
+She expected little attention for the video, but she says she gained about forty thousand followers overnight.|她原本以为视频不会引起多少关注，但她说自己一夜之间增加了大约四万名关注者。
+The response helped her see that people might follow a question because they were curious about the answer too.|这种反响让她意识到，人们愿意跟着一个问题探索，也许是因为他们对答案同样好奇。
+---
+Bhat goes on to describe a problem she sees online: it is easy to find information, but an answer that sounds certain can spread faster than careful research.|巴特接着说起她在网上看到的一个问题：信息容易找到，但听起来很确定的说法可能比严谨的研究传播得更快。
+She wants to help people discover the work of researchers by explaining it in a way that makes them want to keep listening.|她想用让人愿意继续听下去的方式解释研究，帮助大家了解研究人员的工作。
+The example from her trip also shows where the work of experts comes into her videos.|她用旅行中的例子说明，专家的研究怎样出现在她的视频里。
+She could share what archaeologists had learned because their work gave her somewhere to go with her question.|有了考古学家的工作，她才有地方追寻自己问题的答案，也才能把他们了解到的东西分享出去。
+For a learner, her approach starts with admitting a gap in your knowledge and then looking for people who have studied it carefully.|对学习者来说，她的方法从承认自己有知识缺口开始，接着去寻找认真研究过这个问题的人。
+Her experience at the pyramids shows how a question can lead from travel to reading, and then from reading to sharing a discovery with others.|她在金字塔前的经历说明，一个问题可以引导人从旅行走向阅读，再从阅读走向和别人分享发现。
+
+@dave_raggio_ask_dumb_questions_embrace_mistakes_and_other_lessons_on_innovation|B1
+Dave Raggio was working in marketing for QuickBooks when he saw a way to connect small-business customers with products and services that could help them grow.|戴夫·拉焦在做 QuickBooks 的营销工作时，发现可以把小企业客户和有助于它们成长的产品与服务联系起来。
+He put the idea into a proposal and shared it with the leadership team at Intuit, which encouraged him to develop it.|他把这个想法写进提案，向 Intuit 的领导团队介绍，对方鼓励他继续推进。
+He describes the experience as becoming an entrepreneur inside an established company, where a small team can have a new idea but still depends on the larger organization.|他把这段经历称为在成熟公司内部创业，在这里，小团队可以有新想法，但仍然依赖整个组织。
+---
+At first, Raggio kept the team small and limited the number of people who knew what it was doing.|起初，拉焦保持团队规模较小，只让少数人知道团队在做什么。
+He thought fewer conversations would help everyone move quickly.|他认为少开一些讨论会，大家可以推进得更快。
+As the project grew, he needed colleagues from other teams who were already busy and had heard little about the work.|随着项目扩大，他需要其他团队的同事帮忙，而这些人本来就忙，对这个项目也没怎么听说过。
+Each new request meant starting with the same explanation, and the time he thought he had saved did not carry over to the next stage.|每提出一次新的请求，就得从头做同样的解释，他以为自己省下的时间，到下一阶段并没有省下来。
+He began inviting colleagues to informal conversations, which helped him understand what they were working on as well as share his own plans.|他开始邀请同事轻松聊一聊，这既帮助他了解他们正在做什么，也让他能分享自己的计划。
+---
+His second lesson was about the way he responded when an expert raised a concern.|他的第二条经验是，当专家提出疑虑时，自己应该如何回应。
+With years of marketing experience behind him, he was confident about the plan and sometimes treated disagreement as resistance.|他做过多年营销，对计划很有信心，有时会把不同意见当作阻力。
+Over time he saw that people with knowledge in areas like accounting and privacy could spot risks he had missed.|后来他发现，懂会计和隐私等领域的人能看到他遗漏的风险。
+The team made room for basic questions during special sessions, and he used one of them to ask about an abbreviation people had been using for weeks.|团队安排了专门的时间鼓励大家问基础问题，他就在一次讨论中问了一个大家已经用了好几个星期的缩写。
+---
+For Raggio, the main value of those sessions was giving employees from different roles a shared picture of how the business worked.|在拉焦看来，这些讨论最大的价值，是让来自不同岗位的员工对业务怎样运转形成共同的认识。
+A question that one team considers basic may touch an area that another team has never had a reason to study.|一个团队觉得很基础的问题，可能刚好涉及另一个团队以前从来不需要了解的领域。
+Finally, he argues that the risk of a decision can extend well beyond the person who makes it.|最后，他指出，一项决定的风险可能远远超出作决定的人自己。
+A poor change could affect customers who rely on the existing product, so the team had to consider consequences for the broader company and the businesses it served.|一项不合适的改动会影响依赖现有产品的客户，所以团队必须考虑对整个公司和它所服务的企业的影响。
+Raggio ends by encouraging people with a new idea to use the knowledge already available inside the organization, even when doing so calls for patience and changes to the original plan.|拉焦最后鼓励有新想法的人善用组织里已有的知识，即使这需要耐心，也需要调整最初的计划。
+For example, a project lead can give another team a clear account of what they hope to build, then give that team time to explain its own priorities before requesting help.|例如，项目负责人可以清楚地向另一个团队说明想做的事，在请求帮助之前，也留时间让对方介绍自己团队优先要做什么。
