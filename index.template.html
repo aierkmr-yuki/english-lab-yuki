@@ -690,7 +690,21 @@ for(const [w,[ipa,zh,en]] of Object.entries(gloss)){
  phones[w]=ipa;
  dict.set(w,{defs:[[zh,en]],uses:[],ex:examples[0],extra:examples.length>1?examples.slice(1,3):null})
 }
-installWords();const courses=[...books,...levels.map(level=>({title:'Oxford 3000 · '+level,level,topic:4,rows:oxLevels[level].map(([w])=>[w])}))];
+installWords();
+// 第一批补充场景。保持原有十词及其索引，已有进度仍可识别。
+const addedScenes={
+ 0:{title:'周末出门',rows:[['plan','Do you have a plan for Sunday?','你星期天有安排吗？'],['friend','My friend is waiting outside.','我的朋友正在外面等。'],['meet','Let us meet at the station.','我们在车站见面吧。'],['later','I will call you later.','我晚些时候给你打电话。'],['local','We can try a local dish.','我们可以尝尝当地菜。'],['market','The market is near my home.','市场在我家附近。'],['buy','I want to buy some fruit.','我想买些水果。'],['share','Let us share a taxi.','我们一起坐出租车吧。'],['help','Can you help me?','你能帮帮我吗？'],['water','Can I have some water?','可以给我一些水吗？']]},
+ 4:{title:'初次见面',rows:[['introduce','Let me introduce our team.','让我介绍一下我们的团队。'],['meet','It is a pleasure to meet you.','很高兴见到您。'],['name','What is your name?','您叫什么名字？'],['team','This is my team.','这是我的团队。'],['work','Where do you work?','您在哪里工作？'],['email','Could you send me an email?','您可以给我发封邮件吗？'],['meeting','We have a meeting today.','我们今天有个会议。'],['time','What time works for you?','什么时间您方便？'],['questions','Do you have any questions?','您有什么问题吗？'],['thank','Thank you for your time.','感谢您抽出时间。']]},
+ 8:{title:'项目现场',rows:[['construction','Construction will start in June.','施工将于六月开始。'],['safety','Safety comes first.','安全第一。'],['team','The team is on site.','团队在现场。'],['project','This is our first project.','这是我们的第一个项目。'],['bridge','We can see the bridge.','我们能看见那座桥。'],['road','This road is new.','这条路是新的。'],['design','This is the new design.','这是新的设计。'],['model','Can you open the model?','你能打开模型吗？'],['check','Please check the map.','请核对地图。'],['data','We need more data.','我们需要更多数据。']]},
+ 12:{title:'酒店入住',rows:[['reservation','I have a reservation.','我有预订。'],['room','Is this room available?','这间房有空吗？'],['available','Is breakfast available?','可以提供早餐吗？'],['breakfast','Is breakfast included?','包含早餐吗？'],['included','Is breakfast included?','包含早餐吗？'],['key','Where is my room key?','我的房卡在哪里？'],['card','Can I pay by card?','可以刷卡吗？'],['receipt','Could I have a receipt?','可以给我收据吗？'],['luggage','Can I leave my luggage here?','我可以把行李寄存在这里吗？'],['stay','I would like to extend my stay.','我想延长住宿。']]}
+};
+for(const [id,scene] of Object.entries(addedScenes)){
+ const b=books[Number(id)],seen=new Set(b.rows.map(r=>key(r[0])));
+ b.extraScene=scene.title;
+ for(const row of scene.rows)if(!seen.has(key(row[0]))){b.rows.push(row);seen.add(key(row[0]))}
+}
+
+const courses=[...books,...levels.map(level=>({title:'Oxford 3000 · '+level,level,topic:4,rows:oxLevels[level].map(([w])=>[w])}))];
 topics.push('牛津 3000');
 const art=[
 `<circle cx="155" cy="31" r="19" fill="#ffda87"/><path d="M0 90Q59 29 120 66T230 42V120H0" fill="#9dc6ad"/><path d="M0 86Q90 46 213 102V120H0" fill="#438576"/><path d="M72 61l29-27 29 27v37H72" fill="#fff3dc"/><path d="M128 61h37v37h-37" fill="#efd8b1"/><path d="M101 34h40l30 29h-41Z" fill="#bb6043"/><path d="M68 64l33-30 33 30" stroke="#814834" stroke-width="5" fill="none"/><path d="M95 77h12v21H95M77 70h9v11h-9M140 72h14v11h-14" fill="#35635d"/><path d="M53 34l-17 57h34M180 48l-13 48h26" fill="#176858"/><path d="M0 104Q147 83 220 104V120H0" fill="#176856"/>`,
@@ -746,7 +760,7 @@ function syncBook(){
  if(reading){
   const i=pos(openBook),b=courses[openBook],r=b.rows[i],k=known(openBook),last=i===b.rows.length-1;
   $('booknav').innerHTML=`<div class="between return wraprow"><div class="row">${btn('shelf',icon('back')+' 书架','textbtn')}<strong>${b.level} · ${topics[b.topic]}</strong></div>${openBook<16?btn('train',icon('wave')+' 练本册例句','btn soft',openBook):''}</div>`;
-  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${b.title}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>openBook>=16&&Math.floor(i/20)!==Math.floor(j/20)?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
+  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(i>=10&&b.extraScene?b.extraScene:b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(openBook>=16&&Math.floor(i/20)!==Math.floor(j/20)||openBook<16&&Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
   const line=$('wordlist').querySelector('.now');if(line){$('wordlist').scrollTop=line.offsetTop-65;$('wordlist').scrollLeft=line.offsetLeft<100?0:line.offsetLeft-12}
   if(inBook&&r[1]){
    const el=$('card').querySelector('.example');

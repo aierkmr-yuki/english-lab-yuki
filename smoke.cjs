@@ -4,6 +4,10 @@ const path=require('node:path');
  const p=await b.newPage({viewport:{width:390,height:844}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  await p.goto('file:///'+path.resolve('index.html').replaceAll('\\','/'));
+ for(const id of [0,4,8,12]){
+  const details=await p.evaluate(id=>({count:books[id].rows.length,unique:new Set(books[id].rows.map(r=>key(r[0]))).size,missing:books[id].rows.filter(r=>!dict.has(key(r[0]))).map(r=>r[0])}),id);
+  if(details.count<=10||details.count!==details.unique||details.missing.length)throw Error('Invalid book '+id+' '+JSON.stringify(details));
+ }
  await p.click('#readTab');await p.click('[data-x="genre"][data-v="ted"]');
  await p.selectOption('#tedLevelFilter','B1');
  const items=await p.locator('.readingList .story').count();
