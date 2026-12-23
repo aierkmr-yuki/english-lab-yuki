@@ -1,0 +1,33 @@
+# engineering headword | IPA | Chinese sense | English sense | collocation | example | Chinese example
+site|saɪt|n. 施工现场|The place where construction work takes place.|construction site|Visitors must sign in at the construction site.|访客必须在施工现场登记。
+pier|pɪr|n. 桥墩|A vertical support that carries a bridge span between its ends.|bridge pier|The bridge pier sits in the river.|桥墩位于河中。
+span|spæn|n. 跨；跨度|A section of a bridge between adjacent supports, or the distance it crosses.|main span|The main span crosses the river without a pier in the middle.|主跨跨过河道，中间没有桥墩。
+deck|dek|n. 桥面结构|The part of a bridge that supports traffic or other users.|bridge deck|Water drains from the bridge deck through these outlets.|桥面的水通过这些排水口排出。
+coordinate|koʊˈɔːrdɪnət|n. 坐标|A value that locates a point relative to a reference system.|enter the coordinates|Enter the coordinates to place the point on the map.|输入坐标，把这个点标到地图上。
+layer|ˈleɪər|n. 图层|An organised group of drawing or map objects that can be displayed together.|drawing layer|Put the existing utilities on a separate drawing layer.|把现状管线放在一个单独的图层里。
+carriageway|ˈkærɪdʒweɪ|n. 车行道|The part of a road used by vehicles, often traffic moving in one direction on a divided road.|northbound carriageway|Repairs will close one lane on the northbound carriageway.|维修期间将封闭北向车行道的一条车道。
+pavement|ˈpeɪvmənt|n. 路面结构|The engineered layers that form a surface for road traffic.|asphalt pavement|The engineer inspected the asphalt pavement for cracks.|工程师检查沥青路面是否有裂缝。
+median|ˈmiːdiən|n. 中央分隔带|An area that separates opposing directions of traffic on a road.|central median|A central median separates traffic moving in opposite directions.|中央分隔带将相向行驶的车流分开。
+shoulder|ˈʃoʊldər|n. 路肩|A strip of road next to the lanes used by moving traffic.|road shoulder|The drawing shows the width of the road shoulder.|图纸标出了路肩的宽度。
+alignment|əˈlaɪnmənt|n. 道路线形|The horizontal and vertical path selected for a road or railway.|horizontal alignment|The engineer adjusted the horizontal alignment to avoid existing buildings.|工程师调整了平面线形，以避开现有建筑。
+gradient|ˈɡreɪdiənt|n. 纵坡；坡度|The rate at which the road rises or falls along its length.|a steep gradient|The road has a steep gradient near the junction.|路口附近的道路纵坡较陡。
+bearing|ˈberɪŋ|n. 桥梁支座|A component that transfers forces from the deck or girder to its supporting structure and may allow movement.|bridge bearing|The crew inspected the bridge bearing under the girder.|施工人员检查了主梁下方的桥梁支座。
+tendon|ˈtendən|n. 预应力筋|A group of steel wires, strands or bars tensioned to apply prestress to concrete.|prestressing tendon|The prestressing tendon runs inside the concrete girder.|预应力筋布置在混凝土主梁内。
+girder|ˈɡɜːrdər|n. 主梁|A main load-carrying beam in a bridge or other structure.|steel girder|A steel girder carries loads from the bridge deck.|钢主梁承受来自桥面的荷载。
+parcel|ˈpɑːrsəl|n. 地块|A mapped area of land managed or identified as a unit.|land parcel|Each land parcel has a unique identifier in the map layer.|地图图层中的每个地块都有唯一编号。
+raster|ˈræstər|n. 栅格数据|Data represented by a regular grid of cells.|raster layer|The aerial image is stored as a raster layer.|航拍影像存储为栅格图层。
+vector|ˈvektər|n. 矢量数据|Spatial data represented by points, lines or polygons.|vector data|The GIS team exported the road network as vector data.|GIS 团队把道路网导出为矢量数据。
+buffer|ˈbʌfər|n. 缓冲区|An area within a specified distance of a mapped feature.|create a buffer|Create a buffer around the road to identify nearby buildings.|在道路周围创建缓冲区，以查找附近的建筑物。
+clash|klæʃ|n. 模型碰撞|An unwanted overlap or clearance conflict between objects in coordinated models.|a clash between services|The model revealed a clash between services above the corridor.|模型发现走廊上方的机电管线发生碰撞。
+federation|ˌfedəˈreɪʃən|n. 专业模型汇集|The combination of separately managed discipline models for a joint view or review.|model federation|Model federation combines discipline models for a coordination review.|模型集成把各专业模型汇总起来，以便协调审查。
+datum|ˈdeɪtəm|n. 参考基准|A reference for positions or heights used in surveying and mapping.|vertical datum|Check the vertical datum before comparing survey elevations.|比较测量高程前，先检查采用的高程基准。
+diaphragm|ˈdaɪəfræm|n. 横隔构件|A transverse structural component that connects and helps stabilise bridge girders.|concrete diaphragm|A reinforced concrete diaphragm links the girders at the support.|一道钢筋混凝土横隔梁在支点处把各根主梁连在一起。
+tangent|ˈtændʒənt|adj. 相切的|Touching a curve at a point and sharing its direction there.|tangent to the curve|The straight line is tangent to the curve at this point.|直线在这一点与曲线相切。
+recall|rɪˈkɔːl|n. 召回率|The proportion of real target cases that a model successfully finds.|measure recall|We measure recall to see how many real defects the model identifies.|我们测量召回率，了解模型发现了多少真实缺陷。
+precision|prɪˈsɪʒən|n. 精确率|The proportion of selected cases that actually belong to the target category.|model precision|We checked model precision against the labelled bridge images.|我们用带标签的桥梁图像核对模型精确率。
+settlement|ˈsetəlmənt|n. 沉降|Downward movement of soil or a structure supported by it.|monitor settlement|The team will monitor settlement under the new embankment.|团队将监测新路堤下方的沉降。
+invert|ˈɪnvɜːrt|n. 管内底；洞底|The lowest inside surface of a pipe or channel, or the lower part of a tunnel section.|pipe invert|The drawing gives the elevation of the pipe invert at the outlet.|图纸标明了出口处管内底高程。
+sight distance|saɪt ˈdɪstəns|n. 视距|The length of road visible to a driver ahead.|check sight distance|Check sight distance before approving the junction layout.|批准交叉口布置前先核对视距。
+critical path|ˈkrɪtɪkəl pæθ|n. 关键路径|The sequence of activities determining the earliest possible project completion date.|on the critical path|A delay to work on the critical path can delay the whole project.|关键路径上的工作延误可能拖延整个项目。
+retaining wall|rɪˈteɪnɪŋ wɔːl|n. 挡土墙|A wall built to hold soil in place where ground levels differ.|a retaining wall|A retaining wall supports the soil beside the road.|挡土墙支撑道路旁的土体。
+float|floʊt|n. 时差|Time by which an activity can be delayed without affecting a specified later date.|available float|The planner checked the available float before moving the inspection.|计划员在调整检查时间前核对了可用时差。

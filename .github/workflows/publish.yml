@@ -26,10 +26,11 @@ jobs:
       - name: Refresh daily reading
         run: |
           node update.mjs || echo 'Reading sources temporarily unavailable; keeping the existing archive.'
-          if ! git diff --quiet -- api/editions.json; then
+          node publish-ted.mjs
+          if ! git diff --quiet -- api/editions.json api/ted-releases.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add api/editions.json
+            git add api/editions.json api/ted-releases.json
             git commit -m 'Update daily reading'
             git push
           fi

@@ -1,5 +1,9 @@
 const [themeScenes, extraDefinitions] = __THEME_DATA__;
+const sceneExamples = __SCENE_EXAMPLES__;
+const engineeringTerms = __ENGINEERING_TERMS__;
 const tedGuides = __TED_DATA__;
+const extraTedGuides = __TED_SHORT__;
+const tedPractice = __TED_PRACTICE__;
 const tedExpressions = __EXPRESSIONS__;
 const tedGrammar = __GRAMMAR__;
 function extendBooks() {
@@ -7,20 +11,41 @@ function extendBooks() {
   if (!dict.has(word)) dict.set(word, definition);
  }
  for (const [id, book] of books.entries()) {
+  if(id===8){
+   const advancedSiteWords=new Set(['construction','safety','model','data']);
+   for(let i=book.rows.length-1;i>=10;i--)if(advancedSiteWords.has(key(book.rows[i][0])))book.rows.splice(i,1);
+  }
   const used = new Set(book.rows.map(row => key(row[0])));
   book.scenes = [{title:book.title,start:0,end:10}];
   if (book.rows.length > 10) book.scenes.push({title:book.extraScene,start:10,end:book.rows.length});
   for (const [title, candidates] of themeScenes[id]) {
    const start = book.rows.length;
-   for (const word of candidates) {
+   const terms=id===11?candidates.join(' ').replace(/\bsight distance\b/g,'sight_distance').replace(/\bcritical path\b/g,'critical_path').replace(/\bretaining wall\b/g,'retaining_wall').split(' ').map(w=>w.replaceAll('_',' ')):candidates;
+   for (const word of terms) {
+    if(id===8&&['construction','safety','model','data'].includes(word))continue;
     const k=key(word), d=dict.get(k);
-    if (used.has(k)||!d?.defs?.[0]?.[1]) continue;
-    if (!(d.ipa||phones[k])) continue;
+    const engineering=id>=8&&id<12?engineeringTerms[k]:null;
+    if (used.has(k)||!engineering&&!d?.defs?.[0]?.[1]) continue;
+    if (!(engineering?.[0]||d?.ipa||phones[k])) continue;
     used.add(k);
-    const [en='',cn='']=d.ex||[];
+    const [en='',cn='']=engineering?engineering.slice(4):d?.ex||[];
     book.rows.push([word,en,cn]);
    }
    if (book.rows.length>start) book.scenes.push({title,start,end:book.rows.length});
+  }
+  for (const row of book.rows) {
+   const engineering=id>=8&&id<12?engineeringTerms[key(row[0])]:null;
+   if(engineering){
+    const [ipa,cn,en,phrase,example,translation]=engineering;
+    if(!dict.has(key(row[0])))dict.set(key(row[0]),{ipa:'/'+ipa+'/',defs:[[cn,en]],ex:[example,translation],uses:[phrase,cn]});
+    row[1]=example;row[2]=translation;row[8]=phrase;row[9]={ipa:'/'+ipa+'/',defs:[[cn,en]],ex:[example,translation],uses:[]};
+    continue;
+   }
+   const example=sceneExamples[key(row[0])];
+   if(!example)continue;
+   const [phrase,en,cn]=example;
+   if(!row[1]){row[1]=en;row[2]=cn;}
+   row[8]=phrase;
   }
  }
 }
@@ -30,22 +55,35 @@ const curatedTed = tedGuides.map((a,i)=>{
  const translations=a.zh.match(/[^。！？]+[。！？]+|[^。！？]+$/g)||[a.zh];
  const lines=originalSentences.map((s,j)=>[s.trim(),translations[j]||'']);
  const m=Math.floor(a.seconds/60), s=String(a.seconds%60).padStart(2,'0');
- return {...a, kind:'ted', lines, by:a.speaker+' · '+a.published+' · '+m+':'+s, index:60000+i, guide:true, expressions:tedExpressions[i], grammar:tedGrammar[i]};
-});
+ const [paragraph,translation,question,answer]=tedPractice[i];
+ lines.push([paragraph,translation]);
+ return {...a, kind:'ted', lines, by:a.speaker+' · '+a.published+' · '+m+':'+s, index:60000+i, guide:true, expressions:tedExpressions[i], grammar:tedGrammar[i],question,answer};
+}).concat(extraTedGuides.map(a=>{
+ const lines=a.en.split(/(?<=[.!?])\s+/).map((sentence,i)=>[sentence,(a.zh.match(/[^。！？]+[。！？]+/g)||[])[i]||'']);
+ return {...a,kind:'ted',lines,by:a.speaker+' · '+a.published+' · '+Math.floor(a.seconds/60)+':'+String(a.seconds%60).padStart(2,'0'),guide:true};
+}));
+const shortTed=a=>a.seconds>=180&&a.seconds<=600;
+curatedTed.sort((a,b)=>Number(shortTed(b))-Number(shortTed(a))||(b.date||'').localeCompare(a.date||''));
+function tedGuideVocabulary(a){
+ const phrases=a.expressions.filter((_,i)=>i%2===0);
+ const studyText=a.lines.map(line=>line[0]).join(' ');
+ const candidates=Array.from(new Set(list([studyText,...phrases,a.speaking,a.question,a.answer].join(' ')).map(key)));
+ return candidates.filter(w=>w.length>=4&&dict.get(w)?.defs?.[0]?.[1]&&(dict.get(w)?.ipa||phones[w])&&(list(studyText).map(key).includes(w)||dict.get(w)?.ex?.[0])).slice(0,12);
+}
 function tedGuideInfo(a) {
  const phrases=a.expressions.filter((_,i)=>i%2===0);
- const match=Array.from(new Set(list(a.en+' '+phrases.join(' ')+' '+a.speaking).map(key))).filter(w=>w.length>=4&&dict.get(w)?.defs?.[0]?.[1]).slice(0,12);
+ const match=tedGuideVocabulary(a);
  const vocabulary=match.map(w=>{
   const definition=dict.get(w);
   const cn=definition.defs[0][0];
   const exampleLine=a.lines.find(([line])=>list(line).map(key).includes(w))||definition.ex;
-  return '<div class="entry between"><div class="break"><strong>'+words(w)+'</strong> <small>'+esc(phones[w]?'/'+phones[w].split('|')[0]+'/':definition.ipa||'')+'</small><p>'+esc(cn)+'</p><small>'+esc(exampleLine?.[0]||'')+'</small></div>'+sound(w)+'</div>';
+  return '<div class="entry between"><div class="break"><strong>'+words(w)+'</strong> <small>'+esc(phones[w]?'/'+phones[w].split('|')[0]+'/':definition.ipa||'')+'</small><p>'+esc(cn)+'</p><small>'+esc(exampleLine?.[0]||'')+'</small></div>'+sound(w)+btn('saveTedWord',records.has(w)?'已收藏':'收藏','textbtn',w)+'</div>';
  }).join('');
  const expressions=phrases.map((phrase,i)=>useRow(phrase,a.expressions[i*2+1])).join('');
  return '<div class="rule"><h3>核心词汇</h3>'+vocabulary+'</div>'+
  '<div class="rule"><h3>实用表达</h3>'+expressions+'</div>'+
  '<div class="rule"><h3>语法拆解</h3><p>'+esc(a.grammar)+'</p></div>'+
- '<div class="rule"><h3>阅读与口语</h3><p>用英文概括材料中的问题和应对办法。先回想，再看下面的参考要点。</p><details><summary>查看参考要点</summary><p>'+esc(a.zh)+'</p></details><p style="margin-top:12px" lang="en">'+esc(a.speaking)+'</p>'+sound(a.speaking)+'</div>';
+ '<div class="rule"><h3>阅读与口语</h3><p lang="en">'+esc(a.question)+'</p><details><summary>查看参考答案</summary><p lang="en">'+esc(a.answer)+'</p></details><p style="margin-top:12px" lang="en">'+esc(a.speaking)+'</p>'+sound(a.speaking)+'</div>';
 }
 function tedTopics() {
  return '<label>主题 <select id="tedTopicFilter"><option value="all">全部</option>'+[...new Set(curatedTed.map(a=>a.topic))].map(t=>'<option'+(tedTopicFilter===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';

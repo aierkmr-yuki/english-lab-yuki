@@ -6,12 +6,24 @@ const path=require('node:path');
  await p.goto('file:///'+path.resolve('index.html').replaceAll('\\','/'));
  const corpus=await p.evaluate(()=>({books:books.map(b=>({count:b.rows.length,unique:new Set(b.rows.map(r=>key(r[0]))).size})),ted:curatedTed.length}));
  if(corpus.ted<30||corpus.books.length!==16||corpus.books.some(b=>b.count<100||b.count>350||b.count!==b.unique))throw Error(JSON.stringify(corpus));
+ const quality=await p.evaluate(()=>({
+  missing:books.flatMap(b=>b.rows.filter(r=>!r[1]).map(r=>r[0])),
+  authored:Object.keys(sceneExamples).length,
+  engineering:books.slice(8,12).reduce((n,b)=>n+b.rows.length,0),
+  thin:curatedTed.filter(a=>tedGuideVocabulary(a).length<8||!a.question||!a.answer).map(a=>a.id),
+  short:curatedTed.filter(shortTed).length
+ }));
+ if(quality.missing.length||quality.thin.length)throw Error(JSON.stringify(quality));
+ console.log('Content coverage',quality);
  console.log('Book totals',corpus.books.map(x=>x.count).join(', '),'TED guides',corpus.ted);
  await p.click('.volume[data-v="0"]');
  if(await p.locator('#wordlist button').count()!==10)throw Error('expected ten entries per group');
  await p.click('#wordlist [data-v="9"]');
  await p.click('#booknext [data-v="10"]');
  if(!(await p.locator('#outline h3').textContent()).includes('第 2 组'))throw Error('could not enter next group');
+ await p.evaluate(()=>{window.testUtterances=[];speak=(text,rate,count)=>window.testUtterances.push({text,rate,count});});
+ await p.locator('#card button[aria-label="慢速朗读例句"]').first().click();
+ if(await p.evaluate(()=>window.testUtterances.at(-1)?.rate)!==0.75)throw Error('slow example playback not routed');
  for(const id of [0,4,8,12]){
   const details=await p.evaluate(id=>({count:books[id].rows.length,unique:new Set(books[id].rows.map(r=>key(r[0]))).size,missing:books[id].rows.filter(r=>!dict.has(key(r[0]))).map(r=>r[0])}),id);
   if(details.count<=10||details.count!==details.unique||details.missing.length)throw Error('Invalid book '+id+' '+JSON.stringify(details));
@@ -26,7 +38,14 @@ const path=require('node:path');
  await p.selectOption('#tedTopicFilter','团队管理');
  await p.locator('.readingList [data-v="60001"]').click();
  if(await p.locator('a[href*="view=transcript"]').count()!==1)throw Error('no transcript link');
+ await p.locator('[data-x="slow"][data-v="0.75"]').click();
+ await p.locator('[data-x="echo"]').click();
+ const replay=await p.evaluate(()=>window.testUtterances.at(-1));
+ if(replay.rate!==0.75||replay.count!==2)throw Error('slow TED replay not routed');
  for(const title of ['核心词汇','实用表达','语法拆解','阅读与口语'])if(!(await p.locator('#read').textContent()).includes(title))throw Error('missing '+title);
+ const word=await p.locator('[data-x="saveTedWord"]').first().getAttribute('data-v');
+ await p.locator('[data-x="saveTedWord"]').first().click();
+ if(!await p.evaluate(w=>records.has(w),word))throw Error('TED word not saved');
  await p.click('[data-x="finishRead"]');
  await p.selectOption('#tedStatusFilter','finished');
  if(await p.locator('.readingList [data-v="60001"]').count()!==1)throw Error('completion not retained');

@@ -205,6 +205,10 @@ function installWords(){
 }
 function defFor(t){
  const k=key(t),e=tierInfo(activeKey(t));
+ if(view==='learn'&&openBook!==null&&openBook<16){
+  const row=books[openBook].rows[pos(openBook)];
+  if(key(row[0])===k&&row[9])return row[9];
+ }
  return e?pickSense(e):dict.get(k)||online.get(k)
 }
 function tagWord(i){
@@ -769,6 +773,7 @@ function syncBook(){
   if(inBook&&r[1]){
    const el=$('card').querySelector('.example');
    if(el)el.outerHTML=example(r[1],r[2]);else $('card').insertAdjacentHTML('beforeend',example(r[1],r[2]));
+   if(r[8])$('card').insertAdjacentHTML('beforeend','<div class="rule"><h3>场景搭配</h3>'+useRow(r[8],'')+'</div>');
   }
   $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at',(openBook<16&&i%10===9?'完成本组，进入下一组':'下一词')+icon('right'),'btn primary',i+1)}</div>`;
   if(!inBook)$('card').insertAdjacentHTML('afterbegin',`<div class="return">${btn('at',icon('back')+' 回到本词 '+esc(r[0]),'textbtn',i)}</div>`)
@@ -938,6 +943,9 @@ function extraClick(b,d){
   case 'at':enterBook(openBook,n,true);return;
   case 'unknown':{const b=courses[openBook],i=pos(openBook);for(let j=1;j<=b.rows.length;j++){const n=(i+j)%b.rows.length;if(!learned('',n)){enterBook(openBook,n,true);return}}toast('本级已全部记住');return}
   case 'refreshDaily':updateFeed(true);return;
+  case 'saveTedWord':
+   if(!records.has(key(v))){records.set(key(v),{text:v,level:-1,due:null});persist();toast('已加入生词本');reader()}
+   return;
   case 'endBook':{
    const id=openBook,k=known(id),b=courses[id];
    if(k===b.rows.length){const next=b.topic===4?(id===19?16:id+1):id%4===3?(id+1)%16:id+1;P.last=next;P.level=courses[next].level;P.bookmark=false}

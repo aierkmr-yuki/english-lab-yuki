@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {releaseTed} from './publish-ted.mjs';
+const lessons=JSON.parse(fs.readFileSync('ted-short.json','utf8'));
+const initial=JSON.parse(fs.readFileSync('api/ted-releases.json','utf8'));
+const first=releaseTed(initial,lessons,'2099-03-01');
+assert.equal(first.archive.length,initial.length+1);
+assert.deepEqual(first.archive.slice(0,-1),initial);
+assert.strictEqual(releaseTed(first.archive,lessons,'2099-03-01').archive,first.archive);
+const next=releaseTed(first.archive,lessons,'2099-03-02');
+assert.equal(next.archive.length,first.archive.length+1);
+assert.notEqual(next.archive.at(-1).id,first.archive.at(-1).id);
+const unused=lessons.find(a=>a.id===first.archive.at(-1).id);
+assert.throws(()=>releaseTed(initial,[{...unused,answer:''}],'2099-03-01'),/Incomplete/);
+assert.equal(releaseTed(initial,[],'2099-03-01').status,'editorial queue exhausted');
+console.log('TED queue: one per day, deduplication, archive preservation, invalid content rejected, queue exhaustion handled.');
