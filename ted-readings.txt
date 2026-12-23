@@ -331,3 +331,104 @@ He mentions junior bankers who had less access to difficult analytical work, ano
 People with less experience could end up further away from the tasks they needed to learn.|经验较少的人可能因此更难接触到自己需要学习的任务。
 The talk asks organisations to think about how the next group of workers will develop skills while the current group is becoming more productive.|演讲请组织考虑，在现有员工效率提高的同时，下一批员工将怎样练出本领。
 Beane's comparison shows why a tool that makes work easier for an expert can still leave managers with a training problem to solve.|比恩的对比说明，工具即使让专家操作更轻松，管理者仍会面临一个需要处理的培训问题。
+
+
+
+@mark_bezos_a_life_lesson_from_a_volunteer_firefighter|A1
+Mark Bezos works for a group that helps people in New York.|马克·贝索斯在纽约的一个助人机构工作。
+He is also a volunteer firefighter in his town.|他也是镇上的一名志愿消防员。
+One night he was the second volunteer to arrive at a house fire.|一天晚上，发生了一场住宅火灾，他是第二个到场的志愿者。
+The owner was outside in the rain, still in her pajamas and with nothing on her feet.|房主站在雨中，还穿着睡衣，脚上什么也没穿。
+---
+The first volunteer was sent into the house to bring out her dog.|第一名志愿者被派进房子救出她的狗。
+Mark wanted to do a big job like that, but his captain asked him to find the woman a pair of shoes.|马克也想做这样的大事，但队长让他给那位女士找一双鞋。
+He went upstairs while the other firefighters were finishing their work.|其他消防员快扑灭火时，他上了楼。
+The dog got more attention when the two volunteers came back outside.|两名志愿者回到外面时，那只狗更受关注。
+---
+Weeks later, the woman sent the firefighters a letter.|几周后，那位女士给消防员寄了一封信。
+In it, she said that getting her shoes was an act of kindness that stood out to her.|她在信中说，帮她拿鞋这件善举让她印象特别深。
+Mark tells this story because small things can matter to another person.|马克讲这个故事，是因为小事对另一个人也可能很重要。
+We can help with what we have today, even if we cannot do something big.|即使做不了大事，我们也可以用今天拥有的资源帮助别人。
+
+@derek_sivers_weird_or_just_different|A1
+Derek Sivers asks us to think about how people give directions.|德里克·西弗斯请我们想一想人们如何指路。
+A visitor from Japan asks an American about the name of a city block.|一名来自日本的游客问一位美国人，一个街区叫什么名字。
+The American can name the streets around it, but the block itself has no name in this example.|这位美国人能说出周围街道的名称，但在这个例子里，街区本身没有名字。
+---
+Now an American visitor in Japan asks for the name of a street.|接下来，一位在日本的美国游客问一条街叫什么。
+The person helping the visitor knows the numbers of the blocks on either side.|指路的人知道街道两旁的街区编号。
+In the example, an address uses the district, block and house number.|在这个例子中，地址由地区、街区和门牌号组成。
+The visitor also learns that house numbers can follow when homes were built, rather than where they stand along a street.|游客还了解到，门牌号可以按房子的建造先后排列，而不是按它们沿街的位置排列。
+---
+Sivers then gives a music example about where people hear the end of a pattern.|接着，西弗斯借音乐举例，说明人们对一段节奏在哪里结束有不同理解。
+For him, both examples show how a familiar rule can feel obvious until we meet a different one.|在他看来，这两个例子都说明，熟悉的规则看起来理所当然，直到我们遇到另外一套规则。
+When we travel, we can ask how things work before deciding that something is strange.|旅行时，在认定某件事奇怪之前，我们可以先问问它是怎么运作的。
+
+@joe_sabia_the_technology_of_storytelling|A2
+Joe Sabia starts his talk with a story about books in nineteenth-century Germany.|乔·萨比亚以一个关于十九世纪德国图书的故事开场。
+The book was already a familiar way to tell a story, so readers knew what to expect when they turned a page.|图书早已是人们熟悉的讲故事方式，所以读者知道翻开下一页大概会看到什么。
+Lothar Meggendorfer took paper and scissors and made pages that could do more than hold words and flat pictures.|洛塔尔·梅根多费尔用纸和剪刀制作书页，让书页除了容纳文字和平面图画，还能做更多事情。
+Sabia presents him as an early maker of children's pop-up books, where paper shapes rise or move as part of the experience.|萨比亚把他介绍为儿童立体书的早期创作者，纸片在翻阅中立起或活动，构成阅读体验的一部分。
+---
+That example opens a much wider tour through the ways people have shared stories.|这个例子引出了一段更广泛的回顾，讲的是人们分享故事的各种方式。
+Sabia points to radio drama and to changes in film, from the introduction of sound and color to new ways of watching at home.|萨比亚提到广播剧和电影的变化，从声效和彩色画面的引入，到在家看电影的新方式。
+The internet gave storytellers more ways to reach people and more ways to show what happened.|互联网让讲故事的人有更多方式接触受众，也有更多方式呈现事情的经过。
+One example in the talk is a love story shown through searches made on a search engine.|演讲中的一个例子是用搜索引擎上的一连串搜索来讲述爱情故事。
+Another is a studio in Taiwan using animation to present events in American politics.|另一个例子是台湾的一家工作室用动画呈现美国政治事件。
+---
+By the end, Sabia is interested in what stayed familiar while the tools kept changing.|讲到最后，萨比亚关注的是，当工具不断变化时，什么东西依然让人感到熟悉。
+He draws a playful line from pictures on cave walls to stories shared on social media.|他用轻松的方式将洞穴壁画和社交媒体上分享的故事联系起来。
+In his view, people often return to familiar kinds of stories even as they invent new ways to tell them.|在他看来，人们不断发明新的讲述方式，但往往还是会回到熟悉的故事类型。
+Think about a story you already know and how its effect might change if you read it on paper, heard it on the radio, or saw it as a series of searches.|想想一个你已经知道的故事，如果你通过纸书阅读、用广播收听，或者通过一连串搜索来了解它，感受可能会有什么变化。
+
+
+The same basic events can feel different when readers have a new way to discover them.|当读者可以用新的方式了解一段故事时，同样的基本情节也会给人不同的感受。
+
+@paolo_cardini_forget_multitasking_try_monotasking|A1
+Paolo Cardini teaches design and often asks students to work on several things at once.|保罗·卡迪尼教设计，经常要求学生同时做几件事。
+In his talk, he asks how well this works in daily life.|在演讲中，他问这种方法在日常生活中效果如何。
+He shows what happened when he tried to cook and use his phone at the same time.|他展示了自己一边做饭一边用手机时发生了什么。
+He was trying to answer a call, write messages and share pictures of the food.|他当时想接电话、发消息，还想分享食物的照片。
+---
+Cardini asks people to remember the last time they listened to a friend's voice with their full attention.|卡迪尼请大家回想上一次全神贯注听朋友说话是什么时候。
+He also shows a design project with phone covers that help simplify what the phone can do.|他也展示了一项设计，用手机盖把手机的功能简化。
+Another example is Venice, where a walk through small streets can be an adventure of its own.|他举的另一个例子是威尼斯，在那里沿着小街散步本身就可以是一场探险。
+---
+Cardini invites people to choose one activity and give it their attention.|卡迪尼邀请大家选一件事，专心去做。
+A phone can be useful on a walk, but there may be moments when we want to put it away and look around.|走路时手机可以很有用，但有些时候，我们可能更想收起手机，看看四周。
+Listening to a friend is another place to try his idea.|和朋友聊天时认真听，也是一个可以尝试他的方法的机会。
+
+@richard_st_john_8_secrets_of_success|A2
+Richard St John traces his short talk back to a question from a high school student he met on a flight.|理查德·圣约翰说，这场短演讲源于他在飞机上遇到的一名高中生所问的问题。
+She wanted to know what helps a person succeed, and he realized he could not give her an answer he was happy with.|她想知道是什么帮助一个人取得成功，而他意识到自己给不出满意的回答。
+He decided to ask successful people what had helped them and share the results with students.|于是他决定请成功人士讲讲什么对他们有帮助，再把结果分享给学生。
+He says he spent seven years on the project and carried out five hundred interviews.|他说，他为这个项目花了七年时间，做了五百次访谈。
+---
+In the talk he groups the answers into eight themes.|在演讲中，他把收集到的回答归成八个主题。
+He starts with caring about the work and being willing to put effort into it.|他先讲热爱自己做的事，并且愿意付出努力。
+Getting good at a skill takes practice, and focusing on one area gives that practice a clear direction.|练好一项技能需要练习，而专注于一个方向，让练习有清晰的目标。
+He also discusses pushing through shyness or self-doubt, sometimes with a little help from someone else.|他还讲到如何克服害羞或自我怀疑，有时身边的人可以推自己一把。
+---
+The remaining themes are doing something of value for others, developing ideas, and keeping going when things are difficult.|其余的主题是为他人做有价值的事、发展创意，以及在困难时坚持下去。
+St John uses a range of people to illustrate the points, including a doctor who valued serving others and a business leader who enjoyed hard work.|圣约翰用不同人的例子说明这些观点，包括一名以服务他人为荣的医生和一名乐于努力工作的商界人士。
+He also makes a practical point about getting new ideas: he treats it as something people can work at, much like any other skill.|他也谈到一个关于提出新想法的实用观点：他认为这和其他技能一样，是人们可以努力练习的。
+He gives examples of persistence through failure, criticism and pressure, situations that can come up before a project succeeds.|他举例说明如何在失败、批评和压力中坚持，这些情况可能出现在项目成功之前。
+The eight themes give the student on the plane an answer made up of actions she can consider, from choosing a skill to practice to deciding who might benefit from her work.|这八个主题给飞机上那名学生提供了一份由具体行动组成的答案，从挑选一项技能练习，到想一想谁能从自己的工作中受益。
+
+@terry_moore_why_is_x_the_unknown|A2
+Terry Moore begins with a letter that many people first meet in school mathematics.|特里·穆尔从许多人在学校数学课上第一次接触的一个字母讲起。
+In an equation, X can stand for a value that we are trying to find.|在一个方程里，X 可以代表我们想求出的数值。
+Moore notices that it also appears in titles and names outside mathematics, where it can suggest a mystery.|穆尔注意到，它还出现在数学以外的标题和名称中，可以给人一种神秘感。
+He uses that everyday observation to tell a story about how mathematical ideas travel between languages.|他借这个日常观察讲述数学思想如何在语言之间流传。
+---
+His account starts with early books on mathematics written in Arabic and with a term for an unknown thing.|他的说法从早期用阿拉伯语写成的数学书，以及一个指代未知事物的词讲起。
+In the talk he shows that the relevant word begins with a sound like the one at the start of English words such as ship.|在演讲中，他说明这个词的开头发音，类似英语单词 ship 的第一个音。
+The Arabic word he uses as an example means something whose identity or value is still unspecified.|他用作例子的那个阿拉伯语词，指的是身份或数值尚未确定的事物。
+To see how ordinary that meaning can be, think of a puzzle that gives you the total but leaves one number blank.|要理解这个含义有多平常，可以想想一道只给总数、留出一个数字让你填写的题。
+He describes mathematical writings reaching Spain and asks how their translators could represent a sound without a ready equivalent.|他讲述数学文献传到西班牙的过程，并提出一个问题：译者如何表示一个缺少现成对应形式的声音。
+According to his account, translators used a Greek letter and later Latin texts used X in its place.|按照他的说法，译者先使用了一个希腊字母，后来的拉丁文献则用 X 来代替它。
+---
+Moore presents this proposed route as a simple answer to his opening question.|穆尔把这条推测的演变路线作为开场问题的一个简洁答案。
+The example lets us think about what happens when a term moves between writing systems as well as between languages.|这个例子让我们思考，一个术语在语言之间传播、又跨越不同书写系统时，会发生什么。
+When reading the article, separate the familiar classroom use of X from the historical explanation that the speaker puts forward.|阅读本文时，可以把课堂上熟悉的 X 的用法与演讲者提出的历史解释区分开来。
+Both are part of his talk, but the first is something you can see in a modern textbook for yourself.|两者都是演讲的一部分，但前者是你自己就能在现代教科书里看到的现象。
