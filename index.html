@@ -248,6 +248,37 @@ a, .textbtn { color: var(--green); }
   .confidence .btn { padding-inline: var(--s1); }
   #booknext .btn { padding-inline: var(--s2); }
 }
+
+#read:has(.readingActive) { max-width: 960px; }
+.readingActive { padding: 0; border: 0; }
+.readingHero {
+  background: radial-gradient(ellipse at 112% 150%, #adff4180 32%, transparent 32.5%),
+    radial-gradient(ellipse at 113% 180%, #adff4138 60%, transparent 60.5%), var(--mint);
+  padding: var(--s6); border-radius: var(--r-lg); margin-bottom: var(--s4);
+}
+.readingHero h2 { font-size: clamp(29px,4.2vw,54px); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.readingHero .tedStats { margin-bottom: 0; }
+.reading .readingTools { padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.readingActive .passage { padding: var(--s4) var(--s3); border: 0; }
+.readingActive .passage .lineaudio { width: 40px; height: 40px; }
+.readingActive .highlight { background: var(--mint); }
+.readingActive .highlight .readingText { color: var(--green); }
+.readingActive .tedFocus { text-decoration: none; background: var(--lime-soft); }
+.readingActive .paragraphStart { margin-top: var(--s3); }
+.readingActive .readingDock { top: auto; bottom: var(--nav-height,0px); padding: var(--s2) 0; margin: var(--s3) 0; background: var(--paper); }
+.readingDock .bar { margin: var(--s2) 0 0; height: 5px; }
+.readingDock .bar div { background: var(--brand); }
+.readingDock .playnote { margin: var(--s1) 0 0; }
+.readingList .cap { color: var(--green); background: var(--mint); }
+#read select { padding: var(--s2); border-radius: var(--r-sm); background: var(--soft); max-width: 100%; }
+@media (max-width: 510px) {
+  .readingHero { padding: var(--s4); }
+  .readingActive .readingText { font-size: 18px; }
+  .readingActive .passage { padding-inline: var(--s1); }
+  .readingDock .btn { gap: var(--s1); }
+  .readingDock .row .icon { min-width: 30px; width: 30px; }
+  .readingDock .row [data-stop] { min-width: 24px; width: 24px; }
+}
 </style>
 </head><body><header><div class="wrap"><div class="between top">
 <button class="brand" data-tab="home" aria-label="Beyond. 首页">Beyond<span>.</span></button>
@@ -1122,7 +1153,7 @@ function dateLabel(n){return n===day()?'今天':n===day()+1?'明天':n<day()?'�
 let shown=day(),group=5,scene='business',view='learn',current=trackLine,trail=[],queue=[],done=0,revealed=false,practicing=false;
 let openBook=null,returnOrigin='',chainTimer,abortCloud,azURL='',readIndex=-1,readKind='news',bookFilter='',taskStatus='',draft=[],savedFocus=null;
 const topics=['日常英语','商务英语','智能建造专业英语','环球旅行英语'],levels=['A1','A2','B1','B2'];
-const P={level:'A1',last:0,pos:{},read:{},tedScroll:{},finish:{},reader:0,mode:'write',diff:0,rate:1,loop:false,lesson:0,place:{},solved:{},custom:[],cn:true,slow:.85,bookmark:false,lastPage:'shelf'};
+const P={level:'A1',last:0,pos:{},read:{},tedScroll:{},finish:{},readSaved:{},reader:0,mode:'write',diff:0,rate:1,loop:false,lesson:0,place:{},solved:{},custom:[],cn:true,slow:.85,bookmark:false,lastPage:'shelf'};
 function restore(raw,mergeOld=false){
  if(!raw||typeof raw!=='object')return;
  for(const k of ['level','last','reader','mode','diff','rate','loop','lesson','cn','slow','bookmark','lastPage']){
@@ -1137,7 +1168,7 @@ function restore(raw,mergeOld=false){
  if(![.75,1,1.25].includes(P.rate))P.rate=1;
  if(![.75,.85,1,1.25].includes(P.slow))P.slow=.85;
  for(const k of ['last','lesson','reader'])if(!Number.isInteger(P[k])||(k==='lesson'&&P[k]>15)||(k==='last'&&P[k]>19))P[k]=0;
- for(const k of ['pos','read','tedScroll','finish','place','solved']){
+ for(const k of ['pos','read','tedScroll','finish','readSaved','place','solved']){
   if(raw[k]&&typeof raw[k]==='object')for(const [n,v] of Object.entries(raw[k]))if(/^[0-9:_a-z-]{1,45}$/.test(n)&&n!=='constructor'&&n!=='__proto__'&&(Number.isInteger(v)&&v>=0&&v<10000||v===true))P[k][n]=v
  }
  if(Array.isArray(raw.custom)){
@@ -1663,9 +1694,9 @@ function syncBook(){
 const allArticles=listReadings;
 const readingNow=()=>allArticles()[readIndex];
 const lineAt=()=>Math.min(readingNow().lines.length-1,Number(P.read[readIndex])||0);
-let saveReadingTimer;
+let saveReadingTimer,lookupReadingFocus;
 window.addEventListener('scroll',()=>{
- if(view!=='read'||!readingNow()?.fullReading)return;
+ if(view!=='read'||!readingNow()?.lines.length||readingNow().kind==='ted'&&!readingNow().fullReading)return;
  const id=readIndex;
  const visible=[...$('read').querySelectorAll('.passage')].find(line=>line.getBoundingClientRect().bottom>140);
  P.tedScroll[id]=visible?Number(visible.id.slice(4)):lineAt();
@@ -1680,7 +1711,7 @@ window.addEventListener('pagehide',()=>{
 });
 function restoreReadingScroll(){
  const previous=P.tedScroll[readIndex];
- if(readingNow()?.fullReading&&Number.isInteger(previous)&&previous>0){
+ if(Number.isInteger(previous)&&previous>0){
   $('line'+Math.min(previous,readingNow().lines.length-1))?.scrollIntoView({block:'center'});
  }else if(lineAt()>0&&$('line'+lineAt()).getBoundingClientRect().bottom>innerHeight-20){
   $('line'+lineAt()).scrollIntoView({block:'center'});
@@ -1699,10 +1730,10 @@ function reader(){queueMicrotask(handleDaily);
   const groups=[['news','英语新闻'],['ted','TED 演讲'],['custom','自选阅读']];
   const originalDisplay=displayArticles;
   if(readKind==='ted')displayArticles=()=>originalDisplay().filter(([a,i])=>a.kind!=='ted'||a.guide&&tedMatches(a,i));
-  el.innerHTML=`<div class="titleline between wraprow"><h2>听读时光</h2>${seg('genre',groups,readKind)}</div>
+  el.innerHTML=`<div class="titleline between wraprow"><h2>新闻与 TED 精读</h2>${seg('genre',groups,readKind)}</div>
   <p class="sub intro">${readKind==='news'?'每天一篇新闻。逐句听读，可切换中文。':readKind==='ted'?'选择原创精读课程，或从待扩写条目打开 TED 官方页面。':'粘贴要读的英文，例如 TED 原稿，每行一句。可在英文后输入 | 和中文。'}</p>
   ${readKind==='custom'?`<details class="panel addText" ${!P.custom.length?'open':''}><summary>＋ 添加跟读文章</summary><input id="customTitle" aria-label="阅读标题" maxlength="80" placeholder="文章标题"><textarea id="customText" rows="5" placeholder="I like this idea. | 我喜欢这个想法。"></textarea>${btn('customSave','保存并跟读','btn primary')}<small>每篇最多 150 句，仅保存在本地。</small></details>`:''}
-  ${readKind!=="custom"?`<div class="between feedLabel"><small>${esc(loadingFeed?"正在检查更新…":(feedStatus||"正在检查今日更新…"))} · 共 ${displayArticles().filter(([x])=>x.kind===readKind).length} 篇</small>${btn("refreshDaily",loadingFeed?"刷新中…":"刷新","textbtn","",loadingFeed?"disabled":"")}</div>`:""}<div class="readingList">${displayArticles().map(([a,i])=>{if(a.kind!==readKind)return'';const hasCn=a.cn&&a.cn!=='今日新闻'&&a.cn!=='今日演讲'&&a.cn!=='我的文章';const head=a.kind==='custom'?a.title:hasCn?a.cn:(a.lines[0]?.[1]||a.title);const sub=a.kind==='custom'?'':head===a.title?(a.lines[0]?.[1]||''):a.title;return`<button class="panel story between" data-x="article" data-v="${i}"><div class="row"><span class="cap ${a.level}">${esc(a.level)}</span><div class="break"><h2>${esc(head)}</h2>${sub?`<p>${esc(sub)}</p>`:''}<small>${a.date?(a.date===dayCN()?"今日 · ":esc(a.date)+" · "):""}${esc(a.by)}${articleProgressLabel(a,i)}</small></div></div>${icon('right')}</button>`}).join('')}</div>`;
+  ${readKind!=="custom"?`<div class="between feedLabel"><small>${esc(loadingFeed?"正在检查更新…":(feedStatus||"正在检查今日更新…"))} · 共 ${displayArticles().filter(([x])=>x.kind===readKind).length} 篇</small>${btn("refreshDaily",loadingFeed?"刷新中…":"刷新","textbtn","",loadingFeed?"disabled":"")}</div>`:""}<div class="readingList">${displayArticles().map(([a,i])=>{if(a.kind!==readKind)return'';const hasCn=a.cn&&a.cn!=='今日新闻'&&a.cn!=='今日演讲'&&a.cn!=='我的文章';const head=a.kind==='custom'?a.title:hasCn?a.cn:(a.lines[0]?.[1]||a.title);const sub=a.kind==='custom'?'':head===a.title?(a.lines[0]?.[1]||''):a.title;return`<button class="panel story between" data-x="article" data-v="${i}"><div class="row"><span class="cap ${a.level}">${esc(a.level)}</span><div class="break"><h2>${esc(head)}</h2>${sub?`<p>${esc(sub)}</p>`:''}<small>${a.date?(a.date===dayCN()?"今日 · ":esc(a.date)+" · "):""}${esc(a.by)}${P.readSaved[i]?' · 已收藏':''}${articleProgressLabel(a,i)}</small></div></div>${icon('right')}</button>`}).join('')}</div>`;
   displayArticles=originalDisplay;
   if(readKind==='ted'){
    const recommendation=recommendedTed();
@@ -1720,20 +1751,23 @@ function reader(){queueMicrotask(handleDaily);
  const i=lineAt(),[t,z,p,m]=a.lines[i];
  const focus=a.fullReading?new Set(tedGuideVocabulary(a)):null;
  $('read').innerHTML=`<div class="between return wraprow">${btn('articles',icon('back')+' 返回列表','textbtn')}${a.kind==='ted'?'':a.url?external(a.url,'阅读新闻原文'):btn('deleteArticle','移除文章','textbtn')}</div>
- <section class="panel reading"><small>${esc(a.by)} · ${esc(a.level)}${a.kind==='custom'?'':a.feed?' · 原文摘要':' · 原创导读'}</small>
+ <section class="panel reading readingActive"><div class="readingHero"><div class="between"><small>${esc(a.by)} · ${esc(a.level)}${a.kind==='custom'?'':a.feed?' · 原文摘要':' · 原创导读'}</small>${btn('saveArticle',icon('bookmark'),'icon '+(P.readSaved[readIndex]?'selected':''),'',`aria-label="${P.readSaved[readIndex]?'取消收藏文章':'收藏文章'}" aria-pressed="${!!P.readSaved[readIndex]}"`)}</div>
  <h2>${esc(a.title)}</h2><p class="sub">${esc(a.cn)}</p>
  ${a.fullReading?tedSourceLinks(a)+'<p class="small sub tedStats">'+a.fullReading.words+' 词 · 预计 '+a.fullReading.minutes+' 分钟 · '+esc(a.level)+' · 原创精读</p>':''}
- <div class="between wraprow tools">${accent()}${seg('slow',[[.75,'0.75×'],[.85,'0.85×'],[1,'1×'],[1.25,'1.25×']],P.slow)}${btn('chinese',P.cn?'隐藏中文':'显示中文','textbtn')}</div>
- <div class="dock"><div class="between wraprow"><div class="row">${btn('step',icon('left'),'icon',-1,`aria-label="上一句" ${i===0?'disabled':''}`)}<small>${i+1} / ${a.lines.length}</small>${btn('step',icon('right'),'icon',1,`aria-label="下一句" ${i===a.lines.length-1?'disabled':''}`)}</div><div class="row">${btn('echo',icon('repeat')+' 跟读','btn soft')}${btn('continuous',icon('volume')+' 连读','btn primary')}<button class="icon" aria-label="停止" data-stop hidden>${icon('stop')}</button></div></div><small>跟读时每句播放两遍，中间留时间开口。连读从当前句播放到文末。</small></div>
+ </div><div class="between wraprow tools readingTools">${accent()}${seg('slow',[[.75,'0.75×'],[.85,'0.85×'],[1,'1×'],[1.25,'1.25×']],P.slow)}${btn('chinese',P.cn?'隐藏中文':'显示中文','btn neutral','',`aria-pressed="${!P.cn}"`)}</div>
  <div class="lines">${a.lines.map(([x,y],j)=>`<div class="passage ${i===j?'highlight':''} ${a.paragraphStarts?.has(j)&&j>0?'paragraphStart':''}" id="line${j}">${btn('line',icon('volume'),'lineaudio',j,'aria-label="听第 '+(j+1)+' 句"')}<div class="break"><div class="readingText">${a.fullReading?closeReadingSentence(x,focus):words(x,x)}</div>${P.cn?`<div class="sub">${y?esc(y):translateBtn(x)}</div>`:''}${i===j&&p&&P.cn?`<div class="hintLine"><strong>${words(p,t)}</strong>　${esc(m)}</div>`:""}</div></div>`).join('')}</div>
- ${a.fullReading?tedGuideInfo(a):''}
- <div class="between rule"><small>${P.finish[readIndex]?'已读完':'进度已自动保存'}</small>${btn('finishRead','读完本篇 '+icon('check'),'btn neutral')}</div></section>`;
+ <div class="dock readingDock"><div class="between wraprow">
+  <div class="row">${btn('step',icon('left'),'icon',-1,`aria-label="上一句" ${i===0?'disabled':''}`)}<small>${i+1} / ${a.lines.length} 句</small>${btn('step',icon('right'),'icon',1,`aria-label="下一句" ${i===a.lines.length-1?'disabled':''}`)}</div>
+  <div class="row">${btn('echo',icon('repeat')+' 跟读','btn soft')}${btn('continuous',icon('play')+' 连读','btn soft')}<button class="icon" aria-label="停止" data-stop hidden>${icon('stop')}</button></div>
+  ${btn('finishRead',icon('check')+(P.finish[readIndex]?' 已完成':' 完成精读'),'btn primary')}
+ </div>${bar(i+1,a.lines.length)}<p class="playnote" aria-live="polite" hidden></p></div>
+ ${a.fullReading?tedGuideInfo(a):''}</section>`;
 }
 function takeLine(n,play=''){
  stop();const a=readingNow();if(!a||!a.lines[n])return;
  P.read[readIndex]=n;P.reader=readIndex;persist();reader();
  const el=$('line'+n),box=el.getBoundingClientRect();
- if(box.top<140||box.bottom>innerHeight-25)el.scrollIntoView({block:'center',behavior:'smooth'});
+ if(box.top<140||box.bottom>innerHeight-25)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  if(!play)return;
  const btn=el.querySelector('button');
  speak(a.lines[n][0],P.slow,play==='echo'?2:1,btn,()=>{
@@ -1872,25 +1906,35 @@ function extraClick(b,d){
    else P.pos[id]=b.rows.findIndex(([w],j)=>!learned(w,j,id));
    persist();changeTab('shelf');toast(k===b.rows.length?'本册已掌握，复习会按计划出现。':'本册已读完，下次从未记住的词继续。');return
   }
-  case 'origin':view=returnOrigin;returnOrigin='';openBook=null;redraw();if(view==='read'&&readingNow())$('line'+lineAt())?.scrollIntoView({block:'center'});return;
+  case 'origin':view=returnOrigin;returnOrigin='';openBook=null;redraw();if(view==='read'&&readingNow()){
+   const line=$('line'+lineAt());line?.scrollIntoView({block:'center'});
+   line?.querySelectorAll('[data-word]')[lookupReadingFocus]?.focus({preventScroll:true});
+   lookupReadingFocus=undefined;
+  }return;
   case 'train':P.lesson=n;persist();changeTab('exercise');return;
   case 'genre':readKind=v;readIndex=-1;reader();return;
-  case 'article':readIndex=n;P.read[n]=lineAt();P.reader=n;persist();reader();window.scrollTo(0,0);if(readingNow().fullReading||readingNow().kind!=='ted')restoreReadingScroll();return;
+  case 'article':readIndex=n;if(!readingNow()){readIndex=-1;reader();return}P.read[n]=lineAt();P.reader=n;persist();reader();window.scrollTo(0,0);if(readingNow().fullReading||readingNow().kind!=='ted')restoreReadingScroll();return;
   case 'articles':readIndex=-1;reader();window.scrollTo(0,0);return;
   case 'step':takeLine(lineAt()+n,'once');return;
   case 'line':takeLine(n,'once');return;
   case 'echo':takeLine(lineAt(),'echo');return;
   case 'continuous':takeLine(lineAt(),'all');return;
   case 'slow':P.slow=n;persist();reader();return;
-  case 'chinese':P.cn=!P.cn;persist();reader();return;
+  case 'chinese':P.cn=!P.cn;persist();reader();$('read').querySelector('[data-x="chinese"]')?.focus({preventScroll:true});return;
+  case 'saveArticle':{
+   const saved=!P.readSaved[readIndex];
+   if(saved)P.readSaved[readIndex]=true;else delete P.readSaved[readIndex];
+   persist();reader();$('read').querySelector('[data-x="saveArticle"]')?.focus({preventScroll:true});
+   toast(saved?'已收藏文章':'已取消收藏文章');return;
+  }
   case 'finishRead':
    if(readingNow()?.kind==='ted'&&!readingNow().fullReading)return;
-   P.finish[readIndex]=true;persist();readIndex=-1;reader();window.scrollTo(0,0);return;
+   P.finish[readIndex]=true;persist();readIndex=-1;reader();window.scrollTo(0,0);toast('已完成精读');return;
   case 'customSave':customSave();return;
   case 'deleteArticle':
    if(!confirm('从本地移除这篇自选阅读？'))return;
    P.custom.splice(readIndex-articles.length,1);
-   for(let i=readIndex;i<=(articles.length+P.custom.length);i++)for(const k of ['finish','read']){if(P[k][i+1]==null)delete P[k][i];else P[k][i]=P[k][i+1]}
+   for(let i=readIndex;i<=(articles.length+P.custom.length);i++)for(const k of ['finish','read','readSaved','tedScroll']){if(P[k][i+1]==null)delete P[k][i];else P[k][i]=P[k][i+1]}
    readIndex=-1;persist();reader();return;
   case 'mode':P.mode=v;resetDraft();persist();exercise();return;
   case 'diff':P.diff=n;resetDraft();persist();exercise();return;
@@ -1928,7 +1972,9 @@ document.addEventListener('keydown',e=>{
 $('prefs').addEventListener('close',()=>{stop();$('toast').hidden=true;document.body.append($('toast'))});
 document.addEventListener('click',e=>{
  if(view==='read'&&e.target.closest('[data-word]')&&e.target.closest('.passage')){
-  P.read[readIndex]=Number(e.target.closest('.passage').id.slice(4));persist()
+  const line=e.target.closest('.passage'),word=e.target.closest('[data-word]');
+  P.read[readIndex]=Number(line.id.slice(4));
+  lookupReadingFocus=[...line.querySelectorAll('[data-word]')].indexOf(word);persist()
  }
  if(e.target.closest('nav,.brand,.volumes'))$('toast').hidden=true;
 },true);

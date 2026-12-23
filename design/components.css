@@ -165,3 +165,34 @@ a, .textbtn { color: var(--green); }
   .confidence .btn { padding-inline: var(--s1); }
   #booknext .btn { padding-inline: var(--s2); }
 }
+
+#read:has(.readingActive) { max-width: 960px; }
+.readingActive { padding: 0; border: 0; }
+.readingHero {
+  background: radial-gradient(ellipse at 112% 150%, #adff4180 32%, transparent 32.5%),
+    radial-gradient(ellipse at 113% 180%, #adff4138 60%, transparent 60.5%), var(--mint);
+  padding: var(--s6); border-radius: var(--r-lg); margin-bottom: var(--s4);
+}
+.readingHero h2 { font-size: clamp(29px,4.2vw,54px); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.readingHero .tedStats { margin-bottom: 0; }
+.reading .readingTools { padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.readingActive .passage { padding: var(--s4) var(--s3); border: 0; }
+.readingActive .passage .lineaudio { width: 40px; height: 40px; }
+.readingActive .highlight { background: var(--mint); }
+.readingActive .highlight .readingText { color: var(--green); }
+.readingActive .tedFocus { text-decoration: none; background: var(--lime-soft); }
+.readingActive .paragraphStart { margin-top: var(--s3); }
+.readingActive .readingDock { top: auto; bottom: var(--nav-height,0px); padding: var(--s2) 0; margin: var(--s3) 0; background: var(--paper); }
+.readingDock .bar { margin: var(--s2) 0 0; height: 5px; }
+.readingDock .bar div { background: var(--brand); }
+.readingDock .playnote { margin: var(--s1) 0 0; }
+.readingList .cap { color: var(--green); background: var(--mint); }
+#read select { padding: var(--s2); border-radius: var(--r-sm); background: var(--soft); max-width: 100%; }
+@media (max-width: 510px) {
+  .readingHero { padding: var(--s4); }
+  .readingActive .readingText { font-size: 18px; }
+  .readingActive .passage { padding-inline: var(--s1); }
+  .readingDock .btn { gap: var(--s1); }
+  .readingDock .row .icon { min-width: 30px; width: 30px; }
+  .readingDock .row [data-stop] { min-width: 24px; width: 24px; }
+}
