@@ -112,26 +112,8 @@ const books=[{"topic":0,"level":"A1","title":"早晨到夜晚","rows":[["morning
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=s=>s.trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ').replace(/[.?! ]+$/g,'');
-const paths={
-wave:'M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4',
-book:'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
-repeat:'m16 2 4 4-4 4M4 11V9a3 3 0 0 1 3-3h13M8 22l-4-4 4-4m12-1v2a3 3 0 0 1-3 3H4',
-bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1Z',
-search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
-volume:'M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
-slow:'M3 17a10 10 0 1 1 18 0M12 14 8 10m4 4h.01M5 14h.5M12 6v.5M18.5 14h.5',
-stop:'M5 5h14v14H5Z',check:'m5 12 4 4L19 6',left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',open:'M6 18 18 6M7 6h11v11',
-settings:'M3 6h5m4 0h9M3 17h10m4 0h4M12 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm5 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
-trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
-tip:'M9 17v-1C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 7v1ZM10 21h4',
-back:'M20 12H4m6-6-6 6 6 6',
- home:'m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21V12h6v9',
- file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8',
- headphones:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
- play:'M5 5a1 1 0 0 1 1.5-.86l13 7a1 1 0 0 1 0 1.72l-13 7A1 1 0 0 1 5 19z',
- chart:'M3 3v18h18M8 15v2m4-6v6m4-10v10',
- arrow:'M5 12h14m-7-7 7 7-7 7',close:'m18 6-12 12M6 6l12 12'};
-const icon=n=>'<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="'+paths[n]+'"/></svg>';
+const icons=__BEYOND_ICONS__;
+const icon=name=>'<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">'+(icons[name]||'')+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const token=/[a-z0-9]+(?:['’\u2011-][a-z0-9]+)*/gi;
 const list=s=>s.match(token)||[];
@@ -1138,7 +1120,9 @@ $('exercise').addEventListener('change',e=>{
  if(e.target.id==='pickBook'){P.lesson=Number(e.target.value);stop();resetDraft();persist();exercise()}
 });
 document.addEventListener('keydown',e=>{
- if($('prefs').open||e.isComposing||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if($('prefs').open||e.isComposing)return;
+ const editing=['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName);
+ if(editing&&!(view==='exercise'&&e.target.matches('.answer')))return;
  if(view==='learn'&&openBook!==null&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
   const cur=pos(openBook),len=courses[openBook].rows.length;
   const next=e.key==='ArrowLeft'?cur-1:cur+1;
@@ -1149,7 +1133,7 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey&&['Space','KeyB','KeyH'].includes(e.code)){
   e.preventDefault();if(e.code==='KeyH'){if(!taskStatus)assess('hint')}else listen(e.code==='KeyB');return
  }
- if(e.key==='Enter'&&!e.shiftKey&&e.target.tagName!=='BUTTON'){e.preventDefault();if(taskStatus)nextQuestion();else assess('check')}
+ if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='BUTTON'){e.preventDefault();if(taskStatus)nextQuestion();else assess('check')}
  if(e.key===' '&&P.mode==='fill'&&e.target.matches('.answer')){e.preventDefault();const i=inputs().indexOf(e.target);inputs()[i+1]?.focus()}
 });
 $('prefs').addEventListener('close',()=>{stop();$('toast').hidden=true;document.body.append($('toast'))});

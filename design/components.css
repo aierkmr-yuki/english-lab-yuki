@@ -222,3 +222,23 @@ a, .textbtn { color: var(--green); }
   .reviewStats dl { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s2); }
   .reviewStats dl > div { padding: var(--s2); }
 }
+
+#library .entry { gap: var(--s3); }
+#library .titleline h2 small { color: var(--sub); font-size: 14px; font-weight: 500; }
+#library .entry .lineaudio, #library .entry .icon { width: 44px; height: 44px; }
+#exercise #pickBook { background: var(--soft); min-width: 0; }
+#exercise .trainer { padding: var(--s5); }
+#exercise .numbers button { min-height: 36px; border-radius: var(--r-sm); }
+#exercise textarea, #read textarea, #read input { border-radius: var(--r-sm); }
+#prefs { border: 1px solid var(--line); max-height: min(85vh,720px); }
+#prefs .settings { font-size: 14px; }
+#prefs .settings select, #prefs .settings input:not([type=checkbox]) { border-radius: var(--r-sm); min-width: 0; background: var(--soft); }
+#prefs button { min-height: 44px; }
+#prefs .settings div.row { flex-wrap: wrap; }
+.toast { background: var(--green); }
+.toast button, .toast button:hover { color: var(--brand); }
+@media (max-width: 480px) {
+  #exercise .trainer { padding: var(--s3); }
+  #exercise .numbers { gap: var(--s1); grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #exercise .counter { flex-wrap: wrap; }
+}

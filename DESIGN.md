@@ -28,3 +28,5 @@ Beyond words. Beyond borders. 面向真实生活与职业场景的个人英语�
 首页优先显示继续学习及待复习词汇。书架按 A1–B2 浏览。每组最多 10 词，学习进度使用整册总量。词卡突出英文、音标、中文和例句，搭配默认折叠。精读按句播放，保留来源与本地进度。复习直接打开词卡，统计来自词汇记忆记录。示意稿中的数量、时长及天数不进入产品数据。
 
 参考图索引见 [design/references](design/references/README.md)。PRD 中尚未实现的独立口语任务已记入 TASKS.md。
+
+Lucide 0.468.0 的内联图标来自 [icons.json](design/icons.json)，保留 [许可证](design/lucide-LICENSE.txt)。General Sans 使用 Fontshare Web 字体。

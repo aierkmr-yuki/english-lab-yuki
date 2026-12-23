@@ -27,4 +27,5 @@ const content=fs.readFileSync('library-content.js','utf8')
 html=html.replace('// THEMED_LIBRARY',()=>content);
 html=html.replaceAll('/audio/','./audio/').replaceAll('/api/editions','./api/editions.json').replaceAll('/license','./license.txt');
 html=html.replace('/* BEYOND_DESIGN */',()=>['tokens','components'].map(file=>fs.readFileSync('design/'+file+'.css','utf8')).join('\n'));
+html=html.replace('__BEYOND_ICONS__',()=>fs.readFileSync('design/icons.json','utf8').trim());
 fs.writeFileSync('index.html',html);
