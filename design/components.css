@@ -110,3 +110,22 @@ a, .textbtn { color: var(--green); }
   .homeShortcut > svg, .homeShortcut small { display: none; }
   .homeLower .homeTed { grid-row: 1; }
 }
+
+#shelf .volumes { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); }
+#shelf .volume:hover { border-color: var(--green); }
+#shelf .volInfo { padding: var(--s5); }
+#shelf .shelfLinks { margin-top: var(--s5); }
+.shelfCover { height: 112px; aspect-ratio: auto; isolation: isolate; background: #EDF1ED; }
+.shelfCover i { position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(ellipse at 88% 130%, #014d3e22 0 12px, #ffffff00 13px 34px); }
+.shelfCover.tone1 i { background: repeating-linear-gradient(125deg, #014d3e20 0 1px, transparent 2px 22px); }
+.shelfCover.tone2 i { background: repeating-radial-gradient(ellipse at 10% 108%, #014d3e35 0 2px, transparent 3px 18px); }
+.shelfCover.tone3 i { background: radial-gradient(ellipse at 16% 150%, #014d3e38 65%, transparent 66%); }
+.shelfCover.tone4 i { background: repeating-linear-gradient(45deg, #014d3e18 0 2px, transparent 3px 28px); }
+.shelfCover.tone5 { background: var(--lime-soft); }
+.shelfCover.tone5 i { background: radial-gradient(circle at 85% 105%, var(--brand) 24%, transparent 25%),radial-gradient(circle at 70% 92%, #014d3e26 28%, transparent 29%); }
+.shelfCover span { color: var(--green); border-radius: var(--r-sm); }
+@media (max-width: 780px) {
+  #shelf .volumes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); }
+  #shelf .volInfo { padding: var(--s3); }
+  .shelfCover { height: 72px; }
+}

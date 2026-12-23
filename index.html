@@ -193,6 +193,25 @@ a, .textbtn { color: var(--green); }
   .homeShortcut > svg, .homeShortcut small { display: none; }
   .homeLower .homeTed { grid-row: 1; }
 }
+
+#shelf .volumes { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); }
+#shelf .volume:hover { border-color: var(--green); }
+#shelf .volInfo { padding: var(--s5); }
+#shelf .shelfLinks { margin-top: var(--s5); }
+.shelfCover { height: 112px; aspect-ratio: auto; isolation: isolate; background: #EDF1ED; }
+.shelfCover i { position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(ellipse at 88% 130%, #014d3e22 0 12px, #ffffff00 13px 34px); }
+.shelfCover.tone1 i { background: repeating-linear-gradient(125deg, #014d3e20 0 1px, transparent 2px 22px); }
+.shelfCover.tone2 i { background: repeating-radial-gradient(ellipse at 10% 108%, #014d3e35 0 2px, transparent 3px 18px); }
+.shelfCover.tone3 i { background: radial-gradient(ellipse at 16% 150%, #014d3e38 65%, transparent 66%); }
+.shelfCover.tone4 i { background: repeating-linear-gradient(45deg, #014d3e18 0 2px, transparent 3px 28px); }
+.shelfCover.tone5 { background: var(--lime-soft); }
+.shelfCover.tone5 i { background: radial-gradient(circle at 85% 105%, var(--brand) 24%, transparent 25%),radial-gradient(circle at 70% 92%, #014d3e26 28%, transparent 29%); }
+.shelfCover span { color: var(--green); border-radius: var(--r-sm); }
+@media (max-width: 780px) {
+  #shelf .volumes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); }
+  #shelf .volInfo { padding: var(--s3); }
+  .shelfCover { height: 72px; }
+}
 </style>
 </head><body><header><div class="wrap"><div class="between top">
 <button class="brand" data-tab="home" aria-label="Beyond. 首页">Beyond<span>.</span></button>
@@ -377,8 +396,8 @@ function tagWord(i){
  return esc(row[0])+' <small>'+esc(localPos(row[1]))+'</small>'
 }
 function gradeTools(i,b){
- const page=Math.floor(i/20);
- return `<div class="lexPager"><select id="jumpLex" aria-label="按词表范围跳转">${b.rows.filter((_,j)=>j%20===0).map((r,j)=>`<option ${page===j?'selected':''} value="${j*20}">${j*20+1}–${Math.min(j*20+20,b.rows.length)} · ${esc(r[0])}</option>`).join('')}</select><button data-x="unknown" class="textbtn">下个未记词</button></div>`
+ const page=Math.floor(i/10);
+ return `<div class="lexPager"><select id="jumpLex" aria-label="按词表范围跳转">${b.rows.filter((_,j)=>j%10===0).map((r,j)=>`<option ${page===j?'selected':''} value="${j*10}">${j*10+1}–${Math.min(j*10+10,b.rows.length)} · ${esc(r[0])}</option>`).join('')}</select><button data-x="unknown" class="textbtn">下个未记词</button></div>`
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='jumpLex')enterBook(openBook,+e.target.value,true)
@@ -1474,13 +1493,7 @@ for(const [id,scene] of Object.entries(addedScenes)){
 
 extendBooks();
 const courses=[...books,...levels.map(level=>({title:'Oxford 3000 · '+level,level,topic:4,rows:oxLevels[level].map(([w])=>[w])}))];
-topics.push('牛津 3000');
-const art=[
-`<circle cx="155" cy="31" r="19" fill="#ffda87"/><path d="M0 90Q59 29 120 66T230 42V120H0" fill="#9dc6ad"/><path d="M0 86Q90 46 213 102V120H0" fill="#438576"/><path d="M72 61l29-27 29 27v37H72" fill="#fff3dc"/><path d="M128 61h37v37h-37" fill="#efd8b1"/><path d="M101 34h40l30 29h-41Z" fill="#bb6043"/><path d="M68 64l33-30 33 30" stroke="#814834" stroke-width="5" fill="none"/><path d="M95 77h12v21H95M77 70h9v11h-9M140 72h14v11h-14" fill="#35635d"/><path d="M53 34l-17 57h34M180 48l-13 48h26" fill="#176858"/><path d="M0 104Q147 83 220 104V120H0" fill="#176856"/>`,
-`<circle cx="58" cy="42" r="20" fill="#ffda98"/><path d="M10 113V63H40V48h24v65M155 111V46h23v18h30v47" fill="#9ebecf"/><path d="M54 112V57l39-14v69M129 112V30l31 11v71" fill="#48779a"/><path d="M87 112V21l41-13v104M163 112V70l30-8v50" fill="#214968"/><path d="M128 8l13 10v94h-13" fill="#759aba"/><path d="M96 29v70m10-73v73m10-77v77M62 65v34m10-36v36m9-40v40M172 78v24m11-26v26" stroke="#b4d9e0" stroke-dasharray="5 5" stroke-width="4"/><path d="M0 106h210v14H0" fill="#1b3d5a"/>`,
-`<circle cx="108" cy="45" r="27" fill="#fff0ac"/><path d="M0 36l28 17 30 1 66 42 55-53 41-10v90H0" fill="#d3a57a"/><path d="M0 63l73 36 43 8 97-49v62H0" fill="#986044"/><path d="M37 120l51-28 46 1 41 27" fill="#8ebcba"/><path d="M0 70H210M55 98V17M163 96V17" stroke="#713e31" stroke-width="5"/><path d="M0 53Q29 51 55 20Q108 98 163 20Q180 46 215 51M108 58v12M80 47v23m14-15v15m28-14v14m13-22v22M68 36v34m80-31v31M35 39v31m149-29v29" stroke="#713e31" stroke-width="2" fill="none"/>`,
-`<circle cx="161" cy="46" r="28" fill="#fff2c2"/><path d="M-12 108L51 60l34 23 39-29 97 49v30H0" fill="#9c99cc"/><path d="M0 101l78-28 51 23 62-20 23 16v34H0" fill="#56598a"/><path d="M0 97q45-8 97 3t123-4v24H0" fill="#7c9cb4"/><path d="M112 46L88 32l6-4 32 8 24-12q14-4 9 5L134 45l-9 29-7 3 1-26-19 8-10-9 3-2 10 2Z" fill="#3a406c"/><path d="M0 83Q53 98 96 61" fill="none" stroke="#fff" stroke-dasharray="5 4" stroke-width="2"/>`
-];
+topics.push('Oxford 3000');
 const btn=(id,label,cls='btn neutral',v='',ext='')=>`<button class="${cls}" data-x="${id}" data-v="${esc(v)}" ${ext}>${label}</button>`;
 const seg=(id,options,val)=>`<div class="seg">${options.map(([v,label])=>btn(id,label,val===v?'on':'',v,`aria-pressed="${val===v}"`)).join('')}</div>`;
 const external=(url,txt)=>`<a target="_blank" rel="noreferrer noopener" href="${esc(url)}">${esc(txt)} ↗</a>`;
@@ -1534,21 +1547,23 @@ function home(){
   </div>`;
 }
 function shelf(){
- const id=P.last,b=courses[id],i=pos(id),n=due().length;
  const level=P.level;
- const ids=books.map((b,i)=>i).filter(i=>books[i].level===level);
+ const ids=courses.map((book,id)=>id).filter(id=>courses[id].level===level);
+ const descriptions=['生活场景 · 高频表达','客户沟通 · 邮件与会议','工程场景 · 行业表达','出行规划 · 旅行沟通','核心词汇 · 分级学习'];
  $('shelf').innerHTML=`<div class="between titleline wraprow"><h2>我的书架</h2>${seg('level',levels.map((l,i)=>[l,l+' '+['入门','基础','进阶','提升'][i]]),level)}</div>
- <div class="resume between wraprow"><div class="row"><span class="resumeIcon">${icon('book')}</span><div><small>${P.bookmark?'上次学到':'建议从这里开始'} · ${b.level} · ${topics[b.topic]}</small><h2>${esc(b.rows[i][0])} <small>第 ${i+1} / ${b.rows.length} 词</small></h2></div></div>
- <div class="row">${n?`<button class="textbtn" data-act="review">待复习 ${n}</button>`:''}${btn('book',(P.bookmark?'继续学习':'开始学习')+icon('right'),'btn primary',id)}</div></div>
- <div class="volumes">${ids.map(i=>{
-  const b=books[i],k=known(i);
-  return `<button class="volume panel" data-x="book" data-v="${i}"><div class="cover tone${b.topic}"><span>${b.level}</span><svg aria-hidden="true" viewBox="0 0 210 120">${art[b.topic]}</svg></div>
-  <div class="volInfo"><div class="between"><h2>${topics[b.topic]}</h2>${icon('right')}</div><div class="sub">${b.title}</div>
-  ${bar(k,b.rows.length)}<div class="between"><small>已记住 ${k} / ${b.rows.length}</small><small>${k===b.rows.length?'已掌握':P.pos[i]!=null?'读到第 '+(pos(i)+1)+' 词':'未开始'}</small></div></div></button>`
- }).join('')}</div>
- <div class="panel below between wraprow"><div><h3>Oxford 3000 · ${level}</h3><small>已记住 ${known(16+levels.indexOf(level))} / ${courses[16+levels.indexOf(level)].rows.length} 词　${external('https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000','牛津完整词表')}</small></div>
- ${btn('book','按词表学习 '+icon('right'),'btn soft',16+levels.indexOf(level))}</div>
- <div class="shelfLinks"><button class="textbtn" data-x="daily">每日场景 ${icon('right')}</button><small>四个主题按例句难度分级，牛津词表按词性和义项分级。</small></div>`;
+ <div class="volumes">${ids.map(id=>{
+  const book=courses[id],total=book.rows.length,count=known(id);
+  return `<button class="volume panel" data-x="book" data-v="${id}">
+   <div class="cover shelfCover tone${book.topic}"><span>${book.level}</span><i aria-hidden="true"></i></div>
+   <div class="volInfo"><div class="between"><h2>${topics[book.topic]}</h2>${icon('right')}</div>
+   <div class="sub">${descriptions[book.topic]}</div>${bar(count,total)}
+   <div class="between"><small>已记住 ${count} / ${total} 词</small><small>${Math.round(100*count/total)}%</small></div></div>
+  </button>`;
+ }).join('')}
+ <button class="volume panel" data-x="daily"><div class="cover shelfCover tone5"><i aria-hidden="true"></i></div>
+  <div class="volInfo"><div class="between"><h2>每日场景</h2>${icon('right')}</div><div class="sub">旅行、商务与产品介绍</div></div>
+ </button></div>
+ <div class="shelfLinks">${external('https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000','Oxford 官方词表')}</div>`;
 }
 function enterBook(id,at=pos(id),autoplay=false){
  stop();openBook=id;P.last=id;P.bookmark=true;P.pos[id]=Math.max(0,Math.min(at,courses[id].rows.length-1));P.level=courses[id].level;
@@ -1565,14 +1580,14 @@ function syncBook(){
  if(reading){
   const i=pos(openBook),b=courses[openBook],r=b.rows[i],k=known(openBook),last=i===b.rows.length-1;
   $('booknav').innerHTML=`<div class="between return wraprow"><div class="row">${btn('shelf',icon('back')+' 书架','textbtn')}<strong>${b.level} · ${topics[b.topic]}</strong></div>${openBook<16?btn('train',icon('wave')+' 练本册例句','btn soft',openBook):''}</div>`;
-  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(openBook<16?bookGroupTitle(b,i):b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(openBook>=16&&Math.floor(i/20)!==Math.floor(j/20)||openBook<16&&Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${openBook<16?'<small>'+wordProgress(b,j)+'</small>':learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
+  $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(openBook<16?bookGroupTitle(b,i):b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${openBook<16?'<small>'+wordProgress(b,j)+'</small>':learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
   const line=$('wordlist').querySelector('.now');if(line){$('wordlist').scrollTop=line.offsetTop-65;$('wordlist').scrollLeft=line.offsetLeft<100?0:line.offsetLeft-12}
   if(inBook&&r[1]){
    const el=$('card').querySelector('.example');
    if(el)el.outerHTML=example(r[1],r[2]);else $('card').insertAdjacentHTML('beforeend',example(r[1],r[2]));
    if(r[8])$('card').insertAdjacentHTML('beforeend','<div class="rule"><h3>场景搭配</h3>'+useRow(r[8],'')+'</div>');
   }
-  $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at',(openBook<16&&i%10===9?'完成本组，进入下一组':'下一词')+icon('right'),'btn primary',i+1)}</div>`;
+  $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at',(i%10===9?'完成本组，进入下一组':'下一词')+icon('right'),'btn primary',i+1)}</div>`;
   if(!inBook)$('card').insertAdjacentHTML('afterbegin',`<div class="return">${btn('at',icon('back')+' 回到本词 '+esc(r[0]),'textbtn',i)}</div>`)
  }
  if(single(current)){
