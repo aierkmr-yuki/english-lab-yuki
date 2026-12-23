@@ -764,15 +764,25 @@ function syncBook(){
 const allArticles=listReadings;
 const readingNow=()=>allArticles()[readIndex];
 const lineAt=()=>Math.min(readingNow().lines.length-1,Number(P.read[readIndex])||0);
+let tedLevelFilter='all',tedStatusFilter='all';
+function tedMatches(a,i){
+ const level=tedLevelFilter==='all'||a.level===tedLevelFilter;
+ const status=P.finish[i]?'finished':P.read[i]!=null?'reading':'new';
+ return level&&(tedStatusFilter==='all'||status===tedStatusFilter);
+}
 function reader(){queueMicrotask(handleDaily);
  const el=$('read'),a=readingNow();
  if(!a){
   readIndex=-1;
   const groups=[['news','英语新闻'],['ted','TED 演讲'],['custom','自选阅读']];
+  const originalDisplay=displayArticles;
+  if(readKind==='ted')displayArticles=()=>originalDisplay().filter(([a,i])=>a.kind!=='ted'||tedMatches(a,i));
   el.innerHTML=`<div class="titleline between wraprow"><h2>听读时光</h2>${seg('genre',groups,readKind)}</div>
   <p class="sub intro">${readKind==='news'?'每天一篇新闻。逐句听读，可切换中文。':readKind==='ted'?'每天一篇 TED，点击小喇叭跟读。新内容来自演讲简介，可打开原演讲。':'粘贴要读的英文，例如 TED 原稿，每行一句。可在英文后输入 | 和中文。'}</p>
   ${readKind==='custom'?`<details class="panel addText" ${!P.custom.length?'open':''}><summary>＋ 添加跟读文章</summary><input id="customTitle" aria-label="阅读标题" maxlength="80" placeholder="文章标题"><textarea id="customText" rows="5" placeholder="I like this idea. | 我喜欢这个想法。"></textarea>${btn('customSave','保存并跟读','btn primary')}<small>每篇最多 150 句，仅保存在本地。</small></details>`:''}
   ${readKind!=="custom"?`<div class="between feedLabel"><small>${esc(loadingFeed?"正在检查更新…":(feedStatus||"正在检查今日更新…"))} · 共 ${displayArticles().filter(([x])=>x.kind===readKind).length} 篇</small>${btn("refreshDaily",loadingFeed?"刷新中…":"刷新","textbtn","",loadingFeed?"disabled":"")}</div>`:""}<div class="readingList">${displayArticles().map(([a,i])=>{if(a.kind!==readKind)return'';const hasCn=a.cn&&a.cn!=='今日新闻'&&a.cn!=='今日演讲'&&a.cn!=='我的文章';const head=a.kind==='custom'?a.title:hasCn?a.cn:(a.lines[0]?.[1]||a.title);const sub=a.kind==='custom'?'':head===a.title?(a.lines[0]?.[1]||''):a.title;return`<button class="panel story between" data-x="article" data-v="${i}"><div class="row"><span class="cap ${a.level}">${esc(a.level)}</span><div class="break"><h2>${esc(head)}</h2>${sub?`<p>${esc(sub)}</p>`:''}<small>${a.date?(a.date===dayCN()?"今日 · ":esc(a.date)+" · "):""}${esc(a.by)} · ${a.lines.length} 句${P.finish[i]?' · 已读完':P.read[i]!=null?' · 读到第 '+(Number(P.read[i])+1)+' 句':''}</small></div></div>${icon('right')}</button>`}).join('')}</div>`;
+  displayArticles=originalDisplay;
+  if(readKind==='ted')el.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:14px"><label>难度 <select id="tedLevelFilter" aria-label="TED 难度筛选">${[['all','全部'],['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['C1','C1']].map(([v,t])=>`<option value="${v}" ${v===tedLevelFilter?'selected':''}>${t}</option>`).join('')}</select></label>　<label>学习状态 <select id="tedStatusFilter" aria-label="TED 学习状态筛选">${[['all','全部'],['new','未开始'],['reading','学习中'],['finished','已读完']].map(([v,t])=>`<option value="${v}" ${v===tedStatusFilter?'selected':''}>${t}</option>`).join('')}</select></label></div>`);
   return;
  }
  const i=lineAt(),[t,z,p,m]=a.lines[i];
@@ -938,6 +948,10 @@ function extraClick(b,d){
  }
 }
 $('exercise').addEventListener('input',e=>{if(e.target.matches('.answer')){draft=inputs().map(f=>f.value);e.target.classList.remove('wrong','right');if(!taskStatus)showStatus('')}});
+$('read').addEventListener('change',e=>{
+ if(e.target.id==='tedLevelFilter'){tedLevelFilter=e.target.value;reader()}
+ if(e.target.id==='tedStatusFilter'){tedStatusFilter=e.target.value;reader()}
+});
 $('exercise').addEventListener('change',e=>{
  if(e.target.id==='loop'){P.loop=e.target.checked;if(!P.loop)clearTimeout(chainTimer);persist()}
  if(e.target.id==='pickBook'){P.lesson=Number(e.target.value);stop();resetDraft();persist();exercise()}

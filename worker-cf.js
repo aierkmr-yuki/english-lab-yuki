@@ -3,7 +3,6 @@
 // -> R2 Bucket (BUCKET, optional) -> in-memory fallback for first deploy/local preview.
 
 const ARCHIVE_KEY = 'reading/days-1.json';
-const MAX_DAYS = 90;
 
 // Built-in initial articles from initial.json so RSS refresh never duplicates them.
 const SEED_ITEMS = [
@@ -80,8 +79,7 @@ async function loadArchiveState(env) {
 async function saveArchive(env, archive, prevEtag) {
   const trimmed = archive
     .slice()
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(-MAX_DAYS);
+    .sort((a, b) => a.date.localeCompare(b.date));
   const body = JSON.stringify(trimmed);
 
   if (env?.EDITIONS_KV) {

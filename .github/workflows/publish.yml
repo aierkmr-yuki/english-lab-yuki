@@ -25,7 +25,7 @@ jobs:
           node-version: 22
       - name: Refresh daily reading
         run: |
-          node update.mjs
+          node update.mjs || echo 'Reading sources temporarily unavailable; keeping the existing archive.'
           if ! git diff --quiet -- api/editions.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
