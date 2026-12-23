@@ -26,4 +26,5 @@ const content=fs.readFileSync('library-content.js','utf8')
  .replace('__GRAMMAR__',()=>JSON.stringify(fs.readFileSync('ted-grammar.txt','utf8').trim().split(/\r?\n/)));
 html=html.replace('// THEMED_LIBRARY',()=>content);
 html=html.replaceAll('/audio/','./audio/').replaceAll('/api/editions','./api/editions.json').replaceAll('/license','./license.txt');
+html=html.replace('/* BEYOND_DESIGN */',()=>['tokens','components'].map(file=>fs.readFileSync('design/'+file+'.css','utf8')).join('\n'));
 fs.writeFileSync('index.html',html);

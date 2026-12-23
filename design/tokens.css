@@ -1,0 +1,29 @@
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+
+:root {
+  --brand: #ADFF41;
+  --green: #014D3E;
+  --paper: #FFFFFF;
+  --soft: #F6F6F6;
+  --ink: #000000;
+  --sub: #555C57;
+  --line: #E4E7E4;
+  --mint: #EEF8EC;
+  --lime-soft: #E7FBCF;
+  --font-ui: "General Sans", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --fast: 150ms;
+  --normal: 220ms;
+  --slow: 300ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
