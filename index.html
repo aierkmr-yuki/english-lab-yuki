@@ -212,6 +212,42 @@ a, .textbtn { color: var(--green); }
   #shelf .volInfo { padding: var(--s3); }
   .shelfCover { height: 72px; }
 }
+
+.groupMeter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s4); }
+.groupMeter .bar { flex: 0 0 100%; margin: 0; }
+.groupMeter .bar div { background: var(--brand); }
+.bookdesk #card { padding: var(--s5); }
+.bookdesk #card > .between:first-child { margin-bottom: var(--s3); }
+.wordHero { padding: var(--s6); border-radius: var(--r-lg); background: radial-gradient(ellipse at 112% 130%, #adff4199 30%, transparent 30.5%), radial-gradient(ellipse at 116% 140%, #adff413b 48%, transparent 48.5%), var(--mint); }
+.wordHero .hero { margin: 0; display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.wordHero h1 { font-size: clamp(34px,5vw,66px); }
+.wordHero .ipa { flex-basis: 100%; margin: 0; font-size: 19px; }
+.wordHero .btn { background: white; color: var(--green); padding: var(--s2); width: 44px; border-radius: 50%; font-size: 0; gap: 0; }
+.wordHero .btn:hover:not(:disabled), .wordHero .btn.playing { background: var(--green); color: white; }
+.wordHero .term { margin-top: var(--s5); }
+.wordHero .term .definition { margin-top: var(--s2); }
+.exampleTitle { font-size: 15px; margin-top: var(--s5); }
+.bookdesk .example { background: var(--paper); border-left: 4px solid var(--brand); border-radius: 0; margin-top: var(--s2); padding-block: var(--s2); }
+.example .chosen { text-decoration: none; background: var(--lime-soft); color: var(--ink); }
+.collocations { background: var(--soft); padding: var(--s3) var(--s4); border-radius: var(--r-md); margin-top: var(--s4); }
+.collocations summary { min-height: 28px; font-weight: 600; }
+.confidence { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s2); }
+.confidence .selected { background: var(--lime-soft); }
+.confidence .selected svg { fill: none; }
+#booknext .between { flex-wrap: wrap; }
+#booknext small { font-variant-numeric: tabular-nums; }
+@media (max-width: 850px) {
+  .bookdesk { display: flex; flex-direction: column; }
+  .bookdesk > .stack, #outline { width: 100%; min-width: 0; }
+  .bookdesk > .stack { order: -1; }
+  #booknext { bottom: var(--nav-height, 0px); background: var(--paper); padding-bottom: var(--s1); }
+}
+@media (max-width: 480px) {
+  .bookdesk #card { padding: var(--s3); }
+  .wordHero { padding: var(--s5) var(--s4); }
+  .confidence .btn { padding-inline: var(--s1); }
+  #booknext .btn { padding-inline: var(--s2); }
+}
 </style>
 </head><body><header><div class="wrap"><div class="between top">
 <button class="brand" data-tab="home" aria-label="Beyond. 首页">Beyond<span>.</span></button>
@@ -291,7 +327,7 @@ back:'M20 12H4m6-6-6 6 6 6',
  headphones:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
  play:'M5 5a1 1 0 0 1 1.5-.86l13 7a1 1 0 0 1 0 1.72l-13 7A1 1 0 0 1 5 19z',
  chart:'M3 3v18h18M8 15v2m4-6v6m4-10v10',
- arrow:'M5 12h14m-7-7 7 7-7 7'};
+ arrow:'M5 12h14m-7-7 7 7-7 7',close:'m18 6-12 12M6 6l12 12'};
 const icon=n=>'<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="'+paths[n]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const token=/[a-z0-9]+(?:['’\u2011-][a-z0-9]+)*/gi;
@@ -1254,8 +1290,8 @@ function accent(){return '<div class="seg">'+['en-us','en-gb'].map((a,i)=>'<butt
 function controls(t){
  const txt=esc(t);return '<div class="tools"><button class="btn primary" data-rate="1" data-say="'+txt+'">'+icon('volume')+'朗读</button><button class="btn neutral" data-rate=".75" data-say="'+txt+'">'+icon('slow')+'慢速</button><button class="btn neutral" data-rate=".92" data-times="3" data-say="'+txt+'">'+icon('repeat')+'跟读三遍</button><button class="icon" hidden data-stop aria-label="停止朗读" title="停止">'+icon('stop')+'</button></div><div class="playnote" aria-live="polite" hidden></div>';
 }
-function example(t,z){
- return '<div class="example between"><div class="break"><div class="en">'+words(t,t)+'</div><div class="sub">'+(z?esc(z):translateBtn(t))+'</div></div><div>'+sound(t)+'<button class="textbtn" data-rate=".75" data-say="'+esc(t)+'" aria-label="慢速朗读例句">0.75×</button></div></div>';
+function example(t,z,selected=''){
+ return '<div class="example between"><div class="break"><div class="en">'+words(t,t,selected)+'</div><div class="sub">'+(z?esc(z):translateBtn(t))+'</div></div><div>'+sound(t)+'<button class="textbtn" data-rate=".75" data-say="'+esc(t)+'" aria-label="慢速朗读例句">0.75×</button></div></div>';
 }
 function tip(s){return s?'<p class="tip">'+icon('tip')+esc(s)+'</p>':''}
 function translateBtn(t){
@@ -1298,11 +1334,14 @@ function content(t,reviewMode=false){
   html+='<div class="cn">'+(d.cn?esc(d.cn):translateBtn(t))+'</div>';
   if(!d.defs.length)html+='<p class="tip">没有查到英文释义，请检查拼写或网络。 <button class="textbtn" data-act="retry">重试</button></p>';
  }
- html+=d.defs.map(([z,e])=>meaning(z,e,d.online)).join('');
+ if(!d.online&&d.defs.length){
+  html+=meaning(...d.defs[0],false);
+  if(d.defs.length>1)html+='<details class="extra"><summary>更多释义</summary>'+d.defs.slice(1).map(([z,e])=>meaning(z,e,false)).join('')+'</details>';
+ }else html+=d.defs.map(([z,e])=>meaning(z,e,true)).join('');
  if(d.uses?.length){
-  html+='<div class="rule"><h3>延伸用法</h3><div class="usage">';
+  html+='<details class="collocations"><summary>常用搭配</summary><div class="usage">';
   for(let i=0;i<d.uses.length;i+=2)html+=useRow(d.uses[i],d.uses[i+1]);
-  html+='</div></div>';
+  html+='</div></details>';
  }
  if(d.related?.length)html+='<div class="rule"><h3>相关词</h3><div class="usage">'+d.related.map(w=>words(w)).join(' · ')+'</div></div>';
  if(d.ex)html+=(d.online?'<h3 style="margin-top:18px">例句与用法</h3>':'')+example(...d.ex);
@@ -1317,11 +1356,29 @@ function memory(t){
  return '<div class="memory between"><label class="mark"><input type="checkbox" id="remember" '+(marked?'checked':'')+'>已记住</label><small>'+(marked?(r.due<=day()?'<button class="textbtn" data-act="review">今天复习 →</button>':'下次复习 · '+dateLabel(r.due)):'勾选后明天复习')+'</small></div>';
 }
 function card(){
- const t=current,k=activeKey(t),r=records.get(k),prev=trail[trail.length-1];
+ const t=current,k=activeKey(t),r=records.get(k),prev=trail[trail.length-1],inBook=openBook!==null&&k===tierId(openBook,pos(openBook));
  const trailBar=prev?'<div class="crumb between"><button class="back" data-act="back">'+icon('back')+(single(prev)?'返回':'原句')+'</button><div class="break">'+words(prev,prev,t)+'</div>'+sound(prev)+'</div>':'';
  $('card').innerHTML=trailBar+'<div class="between"><div class="eyebrow">'+(single(t)?'单词学习':'点击单词查释义')+'</div><div class="row">'+accent()+'<button class="icon '+(r?'selected':'')+'" data-act="save" aria-pressed="'+!!r+'" aria-label="'+(r?'取消收藏':'收藏')+'" title="'+(r?'取消收藏':'收藏到生词本')+'">'+icon('bookmark')+'</button></div></div>'+header(t)+content(t);
  $('card').querySelector('.tools').insertAdjacentHTML('beforeend',memory(t));
- syncBook();addReadButtons(t,k);if(single(t))fetchWord(t);
+ syncBook();addReadButtons(t,k);
+ if(inBook){
+  const cardEl=$('card'),hero=cardEl.querySelector('.hero'),meaning=cardEl.querySelector('.term');
+  const heading=document.createElement('div');heading.className='wordHero';
+  hero.before(heading);heading.append(hero);
+  if(meaning)heading.append(meaning);
+  const pronunciation=cardEl.querySelector('.tools button[data-rate="1"]');
+  if(pronunciation){pronunciation.setAttribute('aria-label','朗读 '+t);hero.querySelector('h1').after(pronunciation)}
+  const ex=cardEl.querySelector('.example');
+  if(ex){const title=document.createElement('h3');title.className='exampleTitle';title.textContent='例句';heading.after(title,ex)}
+  const save=cardEl.querySelector('[data-act="save"]');
+  const saved=!!r&&!r.auto;
+  save.classList.toggle('selected',saved);save.setAttribute('aria-pressed',saved);
+  save.setAttribute('aria-label',saved?'取消收藏':'收藏');save.title=saved?'取消收藏':'收藏到生词本';
+  cardEl.querySelector('.memory').replaceWith(Object.assign(document.createElement('div'),{className:'confidence'}));
+  const status=r?.retry?(r.due<=day()?'unknown':'fuzzy'):r?.level>=0?'known':'';
+  cardEl.querySelector('.confidence').innerHTML=[['unknown','不认识','close'],['fuzzy','模糊','repeat'],['known','认识','check']].map(([value,label,symbol])=>btn('confidence',icon(symbol)+label,'btn '+(status===value?'soft selected':'neutral'),value,'aria-pressed="'+(status===value)+'"')).join('');
+ }
+ if(single(t))fetchWord(t);
 }
 function lookup(t,context='',keep=false){
  t=t.trim();if(!validText(t))return;
@@ -1440,8 +1497,14 @@ document.addEventListener('click',e=>{
   case 'reveal':revealed=true;review();break;
   case 'got':case 'again':grade(a==='got');break;
   case 'back':lookup(trail.pop()||trackLine,'',true);break;
-  case 'save':
-   if(records.has(activeKey(current)))return remove(current);
+  case 'save':{
+    const k=activeKey(current),record=records.get(k);
+    if(openBook!==null&&record?.level>=0){
+     record.auto=!record.auto;persist();card();
+     toast(record.auto?'已取消收藏，记忆状态已保留':'已收藏到生词本');break;
+    }
+    }
+    if(records.has(activeKey(current)))return remove(current);
    records.set(activeKey(current),{slot:activeKey(current),text:current,level:-1,due:null});persist();card();toast('已收藏到生词本');break;
   case 'export':backup();break;
   case 'import':$('importFile').click();break;
@@ -1579,13 +1642,14 @@ function syncBook(){
  if(!reading&&returnOrigin)$('booknav').innerHTML=`<div class="narrow return">${btn('origin',icon('back')+' 返回'+({read:'跟读',exercise:'练习',review:'复习',library:'生词本'}[returnOrigin]||'学习'),'textbtn')}</div>`;
  if(reading){
   const i=pos(openBook),b=courses[openBook],r=b.rows[i],k=known(openBook),last=i===b.rows.length-1;
-  $('booknav').innerHTML=`<div class="between return wraprow"><div class="row">${btn('shelf',icon('back')+' 书架','textbtn')}<strong>${b.level} · ${topics[b.topic]}</strong></div>${openBook<16?btn('train',icon('wave')+' 练本册例句','btn soft',openBook):''}</div>`;
+  const groupStart=i-i%10,groupSize=Math.min(10,b.rows.length-groupStart);
+  $('booknav').innerHTML=`<div class="between return wraprow"><div class="row">${btn('shelf',icon('back')+' 书架','textbtn')}<strong>${b.level} · ${topics[b.topic]}</strong></div>${openBook<16?btn('train',icon('wave')+' 练本册例句','btn soft',openBook):''}</div><div class="groupMeter"><small>单词学习 · 第 ${Math.floor(i/10)+1} 组</small><small>${i%10+1} / ${groupSize}</small>${bar(i%10+1,groupSize)}</div>`;
   $('outline').innerHTML=`<div class="panel listbox"><div class="between"><h3>${esc(openBook<16?bookGroupTitle(b,i):b.title)}</h3><small>${k}/${b.rows.length}</small></div>${bar(k,b.rows.length)}${openBook>=16?gradeTools(i,b):""}<div id="wordlist">${b.rows.map(([w],j)=>(Math.floor(i/10)!==Math.floor(j/10))?"":`<button class="between ${j===i?'now':''}" data-x="at" data-v="${j}"><span>${openBook>=16?tagWord(j):esc(w)}</span>${openBook<16?'<small>'+wordProgress(b,j)+'</small>':learned(w,j)?icon('check'):''}</button>`).join('')}</div></div>`;
   const line=$('wordlist').querySelector('.now');if(line){$('wordlist').scrollTop=line.offsetTop-65;$('wordlist').scrollLeft=line.offsetLeft<100?0:line.offsetLeft-12}
   if(inBook&&r[1]){
    const el=$('card').querySelector('.example');
-   if(el)el.outerHTML=example(r[1],r[2]);else $('card').insertAdjacentHTML('beforeend',example(r[1],r[2]));
-   if(r[8])$('card').insertAdjacentHTML('beforeend','<div class="rule"><h3>场景搭配</h3>'+useRow(r[8],'')+'</div>');
+   if(el)el.outerHTML=example(r[1],r[2],r[0]);else $('card').insertAdjacentHTML('beforeend',example(r[1],r[2],r[0]));
+   if(r[8])$('card').insertAdjacentHTML('beforeend','<details class="collocations"><summary>场景搭配</summary>'+useRow(r[8],'')+'</details>');
   }
   $('booknext').innerHTML=`<div class="between">${btn('at',icon('left')+'上一词','btn neutral',i-1,!i?'disabled':'')}<small>第 ${i+1} / ${b.rows.length} 词</small>${last?btn('endBook','本册读完 '+icon('check'),'btn primary'):btn('at',(i%10===9?'完成本组，进入下一组':'下一词')+icon('right'),'btn primary',i+1)}</div>`;
   if(!inBook)$('card').insertAdjacentHTML('afterbegin',`<div class="return">${btn('at',icon('back')+' 回到本词 '+esc(r[0]),'textbtn',i)}</div>`)
@@ -1781,6 +1845,15 @@ function extraClick(b,d){
   case 'openRead':changeTab('read');return;
   case 'openExercise':changeTab('exercise');return;
   case 'homeTed':changeTab('read');readKind='ted';extraClick(b,{x:'article',v});return;
+  case 'confidence':{
+   const k=activeKey(current),r=records.get(k);
+   if(v==='known'&&r?.level>=0&&!r.retry)return;
+   const next={slot:k,text:current,level:0,due:day()+(v==='unknown'?0:1),auto:!r||!!r.auto};
+   if(v!=='known')next.retry=true;
+   records.set(k,next);persist();card();
+   $('card').querySelector('[data-x="confidence"][data-v="'+v+'"]')?.focus({preventScroll:true});
+   toast(v==='known'?'已记住，明天复习':v==='fuzzy'?'已标记模糊，明天复习':'已加入今日复习');return;
+  }
   case 'settings':$('prefs').showModal();return;
   case 'close':$('prefs').close();return;
   case 'daily':changeTab('learn');$('dailyBox').scrollIntoView({block:'start'});return;
