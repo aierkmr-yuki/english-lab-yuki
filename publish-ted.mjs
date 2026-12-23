@@ -1,12 +1,14 @@
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {loadReadings,checkReading} from './ted-reading.mjs';
 const archivePath='api/ted-releases.json';
-export function releaseTed(archive, candidates, today) {
+export function releaseTed(archive, candidates, today, readings=loadReadings(), links=JSON.parse(fs.readFileSync('ted-reading-links.json','utf8'))) {
  if (archive.some(entry=>entry.date===today)) return {archive,status:'already released'};
  const used=new Set(archive.map(entry=>entry.id));
- const ready=candidates.filter(a=>!used.has(a.id)&&a.seconds>=180&&a.seconds<=600);
+ const ready=candidates.filter(a=>!used.has(a.id)&&a.seconds>=180&&a.seconds<=600&&readings[a.id]&&links.some(link=>link.id===a.id&&link.url===a.url&&link.media==='video'&&link.transcript===a.url+'?language=en&view=transcript'));
  const lesson=ready[0];
  if(!lesson)return {archive,status:'editorial queue exhausted'};
+ checkReading(lesson,readings[lesson.id]);
  for(const field of ['url','en','zh','speaker','published','question','answer','grammar','speaking']){
   if(typeof lesson[field]!=='string'||!lesson[field].trim())throw Error('Incomplete TED lesson '+lesson.id+' / '+field);
  }

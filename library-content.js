@@ -4,6 +4,7 @@ const engineeringTerms = __ENGINEERING_TERMS__;
 const tedGuides = __TED_DATA__;
 const extraTedGuides = __TED_SHORT__;
 const tedPractice = __TED_PRACTICE__;
+const closeReadings = __CLOSE_READINGS__;
 const tedExpressions = __EXPRESSIONS__;
 const tedGrammar = __GRAMMAR__;
 function extendBooks() {
@@ -62,8 +63,45 @@ const curatedTed = tedGuides.map((a,i)=>{
  const lines=a.en.split(/(?<=[.!?])\s+/).map((sentence,i)=>[sentence,(a.zh.match(/[^。！？]+[。！？]+/g)||[])[i]||'']);
  return {...a,kind:'ted',lines,by:a.speaker+' · '+a.published+' · '+Math.floor(a.seconds/60)+':'+String(a.seconds%60).padStart(2,'0'),guide:true};
 }));
+for(const a of curatedTed){
+ const reading=closeReadings[a.id];
+ if(!reading)continue;
+ a.fullReading=reading;
+ a.level=reading.level;
+ a.lines=reading.paragraphs.flat();
+ a.paragraphStarts=new Set();
+ let offset=0;
+ for(const paragraph of reading.paragraphs){a.paragraphStarts.add(offset);offset+=paragraph.length}
+}
 const shortTed=a=>a.seconds>=180&&a.seconds<=600;
-curatedTed.sort((a,b)=>Number(shortTed(b))-Number(shortTed(a))||(b.date||'').localeCompare(a.date||''));
+curatedTed.sort((a,b)=>Number(!!b.fullReading)-Number(!!a.fullReading)||(b.date||'').localeCompare(a.date||'')||Number(shortTed(b))-Number(shortTed(a)));
+function tedSourceLinks(a) {
+ const reading=a.fullReading;
+ const url=reading?.url||a.url;
+ const transcript=reading?.transcript||url+'?view=transcript';
+ return '<div class="row wraprow tedSources">'+
+  '<a class="btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">观看 TED 原版视频</a>'+
+  '<a class="btn soft" href="'+esc(transcript)+'" target="_blank" rel="noopener noreferrer">阅读完整英文原文</a></div>';
+}
+function tedReadingStatus(a,i){
+ if(!a.fullReading)return 'pending';
+ return P.finish[i]?'finished':P.read[i]!=null?'reading':'new';
+}
+function articleProgressLabel(a,i){
+ if(a.kind==='ted'&&!a.fullReading)return ' · 待扩写';
+ const length=a.fullReading?' · '+a.fullReading.words+' 词':' · '+a.lines.length+' 句';
+ return length+(P.finish[i]?' · 已读完':P.read[i]!=null?' · 已读到第 '+Math.min(a.lines.length,Number(P.read[i])+1)+' 句':'');
+}
+function closeReadingSentence(text,focus){
+ let cursor=0,result='';
+ for(const m of text.matchAll(token)){
+  result+=esc(text.slice(cursor,m.index));
+  const w=m[0],hit=focus.has(key(w));
+  result+='<button class="word'+(hit?' tedFocus':'')+'" lang="en" data-word="'+esc(w)+'" data-context="'+esc(text)+'">'+esc(w)+'</button>';
+  cursor=m.index+w.length;
+ }
+ return result+esc(text.slice(cursor));
+}
 function tedGuideVocabulary(a){
  const phrases=a.expressions.filter((_,i)=>i%2===0);
  const studyText=a.lines.map(line=>line[0]).join(' ');
@@ -89,10 +127,10 @@ function tedTopics() {
  return '<label>主题 <select id="tedTopicFilter"><option value="all">全部</option>'+[...new Set(curatedTed.map(a=>a.topic))].map(t=>'<option'+(tedTopicFilter===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
 }
 function recommendedTed() {
- const completed=curatedTed.filter(a=>P.finish[a.index]).length;
+ const completed=curatedTed.filter(a=>a.fullReading&&P.finish[a.index]).length;
  const level=completed>=24?'C1':completed>=8?'B2':'B1';
- return curatedTed.find(a=>a.level===level&&!P.finish[a.index]&&tedMatches(a,a.index))||
- curatedTed.find(a=>!P.finish[a.index]&&tedMatches(a,a.index));
+ return curatedTed.find(a=>a.fullReading&&a.level===level&&!P.finish[a.index]&&tedMatches(a,a.index))||
+ curatedTed.find(a=>a.fullReading&&!P.finish[a.index]&&tedMatches(a,a.index));
 }
 function bookGroupTitle(book, position){
  const start=Math.floor(position/10)*10;

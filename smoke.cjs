@@ -29,15 +29,24 @@ const path=require('node:path');
   if(details.count<=10||details.count!==details.unique||details.missing.length)throw Error('Invalid book '+id+' '+JSON.stringify(details));
  }
  await p.click('#readTab');await p.click('[data-x="genre"][data-v="ted"]');
- await p.selectOption('#tedLevelFilter','B1');
+ await p.selectOption('#tedLevelFilter','A1');
  const items=await p.locator('.readingList .story').count();
- for(const el of await p.locator('.readingList .story .cap').allTextContents())if(el!=='B1')throw Error('wrong level '+el);
+ for(const el of await p.locator('.readingList .story .cap').allTextContents())if(el!=='A1')throw Error('wrong level '+el);
  await p.selectOption('#tedStatusFilter','finished');
  if(await p.locator('.readingList .story').count())throw Error('unexpected completed content');
  await p.selectOption('#tedStatusFilter','new');
  await p.selectOption('#tedTopicFilter','团队管理');
  await p.locator('.readingList [data-v="60001"]').click();
- if(await p.locator('a[href*="view=transcript"]').count()!==1)throw Error('no transcript link');
+ const links=await p.locator('.tedSources a').evaluateAll(elements=>elements.map(a=>[a.href,a.target]));
+ if(JSON.stringify(links)!==JSON.stringify([
+  ['https://www.ted.com/talks/derek_sivers_how_to_start_a_movement','_blank'],
+  ['https://www.ted.com/talks/derek_sivers_how_to_start_a_movement?language=en&view=transcript','_blank']
+ ]))throw Error('wrong official links '+JSON.stringify(links));
+ if(await p.locator('.paragraphStart').count()<2||await p.locator('.tedFocus').count()===0)throw Error('missing reading layout');
+ await p.locator('[data-x="chinese"]').click();
+ if(await p.locator('.lines .sub').count())throw Error('translations still visible');
+ await p.locator('[data-x="chinese"]').click();
+ if(await p.locator('.lines .sub').count()!==await p.locator('.lines .passage').count())throw Error('translation alignment');
  await p.locator('[data-x="slow"][data-v="0.75"]').click();
  await p.locator('[data-x="echo"]').click();
  const replay=await p.evaluate(()=>window.testUtterances.at(-1));
@@ -50,5 +59,5 @@ const path=require('node:path');
  await p.selectOption('#tedStatusFilter','finished');
  if(await p.locator('.readingList [data-v="60001"]').count()!==1)throw Error('completion not retained');
  if(errors.length)throw Error(errors.join('; '));
- console.log('TED B1 count',items,'filter passed');
+ console.log('TED A1 count',items,'filter, official links, paragraph breaks and translations passed');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

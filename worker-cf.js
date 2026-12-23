@@ -297,12 +297,14 @@ export async function updateEditions(env, seedItems = SEED_ITEMS) {
     return archive;
   }
 
+  const kinds = env?.NEWS_ONLY ? ['news'] : ['news','ted'];
   const fresh = await Promise.all(
-    ['news', 'ted'].map(
+    kinds.map(
       (k) => current?.items?.find((a) => a.kind === k) || pickEdition(k, archive, date, seedItems)
     )
   );
-  const items = fresh.filter(Boolean);
+  const items = [...(current?.items||[])];
+  for(const item of fresh)if(item&&!items.some(saved=>saved.kind===item.kind))items.push(item);
   if (items.length > (current?.items?.length || 0)) {
     const next = [...archive.filter((a) => a.date !== date), { date, items }];
     return saveArchive(env, next, etag);
