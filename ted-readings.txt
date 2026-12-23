@@ -658,3 +658,151 @@ To illustrate how hard it can be to see another person's viewpoint, he asks peop
 The letter can face outward so someone else can read it, or face the way the person doing the drawing would expect to read it.|可以让字母朝外，方便别人读懂，也可以按画字的人自己习惯阅读的方向来画。
 Galinsky also points out how much more comfortable it can feel to speak when you know someone in the room will listen or support you.|加林斯基也指出，当你知道房间里有人愿意听或支持你时，开口会轻松许多。
 You could try this before a meeting by asking a colleague to review your concern and by preparing two ways to address it.|开会前可以试试：请一位同事先听听你的疑虑，再准备两种处理方案。
+
+
+@pranav_mistry_the_thrilling_potential_of_sixthsense_technology|A2
+Pranav Mistry begins with the way people use their hands when working with physical objects.|普拉纳夫·米斯特里从人们用手操作实体物品的方式讲起。
+We already point, hold and move things without opening a menu, so he wonders how more of that experience could be used with computers.|我们不用打开菜单就会指向、拿起或移动物品，所以他想，电脑能不能多利用一些这样的体验。
+In his early experiments, he tried bringing familiar objects and movements into the digital world, with the aim of making computers easier to use.|早期实验中，他试着把熟悉的物品和动作引入数字世界，希望让电脑更容易使用。
+---
+He then reversed the idea and began to ask how digital information could be brought onto the objects and surfaces around us.|随后他把这个想法反过来，开始思考怎样把数字信息带到身边的物体和表面上。
+The first version he shows uses a projector mounted on a helmet, an unusual way to see information away from a screen.|他展示的第一个版本把投影仪装在头盔上，是一种离开屏幕看信息的非常规办法。
+He adds a camera so that the system can also observe movements and respond to them.|他加装了一台摄像头，让系统也能观察动作并作出回应。
+A later version is worn around the neck and uses a camera to track gestures, so a nearby wall or another surface can become part of the interface.|后来的版本挂在脖子上，由摄像头追踪手势，附近的墙壁等表面都能成为交互界面的一部分。
+---
+The design begins with the user's surroundings: the place where the information appears can be the very object or surface that the user wants to know more about.|这种设计先考虑用户所处的环境：信息可以就出现在用户想进一步了解的那个物品或表面上。
+What interests Mistry is giving people access to information at the moment they need it, without asking them to treat every object as something separate from computing.|米斯特里关心的是，让人在需要时得到信息，而且无须把各种物品都当作与计算机毫无关系的东西。
+The prototype makes that question visible: the light from the projector brings the display to a place where the user is already looking.|这个原型把问题变得可见：投影仪发出的光把显示内容带到了用户已经在看的地方。
+Try imagining what information you would want to see while looking at an unfamiliar object in a shop or a museum.|想象一下，在商店或博物馆看到一件不熟悉的物品时，你会想看到哪些信息。
+
+@luis_von_ahn_massive_scale_online_collaboration|A2
+Luis von Ahn starts with a familiar task on the web: typing letters to show that a real person is using a site.|路易斯·冯·安从网上一项熟悉的任务说起：输入字母，证明使用网站的是一个真人。
+One of these checks only takes a short time, but people around the world were doing them so often that the time added up.|一次这样的验证只花很短的时间，但全球用户做得很频繁，花费的时间加起来就很多。
+He asks whether a small amount of human attention, repeated at that scale, might also do something useful.|他问，这一点人的注意力如果在这么大的规模上重复使用，能不能顺便做些有用的事。
+---
+The example he gives is making old books available in digital form.|他给出的例子是把旧书做成可用的数字版本。
+A project can scan a page to make an image, but a computer may still have difficulty turning parts of that image into readable text.|项目可以扫描书页生成图像，但电脑仍可能难以把图像上的部分内容转换成可读文字。
+Sometimes the individual task is small enough for a person to complete quickly.|有时单项任务很简单，一个人很快就能完成。
+The project uses responses from many people to help identify words a computer struggled to read, so small contributions can add up across many pages.|项目利用许多人的回答，帮助识别电脑难以读出的词，于是微小的贡献便能积累在许多书页上。
+---
+A scanned page and a page of text are useful in different ways.|扫描图像和文字版书页各有不同的用处。
+For example, a person can look at the original page in an image, but a copy in plain text makes it possible to search for a word directly.|例如，人们可以从图像上看原书页，但有了纯文字版本，就能直接搜索某个词。
+Von Ahn treats the book example as one way to organize work across a very large group.|冯·安把图书的例子看作一种由规模很大的人群共同完成工作的办法。
+Later in the talk he applies a related idea to language learning and translation: people can do small pieces of work while they are acquiring a skill.|演讲后面，他把类似思路用到语言学习和翻译：人们可以一边习得技能，一边完成各自的一小部分工作。
+The idea gives us two questions to ask of any group project: can a person understand their part quickly, and can many parts join into a useful result?|这个想法让我们能问任何集体项目两个问题：一个人能很快明白自己负责的部分吗？许多小部分能合成有用的结果吗？
+
+@jessica_jackley_poverty_money_and_love|A2
+Jessica Jackley remembers hearing stories about poverty when she was six years old.|杰西卡·杰克利记得自己六岁时听到关于贫困的故事。
+She wanted to help, but many of the stories she heard came from people outside the communities being described.|她想帮忙，但很多故事是由那些社区以外的人讲给她听的。
+As she grew older, she noticed that when news about suffering made her feel bad, giving money could feel like paying for a chance to stop thinking about it.|长大后她发现，看到苦难的消息而难过时，给钱有时就像花钱换一个不再去想这件事的机会。
+---
+Listening to Muhammad Yunus gave her another way to look at the issue.|听穆罕默德·尤努斯的演讲让她有了另一种看待问题的方式。
+He spoke about small loans that might help someone start a business or expand the one they already had.|他谈到小额贷款如何帮助某人开办生意，或者扩大原有的生意。
+Jackley was interested both in lending and in hearing stories that made room for what people wanted to build for themselves.|杰克利既对借贷感兴趣，也想听到能够讲出人们自己想做成什么的故事。
+A person who is saving for equipment or planning a new source of income has a different role in the story from a person shown only as someone in need.|一个正在为设备攒钱或筹划新收入来源的人，与一个只被描述成需要帮助的人，在故事里扮演的角色不同。
+---
+Jackley goes on to describe how this change in thinking led toward Kiva, an online way for people to support borrowers with small loans.|杰克利接着讲述，这种想法的转变怎样促成了 Kiva，让人们可以在线用小额贷款支持借款人。
+Her larger point concerns the relationship between the people giving support and the people who receive it.|她更大的关注点是提供支持的人和接受支持的人之间的关系。
+In her account, a loan can be one way to take part in another person's project, where their decisions about what to do with the money remain a central part of the story.|在她的讲述中，贷款可以是一种参与他人项目的方式，借款者决定如何使用这笔钱，仍然是故事的核心。
+The talk asks the listener to consider whose voice is heard when a story about helping others is told, and what changes when the people at its center can share their own plans.|这场演讲请听众思考，讲述帮助他人的故事时，大家听到的是谁的声音；如果故事中心的人能分享自己的计划，又会有什么变化。
+
+
+@rory_sutherland_life_lessons_from_an_ad_man|A2
+Rory Sutherland looks at problems through the eyes of an advertiser.|罗里·萨瑟兰用广告人的眼光看问题。
+He is interested in the way people judge an experience, because it helps explain why two people can respond differently to the same thing.|他关心人们怎样评价一种体验，因为这有助于解释为什么两个人可能对同一件事作出不同反应。
+A business may spend money changing what it offers, but there may also be value in changing how people understand or experience what already exists.|企业可能花钱改变自己提供的东西，而改变人们理解或体验现有事物的方式也可能有价值。
+---
+He illustrates the idea with a story he attributes to Frederick the Great of Prussia.|他借一个自己认为与普鲁士的腓特烈大帝有关的故事说明这个观点。
+In his telling, the ruler wanted people to grow potatoes so the country would have more than one crop to rely on for food.|按照他的说法，这位统治者希望人们种土豆，让国家有不止一种可以依赖的粮食作物。
+An order to grow a vegetable they did not want to eat was difficult to sell.|让人种一种他们不想吃的蔬菜，这样的命令难以让人接受。
+In the second version of the plan, Sutherland says, the potato was presented as a food fit for the royal family, which made it seem more desirable.|萨瑟兰说，在第二种方案里，土豆被说成适合王室享用的食品，因此显得更有吸引力。
+The potato in the story stayed the same, but people had a new reason to take an interest in it.|故事里的土豆还是同一种东西，但人们有了一个新的理由对它产生兴趣。
+---
+He treats the royal label as a change in what the crop meant to people and uses it to argue that perceived value deserves attention.|他把王室标签看作对作物在人们心中含义的改变，并借此说明感知到的价值也值得关注。
+The story serves as an example of a wider point about value.|这个故事用来说明一个关于价值的更广泛的观点。
+Sutherland asks us to look at what people notice, expect and compare when they decide whether they like an offer.|萨瑟兰请我们留意，人们在判断自己是否喜欢一个提议时，会注意什么、期待什么、拿什么作比较。
+For a workplace exercise, choose one service your company already provides and describe two ways a customer might first encounter it.|作为工作场景练习，可以选公司已经提供的一项服务，描述顾客可能第一次接触它的两种方式。
+Then ask which differences change the service itself and which change the customer's view of it.|接着问，哪些差别改变了服务本身，哪些改变了顾客对它的看法。
+
+@dan_ariely_are_we_in_control_of_our_own_decisions|A2
+Dan Ariely asks how much of a decision comes from the person making it and how much comes from the way the options are presented.|丹·艾瑞里问，一项决定有多少来自作决定的人，又有多少来自选项的呈现方式。
+He begins with visual illusions because they make it easier to see why a quick impression can feel right even when the information points elsewhere.|他先讲视觉错觉，因为这个例子让人容易看出，即使信息指向别的结论，第一印象也可能感觉完全没错。
+He then moves from the way we see things to the way we make choices.|接着，他从我们看东西的方式转向我们做选择的方式。
+---
+One example in his talk is the wording of forms used to ask about organ donation.|他在演讲中举的一个例子，是征询器官捐献意愿时所用表格的措辞。
+On one kind of form, checking a box is how a person joins the program.|一种表格上，人们要在方框里打勾才会加入计划。
+On another kind, checking a box is how a person refuses to join.|而在另一种表格上，打勾表示拒绝加入。
+People can leave the box empty in both cases, but leaving it empty has a different result on the two forms.|两种表格上人们都可以不打勾，但留空会带来不同结果。
+That is why he draws attention to the default, the option that takes effect when a person makes no active selection.|这就是他为什么强调默认选项，即当一个人没有主动选择时生效的选项。
+---
+In the talk, this helps explain why the way a question is asked can matter even when the question seems to be about a personal preference.|在演讲里，这个例子有助于解释，为什么即使问题乍看是在询问个人偏好，提问的方式也可能产生影响。
+Ariely's wider argument is that a choice is shaped by the surrounding details, some of which a decision maker may barely notice.|艾瑞里的更广泛观点是，选择会受到周围细节影响，其中有些细节，作决定的人可能几乎没注意到。
+Think of a form at work that asks you to select a delivery option.|想想工作中一张要求你选择配送方式的表格。
+One method may already be selected by the time you open the form, even though you are free to choose another one.|即使你可以选其他方式，打开表格时也可能已经有一种被选中了。
+A useful question from the talk is whether people would have made the same choices if each of the options had needed the same amount of effort.|这场演讲引出的一个有用问题是：如果选每个选项所费的力气一样，人们会不会作出同样的选择？
+
+@tim_urban_inside_the_mind_of_a_master_procrastinator|A2
+Tim Urban describes a problem that many students and workers recognize: knowing that a task should be started while spending time on something else.|蒂姆·厄本描述了许多学生和上班族都知道的问题：明明知道该开始做一项任务，却把时间花在别的事情上。
+He presents the problem with characters who share control of a person's decisions.|他用几个共同左右一个人决定的角色来表现这个问题。
+One character can make plans and think ahead, while another would rather do something enjoyable right now.|一个角色会做计划和考虑以后，另一个角色则更愿意现在就做些开心的事。
+---
+A third character, the Panic Monster, appears when a deadline gets close enough to feel frightening.|当截止时间近到让人害怕时，第三个角色「恐慌怪兽」就出现了。
+Urban describes agreeing to give the very talk that the audience is watching, then finding ways to delay the work of preparing it.|厄本讲到，自己答应做观众正在看的演讲之后，却找各种办法拖延准备工作。
+He could see that there was a future date when everything had to be ready, but the feeling of urgency only came much later.|他看得见未来某一天所有东西都必须备齐，但急迫感到更晚才出现。
+In his story, that late burst of fear finally makes room for the work he has been avoiding.|在他讲的故事里，迟来的恐慌终于让他腾出时间去做一直在回避的工作。
+---
+Urban uses the joke to ask a serious question about goals with no firm deadline.|厄本借这个笑话提出一个严肃问题：没有明确截止时间的目标怎么办？
+A person can keep putting off a change or a personal project for years, because no calendar date makes the delay feel like a crisis.|一个人可能把某项改变或自己的项目一拖就是多年，因为日历上没有哪个日期让拖延变得像一场危机。
+To show why these delays matter, he uses a simple picture of a life laid out in boxes, with each box standing for one week.|为了说明这样的拖延为什么重要，他用一张简单的图把人生排成方格，每个方格代表一周。
+It turns a vague feeling about time into something the audience can look at.|它把人们对时间的模糊感受，变成了观众眼前看得见的东西。
+Near the end, he asks his audience to consider how they are spending the weeks they have available.|临近结尾时，他请听众想一想，自己是怎样度过拥有的每一周的。
+The talk leaves us with the question of which important things we postpone precisely because nobody else sets a deadline for them.|这场演讲留给我们的问题是：哪些重要的事，恰恰因为没人替我们定截止时间，才被一直拖着？
+
+
+@benjamin_zander_the_transformative_power_of_classical_music|A2
+Benjamin Zander uses the piano to show the difference between hearing a series of notes and following a musical idea.|本杰明·赞德用钢琴展示听到一连串音符，与跟上一条音乐思路之间的差别。
+He first plays short examples to show how listeners respond when a player emphasizes every separate note or lets the music move in longer groups.|他先弹几个简短的例子，展示演奏者强调每个独立音符，或让音乐按较长的乐句流动时，听众会怎样感受。
+A slightly different way of playing can make the direction of the same passage easier to hear.|稍微改变弹奏方式，就可以让同一乐段的方向更容易被听出来。
+---
+Zander then asks the audience to listen to a piece by Chopin.|赞德接着请听众听一首肖邦的作品。
+He draws attention to where a phrase seems to be going and to the way the music delays a point of rest.|他提醒大家注意，乐句似乎要往哪里走，以及音乐怎样推迟抵达让人感到安定的位置。
+When the arrival finally comes, it means more because the listener has heard the sounds that led up to it.|当它最终到来时，因为听众听见了前面一路引向这个位置的声音，这个结尾就更有意义。
+You can follow that change even if you do not know the names of the notes.|即使不知道音符的名称，你也可以跟上这种变化。
+---
+He also invites listeners to bring a personal memory to the piece, so the musical direction can be felt along with something that matters in their own lives.|他也邀请听众在听曲时想起一段个人回忆，让音乐的走向与生活中对自己重要的事一起被感受到。
+That demonstration supports his argument that people who think classical music is hard to listen to may simply need a way to enter it.|这个示范支持他的观点：觉得古典音乐很难听进去的人，可能只是需要一个切入点。
+He cares about the connection between the performer and the person in the audience, and asks how a performer can help a listener discover something in the piece.|他在意演奏者和听众之间的联系，也在思考演奏者怎样帮助听众从作品中有所发现。
+In the video, try listening once for individual moments and then again for the long movement that brings them together from beginning to end.|看视频时，可以先听一遍各个瞬间，再听一遍把它们连起来的较长走向。
+Notice whether hearing the direction of the phrase changes your experience of the ending.|留意听出乐句走向后，你对结尾的感受有没有变化。
+
+@shawn_achor_the_happy_secret_to_better_work|A2
+Shawn Achor is interested in how the way people think can affect their experience at school and at work.|肖恩·阿乔尔关注人们的思维方式怎样影响他们在学校和工作中的体验。
+He begins with a story from childhood about persuading his younger sister to see an accident differently by calling her a unicorn.|他从一个童年故事讲起：他把摔下床的妹妹叫作独角兽，让她换个角度看待那场意外。
+The story introduces the idea that the same event can feel different when a person gives it a different meaning.|这个故事引出一个想法：同一件事如果被赋予不同的含义，人的感受可能会变。
+---
+Achor asks the audience to consider a common expectation about achievement and happiness.|阿乔尔请听众想一想一种关于成就和快乐的常见预期。
+It is easy to assume that you will feel happy once you reach a target, but after reaching it you may immediately set a new target.|人很容易以为一旦达到目标就会快乐，但达标后可能又马上定了一个新目标。
+When that happens again and again, the moment when you expect to feel satisfied keeps moving away from you.|如果这种事反复发生，人们期待自己感到满足的时刻就会不断往后移。
+Achor argues that positive feelings can also come before good performance and can help shape the way people approach the work in front of them.|阿乔尔认为，积极的感受也可以先于良好的表现，并影响人们面对眼前工作的方式。
+---
+At the end of the talk, he describes small repeated activities, such as writing down things you are grateful for or sending someone a message of appreciation.|在演讲结尾，他介绍了一些可以反复做的小事，例如记下感激的事情，或给别人发一条表示感谢的消息。
+The example of thanking someone also brings other people into a discussion that can sound as if it is only about meeting your own targets.|感谢别人这个例子也把他人带入了讨论，因为这场讨论听起来有时似乎只关乎完成自己的目标。
+These examples are meant to show what his idea looks like as a habit during an ordinary week.|这些例子是为了展示，他的想法放到平常一周里，能变成什么样的习惯。
+Think of a day when a team is working toward a distant goal, and ask what progress its members could recognize before reaching the finish line.|想想一个团队为了长远目标努力的一天，问问在走到终点前，成员们能看到哪些已经取得的进展。
+The question brings his argument back to the difference between waiting for a result and paying attention to what is happening now.|这个问题把他的观点拉回到二者的区别上：等待一个结果，和留意现在正在发生的事。
+
+@kelly_mcgonigal_how_to_make_stress_your_friend|A2
+Kelly McGonigal opens by describing a change in the way she talks about stress.|凯利·麦格尼格尔开场讲到自己谈论压力的方式发生了变化。
+She had long emphasized what can go wrong, but she became interested in whether the way people understand their reactions also matters.|她长期强调压力可能带来的问题，但后来也开始关注人们如何理解自身反应是不是同样重要。
+For example, before speaking in public, people may notice a fast heartbeat and take it as a sign that they are about to do badly.|例如，在公开发言前，人可能注意到心跳加快，并把它当作自己马上要表现不佳的信号。
+---
+McGonigal describes a study in which volunteers faced a difficult speaking and counting task in front of other people.|麦格尼格尔介绍了一项研究，其中志愿者要在其他人面前完成困难的发言和数数任务。
+Some were told before the task to see those physical reactions as part of getting ready to meet a challenge.|一些人在任务前听到这样的解释：可以把这些身体反应看作正在为应对挑战做准备。
+She uses the experiment to discuss what can change when two people give the same feeling a different meaning.|她用这项实验说明，两个人给同一种感受不同含义时，可能会出现哪些变化。
+She also describes research that followed adults over time and compared their views about stress with later outcomes.|她还介绍了一项跟踪成年人的研究，比较他们对压力的看法与后来出现的结果。
+That part of the talk reports a link between answers people gave and what researchers later observed, leaving room for further questions about causes.|演讲的这一部分报告的是受访者的回答与研究人员后来观察到的结果之间的联系，关于原因仍有进一步探究的空间。
+---
+Her final point is about the social side of stressful events, including the role of reaching out to people and offering practical support.|她最后讲到压力事件的人际一面，包括向别人开口以及提供实际支持所起的作用。
+She connects that part of the argument to the idea that a challenge can bring people into contact with one another at a time when support matters.|她把这部分论述与一个想法联系起来：挑战能让人们在需要支持的时候彼此接触。
+In a work situation, that might mean telling a colleague why a presentation feels difficult or asking them to listen while you practice.|放到工作场景中，可以和同事说说为什么觉得演示很难，或者练习时请同事听一遍。
+The talk gives us language for describing both a specific challenge and the kind of help we would welcome.|这场演讲让我们学到怎样描述一个具体挑战，以及怎样说出自己希望得到什么帮助。
