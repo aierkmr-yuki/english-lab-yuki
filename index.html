@@ -279,6 +279,32 @@ a, .textbtn { color: var(--green); }
   .readingDock .row .icon { min-width: 30px; width: 30px; }
   .readingDock .row [data-stop] { min-width: 24px; width: 24px; }
 }
+
+#review { max-width: none; }
+.reviewSummary { background: radial-gradient(ellipse at 94% 190%, #adff4190 50%, transparent 50.5%),var(--mint); padding: var(--s5) var(--s6); border-radius: var(--r-lg); margin-bottom: var(--s5); }
+.reviewSummary strong { font-size: 54px; line-height: 1; letter-spacing: -.05em; }
+.reviewSummary .entryIcon { background: var(--paper); }
+.reviewLayout { display: grid; grid-template-columns: minmax(0,2.15fr) minmax(0,1fr); gap: var(--s5); align-items: start; }
+.reviewSession { background: var(--soft); padding: var(--s5); }
+.reviewPosition { margin-bottom: var(--s3); }
+.reviewCard { border-radius: var(--r-lg); background: var(--paper); padding: var(--s5); border: 1px solid var(--line); }
+.reviewCard .hero { margin: 0; }
+.reviewCard h1 { font-size: clamp(33px,5vw,60px); }
+.reviewCard .tools { margin-block: var(--s3); }
+.reviewActions .btn.soft { background: var(--lime-soft); }
+.reviewPractice { padding: 0; }
+.reviewStats h2 { margin-bottom: var(--s3); }
+.reviewStats dl { display: grid; gap: var(--s3); margin: 0; }
+.reviewStats dl > div { padding: var(--s4); border-radius: var(--r-md); border: 1px solid var(--line); }
+.reviewStats dt { color: var(--sub); font-size: 14px; }
+.reviewStats dd { font-size: 32px; font-weight: 700; line-height: 1.3; margin: 0; }
+@media (max-width: 720px) {
+  .reviewLayout { grid-template-columns: minmax(0,1fr); gap: var(--s4); }
+  .reviewSummary { padding: var(--s4); margin-bottom: var(--s3); }
+  .reviewSession, .reviewCard { padding: var(--s3); }
+  .reviewStats dl { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s2); }
+  .reviewStats dl > div { padding: var(--s2); }
+}
 </style>
 </head><body><header><div class="wrap"><div class="between top">
 <button class="brand" data-tab="home" aria-label="Beyond. 首页">Beyond<span>.</span></button>
@@ -1209,7 +1235,9 @@ function persist(){
  try{localStorage.setItem(stateKey,JSON.stringify({items:[...records.values()],settings:{...settings,engine:settings.engine==='azure'?'auto':settings.engine},progress:P}))}catch{warning()}
  nav();
 }
-const due=()=>[...records.values()].filter(r=>r.due!==null&&r.due<=day()).sort((a,b)=>a.due-b.due);
+const vocabularyRecord=r=>single(r.text)||dict.has(key(r.text))||!!tierInfo(r.slot);
+const reviewRecords=()=>[...records.values()].filter(vocabularyRecord);
+const due=()=>reviewRecords().filter(r=>r.due!==null&&r.due<=day()).sort((a,b)=>a.due-b.due);
 function nav(){
  for(const n of ['home','shelf','read','exercise','learn','library','review']){
   $(n).hidden=view!==n;$(n+'Tab').classList.toggle('active',view===n);$(n+'Tab').setAttribute('aria-pressed',view===n);
@@ -1435,28 +1463,37 @@ function empty(symbol,title,desc,action='learn',label='去学习'){
 }
 function startReview(practice=false){
  practicing=practice;done=0;revealed=false;
- queue=(practice?[...records.values()]:due()).map(r=>fromRecord(r));
+ queue=(practice?reviewRecords():due()).map(r=>fromRecord(r));
  view='review';nav();review();window.scrollTo(0,0);
 }
 function review(){
  queue=queue.filter(k=>records.has(k));
- let title=practicing?'自由练习':'今日复习';
- let html='<div class="between titleline"><h2>'+title+'</h2><small>'+(queue.length?'已完成 '+done+' · 剩余 '+queue.length:'')+'</small></div><section class="panel">';
+ const waiting=due().length,stats=reviewRecords(),tracked=stats.filter(r=>r.level>=0);
+ const upcoming=tracked.length-waiting,mature=tracked.filter(r=>r.level===intervals.length-1).length;
+ const title=practicing?'词汇自由练习':'词汇复习';
+ let html=`<div class="titleline"><h2>${title}</h2></div>
+  <div class="reviewSummary between"><div><h3>待复习词汇</h3><strong>${waiting}</strong> <span>词</span></div>
+  <span class="entryIcon">${icon('repeat')}</span></div>
+  <div class="reviewLayout"><section class="panel reviewSession">`;
  if(!queue.length){
-  const next=[...records.values()].map(r=>r.due).filter(v=>v!==null).sort((a,b)=>a-b)[0];
-  const nextText=next?'下次复习 · '+dateLabel(next)+'，共 '+[...records.values()].filter(r=>r.due===next).length+' 条。':'学习时勾选「已记住」，明天就能在这里复习。';
-  html+=empty('check',done?'已完成 '+done+' 条'+(practicing?'练习':'复习'):'今天没有待复习的内容',nextText);
-  if(records.size)html+='<div style="text-align:center"><button data-act="practice" class="textbtn">自由练习 · 不改变复习日期</button></div>';
+  const next=tracked.map(r=>r.due).sort((a,b)=>a-b)[0];
+  const desc=next!=null?'下次复习 · '+dateLabel(next)+'，共 '+tracked.filter(r=>r.due===next).length+' 词。':'学习时标记「认识」，次日即可复习。';
+  html+=empty('check',done?'已完成 '+done+' 词'+(practicing?'练习':'复习'):'今天没有待复习的词汇',desc,'learn','查词');
+  if(stats.length)html+='<div class="center reviewPractice"><button data-act="practice" class="textbtn">自由练习 · 保留复习日期</button></div>';
  }else{
   const r=records.get(queue[0]),t=r.text;
-  html+='<div class="bar"><div style="width:'+100*done/(queue.length+done)+'%"></div></div><div class="between"><span class="eyebrow">'+(practicing?'不改变复习日期':'回想中文和用法')+'</span>'+accent()+'</div>';
-  html+='<div class="'+(revealed?'':'center')+'">'+header(t,true)+controls(t)+'</div>';
+  html+=`<div class="between reviewPosition"><span>${done+1} / ${queue.length+done}</span>${accent()}</div>${bar(done,queue.length+done)}
+   <div class="reviewCard">${header(t,true)}${controls(t)}${revealed?content(t,true):'<p class="sub">回想这个词的含义与用法。</p>'}</div>`;
   if(revealed){
-   html+=content(t,true)+'<div class="reviewActions"><button class="btn neutral" data-act="again">没记住 · 再来一次</button><button class="btn primary" data-act="got">'+icon('check')+'记住了'+(practicing?'':' · '+intervals[r.retry?0:Math.min(r.level+1,4)]+' 天后')+'</button></div>';
+   html+=`<div class="reviewActions"><button class="btn neutral" data-act="again">${icon('close')} 再练一次</button><button class="btn soft" data-act="got">${icon('check')} 我记住了${practicing?'':' · '+intervals[r.retry?0:Math.min(r.level+1,4)]+' 天后'}</button></div>`;
    if(single(t))fetchWord(t);
   }else html+='<div class="reviewActions"><button class="btn primary" data-act="reveal">查看答案</button></div>';
  }
- $('review').innerHTML=html+'</section><p class="muteline">首次勾选后次日复习，记住后分别间隔 3、7、14、30 天，以后每 30 天复习。<br>没记住的内容会在本轮再次出现，答对后次日再复习。</p>';
+ $('review').innerHTML=html+`</section><aside class="reviewStats"><h2>学习进度</h2>
+  <dl><div><dt>已标记记忆状态</dt><dd>${tracked.length} <small>词</small></dd></div>
+   <div><dt>后续安排</dt><dd>${upcoming} <small>词</small></dd></div>
+   <div><dt>进入 30 天复习周期</dt><dd>${mature} <small>词</small></dd></div></dl>
+ </aside></div><p class="muteline">记住后按间隔安排下一次复习。选择「再练一次」会在本轮再次出现。</p>`;
 }
 function grade(ok){
  if(!queue.length||!revealed)return;
@@ -1467,7 +1504,7 @@ function grade(ok){
   persist();
  }
  if(ok)done++;else queue.push(k);
- revealed=false;review();window.scrollTo(0,0);
+ revealed=false;review();window.scrollTo(0,0);$('review').querySelector('[data-act="reveal"]')?.focus({preventScroll:true});
 }
 function redraw(){
  nav();if(view==='learn')card();else if(view==='library')library();else if(view==='review')review();else drawOther();
@@ -1525,7 +1562,7 @@ document.addEventListener('click',e=>{
   case 'learn':case 'library':openBook=null;returnOrigin='';view=a;redraw();window.scrollTo(0,0);break;
   case 'review':openBook=null;returnOrigin='';startReview();break;
   case 'practice':startReview(true);break;
-  case 'reveal':revealed=true;review();break;
+  case 'reveal':revealed=true;review();$('review').querySelector('[data-act="again"]')?.focus({preventScroll:true});break;
   case 'got':case 'again':grade(a==='got');break;
   case 'back':lookup(trail.pop()||trackLine,'',true);break;
   case 'save':{
@@ -1604,7 +1641,7 @@ function changeTab(name){
  redraw();window.scrollTo(0,0);
  if(name==='learn')$('q').focus();
 }
-const memoryCount=()=>[...records.values()].filter(r=>single(r.text)&&r.level>=0).length;
+const memoryCount=()=>reviewRecords().filter(r=>r.level>=0).length;
 function home(){
  const book=courses[P.last],i=pos(P.last),start=Math.floor(i/10)*10;
  const size=Math.min(10,book.rows.length-start),count=due().length;

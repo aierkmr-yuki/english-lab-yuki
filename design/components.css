@@ -196,3 +196,29 @@ a, .textbtn { color: var(--green); }
   .readingDock .row .icon { min-width: 30px; width: 30px; }
   .readingDock .row [data-stop] { min-width: 24px; width: 24px; }
 }
+
+#review { max-width: none; }
+.reviewSummary { background: radial-gradient(ellipse at 94% 190%, #adff4190 50%, transparent 50.5%),var(--mint); padding: var(--s5) var(--s6); border-radius: var(--r-lg); margin-bottom: var(--s5); }
+.reviewSummary strong { font-size: 54px; line-height: 1; letter-spacing: -.05em; }
+.reviewSummary .entryIcon { background: var(--paper); }
+.reviewLayout { display: grid; grid-template-columns: minmax(0,2.15fr) minmax(0,1fr); gap: var(--s5); align-items: start; }
+.reviewSession { background: var(--soft); padding: var(--s5); }
+.reviewPosition { margin-bottom: var(--s3); }
+.reviewCard { border-radius: var(--r-lg); background: var(--paper); padding: var(--s5); border: 1px solid var(--line); }
+.reviewCard .hero { margin: 0; }
+.reviewCard h1 { font-size: clamp(33px,5vw,60px); }
+.reviewCard .tools { margin-block: var(--s3); }
+.reviewActions .btn.soft { background: var(--lime-soft); }
+.reviewPractice { padding: 0; }
+.reviewStats h2 { margin-bottom: var(--s3); }
+.reviewStats dl { display: grid; gap: var(--s3); margin: 0; }
+.reviewStats dl > div { padding: var(--s4); border-radius: var(--r-md); border: 1px solid var(--line); }
+.reviewStats dt { color: var(--sub); font-size: 14px; }
+.reviewStats dd { font-size: 32px; font-weight: 700; line-height: 1.3; margin: 0; }
+@media (max-width: 720px) {
+  .reviewLayout { grid-template-columns: minmax(0,1fr); gap: var(--s4); }
+  .reviewSummary { padding: var(--s4); margin-bottom: var(--s3); }
+  .reviewSession, .reviewCard { padding: var(--s3); }
+  .reviewStats dl { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s2); }
+  .reviewStats dl > div { padding: var(--s2); }
+}
