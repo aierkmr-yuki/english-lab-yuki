@@ -35,6 +35,10 @@ jobs:
             git push
           fi
       - run: node build.mjs
+      - name: Validate TED lessons and release rules
+        run: |
+          node test-ted-reading.mjs
+          node test-ted-release.mjs
       - run: |
           mkdir -p public/api
           cp index.html license.txt public/

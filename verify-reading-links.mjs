@@ -15,6 +15,8 @@ for(let i=0;i<ids.length;i+=4){
   const effective=new URL(stdout.slice(last+1));
   if(effective.hostname!=='www.ted.com'||effective.pathname!=='/talks/'+id)throw Error('Wrong TED destination: '+effective.href);
   const html=stdout.slice(0,last);
+  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if(canonical!==url)throw Error('Wrong TED video canonical address: '+(canonical||id));
   const extract=html.match(/"transcript":("(?:\\.|[^"\\])*")/);
   if(!extract||JSON.parse(extract[1]).length<160||!/property="og:video:duration" content="\d+"/.test(html))throw Error('Official video or English transcript missing: '+id);
   if(process.env.TED_READ_FACTS==='1'){
