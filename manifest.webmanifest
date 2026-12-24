@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Beyond.",
+  "short_name": "Beyond.",
+  "description": "Beyond words. Beyond borders. 面向真实生活与职业场景的个人英语学习平台。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "./icons/beyond-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/beyond-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

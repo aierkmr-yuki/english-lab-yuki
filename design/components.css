@@ -34,6 +34,11 @@ a, .textbtn { color: var(--green); }
   }
 }
 
+header { padding-top: env(safe-area-inset-top, 0px); }
+.wrap { padding-left: max(var(--s6), env(safe-area-inset-left, 0px)); padding-right: max(var(--s6), env(safe-area-inset-right, 0px)); }
+@media (max-width: 780px) {
+  .wrap { padding-left: max(var(--s4), env(safe-area-inset-left, 0px)); padding-right: max(var(--s4), env(safe-area-inset-right, 0px)); }
+}
 .top { min-height: 72px; justify-content: flex-start; gap: var(--s7); padding-block: 0; }
 .brand { font-size: 36px; font-weight: 700; letter-spacing: -.065em; gap: 0; line-height: 1; }
 .brand span { color: var(--brand); }

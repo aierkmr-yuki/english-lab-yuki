@@ -2,8 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond. · 个人英语学习</title><meta name="description" content="Beyond words. Beyond borders. 面向真实生活与职业场景的个人英语学习平台。"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/beyond-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/beyond-touch.png" sizes="180x180">
+<title>Beyond. · 个人英语学习</title><meta name="description" content="Beyond words. Beyond borders. 面向真实生活与职业场景的个人英语学习平台。"><meta name="theme-color" content="#ffffff">
 <style>
 *{box-sizing:border-box} 
 :root{--paper:#f5f7f6;--ink:#172d2c;--sub:#627572;--line:#e1e8e5;--green:#08765f;--mint:#e6f5ee;--soft:#f4f7f5}
@@ -1154,6 +1157,9 @@ $('engine').addEventListener('change',e=>{if(e.target.value!=='azure')$('secret'
 window.addEventListener('error',e=>{const w=$('warning');if(w&&w.hidden){w.hidden=false;w.textContent='页面脚本出现异常：'+(e.message||'未知错误')+'。请刷新或改用 Safari / Chrome 打开。'}});
 try{installEditions(JSON.parse(localStorage.getItem('lab.daily.5')||'[]'))}catch{}
 loadVoices();scenes();view='home';nav();home();updateFeed();
+if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Beyond app registration failed',error));
+}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateFeed(true)});
 setInterval(()=>{if(!document.hidden)updateFeed(true)},1800000);
 

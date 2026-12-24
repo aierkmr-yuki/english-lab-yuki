@@ -1,4 +1,4 @@
-name: Publish English Lab
+name: Publish Beyond
 on:
   push:
     branches: [main]
@@ -14,12 +14,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -41,9 +44,9 @@ jobs:
           node test-ted-release.mjs
       - run: |
           mkdir -p public/api
-          cp index.html license.txt public/
+          cp index.html license.txt manifest.webmanifest sw.js public/
           cp api/editions.json public/api/
-          cp -R audio public/
+          cp -R audio icons public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

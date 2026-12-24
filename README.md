@@ -2,6 +2,10 @@
 
 Beyond words. Beyond borders.
 
+## Production
+
+Open [Beyond.](https://aierkmr-yuki.github.io/english-lab-yuki/). See [deployment and installation](DEPLOYMENT.md) for mobile setup, storage, daily updates, and rollback.
+
 ## Independent preview
 
 Run the following commands in the upgrade worktree:
