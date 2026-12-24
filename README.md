@@ -1,4 +1,19 @@
-# English Lab
+# Beyond.
+
+Beyond words. Beyond borders.
+
+## Independent preview
+
+Run the following commands in the upgrade worktree:
+
+```powershell
+node build.mjs
+python -m http.server 4620 --bind 127.0.0.1
+```
+
+Open [the local preview](http://127.0.0.1:4620/). This origin has its own browser storage. Existing progress can be tested using the application's import and export controls. Keep the server running while previewing.
+
+See [DESIGN.md](DESIGN.md), [TASKS.md](TASKS.md) and [ACCEPTANCE.md](ACCEPTANCE.md) for the design, delivery stages and verified behavior. The published Pages site continues to use its main branch daily workflow.
 
 The site is built with `node build.mjs` and published through GitHub Pages. Daily news uses the existing RSS updater in `update.mjs`. TED releases use the editorial queue described below. The archive is stored in `api/editions.json`; existing entries are retained. If an external feed fails, the site deploys the last successful archive.
 
